@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Gera o site de um idioma (LOCALE=pt|en|es|fr|it|de|ja|zh; padrão pt). Para todos: node site/scripts/build-all.mjs
-import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import {
   ROOT, loadContent, validateContent, buildPublicCatalog, draftCounts,
@@ -327,7 +327,7 @@ ${css.map((f) => `<link rel="stylesheet" href="${asset(`assets/css/${f}`)}">`).j
 <link rel="stylesheet" href="${asset('assets/css/responsive.css')}">
 ${lcpId ? `<link rel="preload" as="image" type="image/webp" href="${fileOf(lcpId, midOf(lcpId))}" imagesrcset="${srcsetOf(lcpId)}" imagesizes="${lcpSizes}" fetchpriority="high">` : ''}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
-<script>(function(d){var h=d.documentElement;h.classList.add('js');try{var s=localStorage.getItem('smd-fonte');if(s)h.style.fontSize=s+'%'}catch(e){}try{if(localStorage.getItem('smd-movimento')==='off')h.classList.add('sem-movimento')}catch(e){}if(!h.classList.contains('sem-movimento')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('anim');setTimeout(function(){if(!h.classList.contains('f-ok'))h.classList.add('anim-off')},3500)}})(document)</script>
+<script>(function(d){var h=d.documentElement;h.classList.add('js');try{var s=localStorage.getItem('smd-fonte');if(s)h.style.fontSize=s+'%'}catch(e){}try{if(localStorage.getItem('smd-movimento')==='off')h.classList.add('sem-movimento')}catch(e){}if(!h.classList.contains('sem-movimento')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('anim');try{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||!sessionStorage.getItem('smd-cortina'))h.classList.add('cortina');sessionStorage.setItem('smd-cortina','1')}catch(e){}setTimeout(function(){if(!h.classList.contains('f-ok'))h.classList.add('anim-off')},3500)}})(document)</script>
 <script>(function(d){var A=${targets},c=d.documentElement.getAttribute('data-locale'),s=null;function go(l){if(A[l])location.replace(A[l]+location.search+location.hash)}try{s=localStorage.getItem('smd-lang')}catch(e){}if(s){if(c==='pt'&&s!=='pt')go(s);return}if(c!=='pt'||navigator.webdriver||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))return;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],p=null,i,t;for(i=0;i<ls.length&&!p;i++){t=String(ls[i]).toLowerCase().split('-')[0];if(t==='pt'||A[t])p=t}if(!p)p='en';if(p!=='pt')go(p)})(document)</script>
 <script>window.SMD=${clientStrings()}</script>
 </head>
@@ -418,10 +418,22 @@ const sourcesLine = (ids = []) =>
     : `<p class="bloco__fontes bloco__fontes--nenhuma">${esc(_('Sem fonte específica: nota editorial do projeto.'))}</p>`;
 
 const blockId = (i) => `b${i + 1}`;
+/** Letras que têm capitular ilustrada em assets/img/ornamentos (capitular-X-renascentista-ouro.webp). */
+const CAPITULARES = new Set(
+  readdirSync(join(CAMINHOS.ativos, 'img', 'ornamentos'))
+    .map((f) => /^capitular-([a-z])-renascentista-ouro\.webp$/.exec(f)?.[1])
+    .filter(Boolean),
+);
+/** Primeira letra do texto, sem acento e em minúscula, se houver capitular para ela. */
+const capitularDe = (texto = '') => {
+  const l = String(texto).trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]/i)?.[0]?.toLowerCase();
+  return l && CAPITULARES.has(l) ? l : '';
+};
 function renderBlocks(blocks = [], figures = []) {
   return blocks
     .map((b, i) => {
-      const html = `<section class="bloco bloco--${b.kind}" data-reveal="rise"${b.heading ? ` aria-labelledby="${blockId(i)}"` : ''}>
+      const cap = i === 0 ? capitularDe(Array.isArray(b.text) ? b.text[0] : b.text) : '';
+      const html = `<section class="bloco bloco--${b.kind}" data-reveal="rise"${cap ? ` data-capitular="${cap}"` : ''}${b.heading ? ` aria-labelledby="${blockId(i)}"` : ''}>
   <p class="bloco__rotulo"><span class="sr-only">${esc(_('Tipo de conteúdo: '))}</span>${esc(_(BLOCK_KINDS[b.kind]))}</p>
   ${b.heading ? `<h2 class="bloco__titulo" id="${blockId(i)}">${esc(b.heading)}</h2>` : ''}
   ${paragraphs(b.text)}

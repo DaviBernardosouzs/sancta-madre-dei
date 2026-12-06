@@ -633,6 +633,32 @@ a.botao--sec::after { background-color: color-mix(in srgb, currentColor 10%, tra
   text-shadow: 0 1px 0 #ffffff33, 0 0 22px color-mix(in srgb, var(--ouro-filete) 45%, transparent);
 }
 
+/* capitular ilustrada (imagem em ouro e esmalte) quando existe para a letra; o texto continua no HTML */
+section.bloco[data-capitular] .bloco__titulo + p::first-letter {
+  float: left; font-size: 4.2rem; line-height: 1.02; margin: .2rem .7rem 0 0; padding: 0 .32em;
+  color: transparent; text-shadow: none; background: var(--cap) center / contain no-repeat;
+}
+section.bloco[data-capitular="a"] { --cap: url("../img/ornamentos/capitular-a-renascentista-ouro.webp"); }
+section.bloco[data-capitular="b"] { --cap: url("../img/ornamentos/capitular-b-renascentista-ouro.webp"); }
+section.bloco[data-capitular="c"] { --cap: url("../img/ornamentos/capitular-c-renascentista-ouro.webp"); }
+section.bloco[data-capitular="d"] { --cap: url("../img/ornamentos/capitular-d-renascentista-ouro.webp"); }
+section.bloco[data-capitular="e"] { --cap: url("../img/ornamentos/capitular-e-renascentista-ouro.webp"); }
+section.bloco[data-capitular="f"] { --cap: url("../img/ornamentos/capitular-f-renascentista-ouro.webp"); }
+section.bloco[data-capitular="g"] { --cap: url("../img/ornamentos/capitular-g-renascentista-ouro.webp"); }
+section.bloco[data-capitular="h"] { --cap: url("../img/ornamentos/capitular-h-renascentista-ouro.webp"); }
+section.bloco[data-capitular="i"] { --cap: url("../img/ornamentos/capitular-i-renascentista-ouro.webp"); }
+section.bloco[data-capitular="l"] { --cap: url("../img/ornamentos/capitular-l-renascentista-ouro.webp"); }
+section.bloco[data-capitular="m"] { --cap: url("../img/ornamentos/capitular-m-renascentista-ouro.webp"); }
+section.bloco[data-capitular="n"] { --cap: url("../img/ornamentos/capitular-n-renascentista-ouro.webp"); }
+section.bloco[data-capitular="o"] { --cap: url("../img/ornamentos/capitular-o-renascentista-ouro.webp"); }
+section.bloco[data-capitular="p"] { --cap: url("../img/ornamentos/capitular-p-renascentista-ouro.webp"); }
+section.bloco[data-capitular="q"] { --cap: url("../img/ornamentos/capitular-q-renascentista-ouro.webp"); }
+section.bloco[data-capitular="r"] { --cap: url("../img/ornamentos/capitular-r-renascentista-ouro.webp"); }
+section.bloco[data-capitular="s"] { --cap: url("../img/ornamentos/capitular-s-renascentista-ouro.webp"); }
+section.bloco[data-capitular="t"] { --cap: url("../img/ornamentos/capitular-t-renascentista-ouro.webp"); }
+section.bloco[data-capitular="u"] { --cap: url("../img/ornamentos/capitular-u-renascentista-ouro.webp"); }
+section.bloco[data-capitular="v"] { --cap: url("../img/ornamentos/capitular-v-renascentista-ouro.webp"); }
+
 /* divisor entre blocos de um capítulo: fio de ouro com estrela de oito pontas */
 .leitura__corpo > .bloco + .bloco { position: relative; margin-top: clamp(3.5rem, 7vw, 5rem); }
 .leitura__corpo > .bloco + .bloco::before {
@@ -702,3 +728,14 @@ h2 img.pedir__icone { height: 1.4em; margin-right: .25em; }
   .abertura--compacta .abertura__obra { width: min(100%, 22rem); max-width: none; }
   .abertura--compacta .abertura__moldura { width: min(46%, 11rem); margin-inline: auto; }
 }
+
+/* cortina de abertura: duas metades pretas que se abrem na horizontal, uma para cima e outra para baixo,
+   revelando o site na primeira visita da sessão e a cada recarga (classe .cortina posta no <head>) */
+html.cortina.anim::before, html.cortina.anim::after {
+  content: ''; position: fixed; left: 0; right: 0; height: 50vh; background: #000; z-index: 2147483000; pointer-events: none;
+  animation-duration: 1.3s; animation-delay: .25s; animation-timing-function: cubic-bezier(.77, 0, .18, 1); animation-fill-mode: forwards;
+}
+html.cortina.anim::before { top: 0; animation-name: cortina-cima; }
+html.cortina.anim::after { bottom: 0; animation-name: cortina-baixo; }
+@keyframes cortina-cima { to { transform: translateY(-101%); } }
+@keyframes cortina-baixo { to { transform: translateY(101%); } }
