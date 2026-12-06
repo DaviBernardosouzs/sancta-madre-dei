@@ -853,3 +853,14 @@ a.botao::after { rotate: 0deg; }
 /* A vida de Maria: ramo nas laterais e cantos nas pontas da linha do tempo */
 .capitulos--vida::after { content: ''; position: absolute; right: -1rem; bottom: -1.5rem; width: 4.5rem; height: 4.3rem; background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; transform: scale(-1, -1); opacity: .85; pointer-events: none; }
 .deco--ramo-vida { left: -9rem; top: 28rem; width: 7rem; opacity: .7; transform: scaleX(-1); }
+
+/* ornamento padrão e cantos barrocos em todas as páginas internas */
+.leitura { position: relative; isolation: isolate; }
+.leitura > .deco--pag { display: none; position: absolute; z-index: -1; top: 1rem; right: -2rem; opacity: .28; }
+@media (min-width: 75rem) { .leitura > .deco--pag { display: block; } }
+.deco--pomba-pag { width: 9rem; }
+.pagina > .deco--canto-pag, .leitura > .deco--canto-pag { width: 4.5rem; height: auto; opacity: .75; }
+.pagina > .deco--c-nw, .leitura > .deco--c-nw { top: .25rem; left: -1.5rem; right: auto; }
+.pagina > .deco--c-se, .leitura > .deco--c-se { top: auto; bottom: .25rem; right: -1.5rem; left: auto; transform: scale(-1, -1); }
+@media (min-width: 62rem) { .pagina > .deco--canto-pag, .leitura > .deco--canto-pag { display: block; } }
+@media (max-width: 61.99rem) { .pagina > .deco--canto-pag, .leitura > .deco--canto-pag { display: none; } }

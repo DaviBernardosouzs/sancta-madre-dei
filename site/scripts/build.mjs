@@ -285,7 +285,21 @@ function langSwitcher(path) {
   return `<details class="idioma" data-idioma-menu><summary aria-controls="idiomas-lista" aria-label="${esc(_('Idioma: {idioma}', { idioma: L.native }))}">${GLOBE}<span>${L.short}</span></summary><ul id="idiomas-lista">${items}</ul></details>`;
 }
 
+/** Páginas internas sem ornamento próprio recebem um por padrão (sorteado de forma estável pelo endereço) e dois cantos barrocos. */
+const POOL_ORNAMENTOS = [
+  ['ramo-barroco-ouro', 'deco--ramo', 'ramo'], ['maos-rosario', 'deco--maos', 'maos'], ['cruz-ornada', 'deco--cruz', 'cruz'], ['crucifixo', 'deco--crucifixo', 'crucifixo'],
+  ['virgem-medalha', 'deco--medalha', 'medalha'], ['coracao-ex-voto', 'deco--exvoto', 'exvoto'], ['pomba-espirito-santo', 'deco--pomba-pag', 'pomba'], ['anjo-vitoriano', 'deco--anjo', 'anjo'],
+];
+function adornar(body, path) {
+  if (body.includes('deco--pag') || body.includes('f-prologo') || !/class="miolo (pagina|leitura)\b/.test(body)) return body;
+  let h = 0;
+  for (const ch of path) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const [arq, cls, k] = POOL_ORNAMENTOS[h % POOL_ORNAMENTOS.length];
+  const itens = [deco(arq, `deco--pag ${cls}`, DIM[k][0], DIM[k][1]), deco('canto-barroco-ouro', 'deco--pag deco--canto-pag deco--c-nw', DIM.canto[0], DIM.canto[1]), deco('canto-barroco-ouro', 'deco--pag deco--canto-pag deco--c-se', DIM.canto[0], DIM.canto[1])].join('');
+  return body.replace(/(<(?:div|article) class="miolo (?:pagina|leitura)\b[^"]*"[^>]*>)/, `$1${itens}`);
+}
 function layout({ title, description, path, body, section = '', jsonLd = null, art = null, home = false, ogImage = null, alternates = true, css = [], js = [] }) {
+  body = adornar(body, path);
   const full = path === '' ? `${SITE}, ${_('Santa Mãe de Deus')}` : `${title} | ${SITE}`;
   const nav = NAV.map(([p, label]) => `<li><a href="${href(p)}"${p === section ? ' aria-current="page"' : ''}>${esc(_(label))}</a></li>`).join('');
   const util = UTIL.map(([p, label]) => `<a href="${href(p)}"${p === section ? ' aria-current="page"' : ''}>${esc(_(label))}</a>`).join('');
