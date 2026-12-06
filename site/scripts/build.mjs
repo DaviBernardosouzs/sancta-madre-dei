@@ -418,7 +418,7 @@ const sourcesLine = (ids = []) =>
     : `<p class="bloco__fontes bloco__fontes--nenhuma">${esc(_('Sem fonte específica: nota editorial do projeto.'))}</p>`;
 
 /** Ornamento decorativo (sem significado para leitores de tela), carregado só quando chega perto da tela. */
-const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546] };
+const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546], cruz: [260, 423], medalha: [420, 811], crucifixo: [300, 631], maos: [400, 617], exvoto: [380, 455] };
 const deco = (arquivo, cls, w, h) => `<img class="deco ${cls}" src="${asset(`assets/img/ornamentos/${arquivo}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" aria-hidden="true">`;
 const blockId = (i) => `b${i + 1}`;
 /** Letras que têm capitular ilustrada em assets/img/ornamentos (capitular-X-renascentista-ouro.webp). */
@@ -875,6 +875,7 @@ function pageApparitions() {
   }).join('');
   const usadas = CAT_ORDER.filter((k) => cat.apparitions.some((a) => a.ecclesialCategory === k));
   const body = `<div class="miolo pagina">
+  ${deco('virgem-medalha', 'deco--pag deco--medalha', DIM.medalha[0], DIM.medalha[1])}
 ${crumbs([[HOME(), ''], [_('Aparições'), 'aparicoes/']])}
 <h1>${esc(_('Aparições'))}</h1>
 <p class="lede">${esc(_('Relatos de aparições da Virgem Maria estudados pela Igreja. Para cada um, mostramos o lugar, o período, as pessoas envolvidas, a narrativa e, separadamente, a decisão eclesial: quem decidiu, quando, com qual alcance e em qual documento.'))}</p>
@@ -960,6 +961,7 @@ function pageMiracles() {
   const guide = cat.articles.filter((a) => a.category === 'milagres');
   const items = [...cat.miracles].sort((x, y) => sortKey(x.ecclesialDecision.date) - sortKey(y.ecclesialDecision.date)).map((m) => `<li class="item"><article${m.banner ? ' class="com-mini"' : ''}>${miniatura(m.banner)}<div><h2 class="item-t"><a href="${urlOf[m.id]}">${esc(m.title)}</a></h2><p class="meta">${esc(_('Cura: {cura} · Reconhecimento: {data}, {autoridade}', { cura: fmtDate(m.event.date, m.event.datePrecision), data: fmtDate(m.ecclesialDecision.date, m.ecclesialDecision.datePrecision ?? 'dia'), autoridade: m.ecclesialDecision.authority }))}</p><p>${esc(m.summary)}</p></div></article></li>`).join('');
   const body = `<div class="miolo pagina">
+  ${deco('coracao-ex-voto', 'deco--pag deco--exvoto', DIM.exvoto[0], DIM.exvoto[1])}
 ${crumbs([[HOME(), ''], [_('Milagres'), 'milagres/']])}
 <h1>${esc(_('Milagres'))}</h1>
 <p class="lede">${esc(_('Segundo a compreensão católica, um milagre é obra de Deus, atribuída à intercessão de Maria. Cada registro individual separa três coisas: o acontecimento relatado, a investigação médica e a decisão eclesiástica.'))}</p>
@@ -1083,6 +1085,7 @@ function pageTitles() {
   const items = cat.titles.map((t) => filterItem({ text: normalize(`${t.title} ${nameVariants(t)} ${t.summary} ${placeLine(t.place)}`), regiao: macroKey(t.place?.macro ?? 'transversal'), tipo: t.titleKinds.join(' ') },
     `<article><h2 class="item-t"><a href="${urlOf[t.id]}">${esc(t.title)}</a></h2><p class="meta">${t.titleKinds.map((k) => esc(_(TITLE_KINDS[k]))).join(' · ')}${t.place ? ` · ${placeLine(t.place)}` : ''}${t.period ? ` · ${esc(fmtDate(t.period.start, t.period.precision))}` : ''}</p><p>${esc(t.summary)}</p></article>`)).join('');
   const body = `<div class="miolo pagina">
+  ${deco('virgem-medalha', 'deco--pag deco--medalha', DIM.medalha[0], DIM.medalha[1])}
 ${crumbs([[HOME(), ''], [_('Títulos marianos'), 'titulos/']])}
 <h1>${esc(_('Títulos marianos'))}</h1>
 <p class="lede">${_h('Nossa Senhora de Lourdes, de Aparecida, de Guadalupe, da China… Os títulos se referem à <strong>mesma Maria</strong>, mãe de Jesus. Cada um nomeia um lugar, uma história ou um aspecto da fé, e cada página diz o que é documentado, o que é tradição e o que a Igreja decidiu.')}</p>
@@ -1156,6 +1159,7 @@ function pageShrines() {
   const items = cat.shrines.map((sh) => filterItem({ text: normalize(`${sh.title} ${sh.summary} ${placeLine(sh.place)}`), regiao: macroKey(sh.place.macro) },
     `<article${sh.photo || sh.portrait ? ' class="com-mini"' : ''}>${miniatura(sh.photo ?? sh.portrait)}<div><h2 class="item-t"><a href="${urlOf[sh.id]}">${esc(sh.title)}</a></h2><p class="meta">${placeLine(sh.place)}</p><p>${esc(sh.summary)}</p>${sh.photo ? `<p class="mini__cred">${esc(_('Foto: {autor} · {licenca}', { autor: _p(imageById[sh.photo].author), licenca: licShort(imageById[sh.photo].license) }))}</p>` : ''}</div></article>`)).join('');
   const body = `<div class="miolo pagina">
+  ${deco('cruz-ornada', 'deco--pag deco--cruz', DIM.cruz[0], DIM.cruz[1])}
 ${crumbs([[HOME(), ''], [_('Santuários'), 'santuarios/']])}
 <h1>${esc(_('Santuários marianos'))}</h1>
 <p class="lede">${esc(_('Lugares de peregrinação e oração. Cada página distingue o lugar, a imagem e o título, e registra o que a Igreja decidiu sobre o santuário.'))}</p>
@@ -1468,6 +1472,7 @@ function pagePrayers() {
   const items = cat.prayers.map((p) => filterItem({ text: normalize(`${p.title} ${p.summary} ${p.text.join(' ')} ${(p.latin ?? []).join(' ')}`), grupo: p.marian ? 'mariana' : 'geral' },
     `<article><h2 class="item-t"><a href="${urlOf[p.id]}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></article>`)).join('');
   const body = `<div class="miolo pagina">
+  ${deco('crucifixo', 'deco--pag deco--crucifixo', DIM.crucifixo[0], DIM.crucifixo[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/']])}
 <h1>${esc(_('Orações'))}</h1>
 <p class="lede">${esc(_('Textos conferidos na fonte, com a procedência e a situação de direitos de cada um. Há um modo de leitura sem distrações em cada oração.'))}</p>
@@ -1506,6 +1511,7 @@ function pageRosary() {
   const src = srcById[rosary.sourceId];
   const cycles = rosary.cycles.map((c) => `<section class="ciclo" aria-labelledby="c-${c.id}"><h3 id="c-${c.id}">${esc(c.name)}</h3><p class="meta">${esc(_('Tradicionalmente às {dias}.', { dias: c.days }))}</p><ol>${c.mysteries.map((m) => `<li>${esc(m.name)} <span class="refs">(${esc(bibleRef(m.ref))})</span></li>`).join('')}</ol></section>`).join('');
   const body = `<article class="miolo pagina oracao">
+  ${deco('maos-rosario', 'deco--pag deco--maos', DIM.maos[0], DIM.maos[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/'], [_('Rosário'), '']])}
 <header><p class="sobretitulo">${esc(_('Oração'))}</p><h1>${esc(_('Como rezar o Rosário'))}</h1><p class="lede">${esc(_('Uma oração simples que percorre, com Maria, os mistérios da vida de Jesus. Pode ser rezada devagar, em pouco ou muito tempo.'))}</p>
 <p class="oracao__acoes"><button type="button" class="botao botao--sec" data-leitura-toggle aria-pressed="false">${esc(_('Modo de leitura sem distrações'))}</button></p></header>
@@ -1811,6 +1817,7 @@ function pagePedidos() {
   const sob = cat.prayers.find((p) => p.slug === 'sob-a-tua-protecao');
   const textos = JSON.stringify(Object.fromEntries(Object.entries(TEXTOS_PEDIDOS).map(([k, v]) => [k, _(v)]))).replace(/</g, '\\u003c');
   const body = `<div class="miolo pagina pedidos">
+  ${deco('maos-rosario', 'deco--pag deco--maos deco--espelho', DIM.maos[0], DIM.maos[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/'], [_('Pedir oração'), 'pedidos-de-oracao/']])}
 <header>
 <h1>${esc(_('Pedir oração'))}</h1>
