@@ -285,6 +285,37 @@ function langSwitcher(path) {
   return `<details class="idioma" data-idioma-menu><summary aria-controls="idiomas-lista" aria-label="${esc(_('Idioma: {idioma}', { idioma: L.native }))}">${GLOBE}<span>${L.short}</span></summary><ul id="idiomas-lista">${items}</ul></details>`;
 }
 
+/** Barra de abas inferior (só no celular): as quatro seções principais e o menu completo. */
+const ICONES_ABA = {
+  inicio: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.2 12 4l8 7.2V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  vida: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5ZM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  oracoes: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M7 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="8" r="1.1" fill="currentColor"/></svg>',
+  santuarios: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+};
+function abasMovel(section, home) {
+  const itens = [
+    ['', _('Início'), 'inicio', home],
+    ['vida-de-maria/', _('Vida'), 'vida', section === 'vida-de-maria/'],
+    ['oracoes/', _('Orações'), 'oracoes', section === 'oracoes/'],
+    ['santuarios/', _('Santuários'), 'santuarios', section === 'santuarios/'],
+  ];
+  return `<nav class="aba" aria-label="${esc(_('Navegação rápida'))}" data-aba>
+${itens.map(([p, rot, ic, ativo]) => `  <a href="${href(p)}"${ativo ? ' aria-current="page"' : ''}>${ICONES_ABA[ic]}<span>${esc(rot)}</span></a>`).join('\n')}
+  <button type="button" data-aba-menu aria-controls="menu-painel">${ICONES_ABA.menu}<span>${esc(_('Menu'))}</span></button>
+</nav>`;
+}
+/** Passos do tour de boas-vindas no celular (dados lidos por tour.js). */
+function tourDados() {
+  const passos = [
+    { alvo: '[data-aba]', t: _('Navegue pelas abas'), x: _('Estas abas ficam sempre ao alcance do polegar: Início, Vida de Maria, Orações e Santuários. O botão Menu abre todo o resto.') },
+    { alvo: '.topo .pedir', t: _('Pedir oração'), x: _('Deixe o seu nome e a sua necessidade. Outras pessoas rezam por você. O mural é renovado todo domingo.') },
+    { alvo: '.topo .menu summary', t: _('Mais opções no Menu'), x: _('Aí você muda o idioma, aumenta o texto e escolhe ler sem animações.') },
+    { alvo: '', t: _('Instale como um app'), x: _('Adicione o site à tela inicial do celular e abra-o como um aplicativo.'), link: APP ? '' : href('instalar/'), linkRot: _('Ver como instalar') },
+  ];
+  return JSON.stringify({ passos, rot: { pular: _('Pular'), voltar: _('Voltar'), proximo: _('Próximo'), comecar: _('Começar'), fechar: _('Fechar o tour'), de: _('Passo {n} de {t}') } }).replace(/</g, '\u003c');
+}
+
 /** Páginas internas sem ornamento próprio recebem um por padrão (sorteado de forma estável pelo endereço) e dois cantos barrocos. */
 const POOL_ORNAMENTOS = [
   ['ramo-barroco-ouro', 'deco--ramo', 'ramo'], ['maos-rosario', 'deco--maos', 'maos'], ['cruz-ornada', 'deco--cruz', 'cruz'], ['crucifixo', 'deco--crucifixo', 'crucifixo'],
@@ -358,6 +389,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
         <summary aria-controls="menu-painel">${esc(_('Menu'))}</summary>
         <div class="menu__painel" id="menu-painel">
           <div class="utilidades"><button class="movimento-ctl" type="button" data-motion-toggle aria-pressed="false" hidden>${esc(_('Ler sem animações'))}</button>
+            <button class="tour-ctl" type="button" data-tour-abrir>${esc(_('Ver o tour do app'))}</button>
             <span class="utilidades__links">${util}</span>
             ${alternates ? langSwitcher(path) : ''}
             <div class="texto-ctl" role="group" aria-label="${esc(_('Tamanho do texto'))}">
@@ -397,12 +429,15 @@ ${art ? (() => { const sp = splitHead(body); return abertura(art.id, sp.head, { 
   </div>
   </div></div>
 </footer>
+${abasMovel(section, home)}
+<script type="application/json" id="tour-dados">${tourDados()}</script>
 ${LB}
 <script src="${asset('assets/vendor/gsap.min.js')}" fetchpriority="low" defer></script>
 <script src="${asset('assets/vendor/ScrollTrigger.min.js')}" fetchpriority="low" defer></script>
 <script src="${asset('assets/js/filtro.js')}" defer></script>
 <script src="${asset('assets/js/filme.js')}" defer></script>
 <script src="${asset('assets/js/video.js')}" defer></script>
+<script src="${asset('assets/js/tour.js')}" defer></script>
 ${js.map((f) => `<script src="${asset(`assets/js/${f}`)}" defer></script>`).join('\n')}
 ${APP ? '' : `<script src="${asset('assets/js/visitas.js')}" defer></script>
 <script src="${asset('assets/js/pwa.js')}" defer data-base="${BASE}"></script>`}
