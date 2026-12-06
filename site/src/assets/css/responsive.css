@@ -95,3 +95,15 @@ body.modo-leitura .oracao__acoes { position: sticky; top: .5rem; right: auto; ma
   .lb__legenda { max-height: 100%; overflow: auto; padding: .25rem; }
 }
 @media (max-height: 39.99rem) { .lb__palco { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; } }
+
+/* ---------- cabeçalho em telas largas: marca à esquerda; "Pedir oração" e "Menu" lado a lado, à direita ---------- */
+@media (min-width: 48rem) {
+  .topo > .miolo { position: relative; flex-wrap: nowrap; justify-content: flex-end; gap: 1rem 1.25rem; padding-block: 1rem; }
+  .topo > .miolo > .topo__linha { display: contents; }
+  .topo .marca { flex: 1 1 auto; align-self: center; }
+  .topo .pedir { flex: none; }
+  .topo > .miolo > .menu { width: auto; flex: none; position: static; }
+  .topo .menu summary { margin: 0; min-height: 44px; align-items: center; padding-inline: .75rem; }
+  /* o painel aberto ocupa a largura do cabeçalho, logo abaixo da linha */
+  .menu__det[open] .menu__painel { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; padding: 1rem 1.25rem 1.25rem; background: var(--papel-3); border: 1px solid var(--filete); border-top: 0; box-shadow: 0 24px 40px -24px #000a; }
+}
