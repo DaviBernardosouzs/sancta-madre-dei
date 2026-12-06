@@ -26,7 +26,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
   },
   {
     "id": "ora-pai-nosso",
@@ -81,7 +82,8 @@
       "lastVerified": "2026-10-08",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
   },
   {
     "id": "ora-gloria",
@@ -111,7 +113,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
   },
   {
     "id": "ora-ave-maria",
@@ -142,7 +145,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-salve-rainha",
@@ -176,7 +180,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-sob-a-vossa-protecao",
@@ -202,7 +207,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-magnificat",
@@ -237,7 +243,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-angelus",
@@ -274,7 +281,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-ladainha",
@@ -394,7 +402,8 @@
       "lastVerified": "2026-10-08",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-requiem",
@@ -451,6 +460,183 @@
     "review": {
       "state": "texto-conferido-na-fonte",
       "lastVerified": "2026-10-08",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
+  },
+  {
+    "id": "ora-credo-apostolico",
+    "slug": "credo-dos-apostolos",
+    "type": "oracao",
+    "status": "published",
+    "title": "Credo (Símbolo dos Apóstolos)",
+    "summary": "A profissão de fé do antigo Símbolo batismal da Igreja de Roma.",
+    "text": [
+      "Creio em Deus, Pai todo-poderoso, Criador do Céu e da Terra",
+      "E em Jesus Cristo, seu único Filho, nosso Senhor que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos Céus; está sentado à direita de Deus Pai todo-poderoso, de onde há-de vir a julgar os vivos e os mortos.",
+      "Creio no Espírito Santo; na santa Igreja Católica; na comunhão dos Santos; na remissão dos pecados; na ressurreição da carne; e na vida eterna. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Primeira Parte, Segunda Secção: «O Credo».",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "credo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-credo-niceno",
+    "slug": "credo-niceno-constantinopolitano",
+    "type": "oracao",
+    "status": "published",
+    "title": "Credo Niceno-Constantinopolitano",
+    "summary": "A profissão de fé dos Concílios de Niceia (325) e de Constantinopla (381), rezada na Missa.",
+    "text": [
+      "Creio em um só Deus, Pai todo-poderoso Criador do Céu e da Terra, de todas as coisas visíveis e invisíveis.",
+      "Creio em um só Senhor, Jesus Cristo, Filho Unigénito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, luz da luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por Ele todas as coisas foram feitas. E por nós homens e para nossa salvação desceu dos Céus. E encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado.",
+      "Ressuscitou ao terceiro dia, conforme as Escrituras; e subiu aos Céus, onde está sentado à direita do Pai. De novo há-de vir em sua glória para julgar os vivos e os mortos; e o seu Reino não terá fim.",
+      "Creio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: Ele que falou pelos profetas.",
+      "Creio na Igreja una, santa, católica e apostólica. Professo um só Baptismo para a remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há-de vir. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Primeira Parte, Segunda Secção: «O Credo».",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "credo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-lembrai-vos",
+    "slug": "lembrai-vos",
+    "type": "oracao",
+    "status": "published",
+    "title": "Lembrai-vos (Memorare)",
+    "summary": "Oração de confiança na intercessão de Nossa Senhora.",
+    "text": [
+      "Lembrai-vos, ó puríssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que tenha recorrido à Vossa protecção, implorado a Vossa assistência e reclamado o Vosso socorro, fosse por Vós desamparado.",
+      "Animado eu, pois, de igual confiança, a Vós, Virgem entre todas singular, como a Mãe recorro, de Vós me valho, e, gemendo sob o peso dos meus pecados, me prostro aos Vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas dignai-Vos de as ouvir propícia e de me alcançar o que Vos rogo. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Apêndice.",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-rainha-do-ceu",
+    "slug": "rainha-do-ceu",
+    "type": "oracao",
+    "status": "published",
+    "title": "Rainha do Céu (Regina Caeli)",
+    "summary": "Oração a Nossa Senhora própria do Tempo Pascal.",
+    "text": [
+      "Rainha dos céus, alegrai-vos. Aleluia!",
+      "Porque Aquele que merecestes trazer em vosso seio. Aleluia!",
+      "Ressuscitou como disse. Aleluia!",
+      "Rogai por nós a Deus. Aleluia!",
+      "D./ Alegrai-vos e exultai, ó Virgem Maria. Aleluia!",
+      "C./ Porque o Senhor ressuscitou, verdadeiramente. Aleluia!",
+      "Oremos. Ó Deus, que enchestes o mundo de alegria com a ressurreição do Vosso Filho, nosso Senhor Jesus Cristo, concedei, nós vo-lo pedimos, que pela intercessão da Virgem Maria, Sua Mãe, alcancemos as alegrias da vida eterna. Por Cristo, Senhor nosso."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Apêndice.",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-anjo-da-guarda",
+    "slug": "anjo-da-guarda",
+    "type": "oracao",
+    "status": "published",
+    "title": "Ao Anjo da Guarda",
+    "summary": "Oração tradicional de confiança no anjo que Deus confia a cada pessoa.",
+    "text": [
+      "Santo Anjo do Senhor,",
+      "meu zeloso guardador,",
+      "pois que a ti me confiou a Piedade divina,",
+      "hoje e sempre",
+      "me governa, rege, guarda e ilumina.",
+      "Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Apêndice.",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "santos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-sao-jose",
+    "slug": "oracao-a-sao-jose",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a São José",
+    "summary": "Oração de Francisco a São José, esposo de Maria e guardião do Redentor.",
+    "text": [
+      "Salve, guardião do Redentor",
+      "e esposo da Virgem Maria!",
+      "A vós, Deus confiou o seu Filho;",
+      "em vós, Maria depositou a sua confiança;",
+      "convosco, Cristo tornou-Se homem.",
+      "Ó Bem-aventurado José, mostrai-vos pai também para nós",
+      "e guiai-nos no caminho da vida.",
+      "Alcançai-nos graça, misericórdia e coragem,",
+      "e defendei-nos de todo o mal. Amen."
+    ],
+    "provenance": "Papa Francisco, Carta Apostólica Patris corde (8 de dezembro de 2020), oração final (versão em português, sítio do Vaticano).",
+    "rights": "Texto magisterial publicado no sítio do Vaticano; direitos autorais da edição não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "patris-corde"
+    ],
+    "marian": false,
+    "category": "santos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
       "humanTheologicalReview": false
     },
     "banner": "img-virgem-em-oracao"

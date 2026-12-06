@@ -770,3 +770,10 @@ html.cortina.anim::after { bottom: 0; animation-name: cortina-baixo; }
 /* capela com raios de luz: fundo do Ato I (Anunciação), escurecido para o texto e o quadro seguirem legíveis */
 .f-video--capela { opacity: .5; filter: saturate(.9) brightness(.85); -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
 @media (max-width: 47.99rem) { .f-video--capela { opacity: .3; } }
+
+/* guia das orações: quatro grupos e um selo de grupo em cada item */
+.oracoes-guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0 2rem; }
+.oracoes-guia section { padding: 1rem 1.1rem; border-left: 2px solid var(--ouro-filete); background: color-mix(in srgb, var(--papel-3) 70%, transparent); }
+.oracoes-guia h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.oracoes-guia p { margin: 0; font-size: .95rem; }
+.item-grupo { margin: 0 0 .15rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro-filete); }

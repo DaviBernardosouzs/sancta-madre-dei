@@ -115,7 +115,9 @@
     "supports": [
       "Texto em português das orações Avé Maria, Glória ao Pai, Sinal da Cruz, Angelus, Salve Rainha, Magnificat e Sob a Tua Protecção, tal como publicado no Apêndice.",
       "Apêndice, oração pelos defuntos em português: «Dai-lhes, Senhor, o eterno descanso / Entre os esplendores da luz perpétua. / Descansem em paz. Ámen.»",
-      "Apêndice, a mesma oração em latim: «Réquiem ætérnam dona eis, Dómine, / et lux perpétua lúceat eis. / Requiéscant in pace. Amen.»"
+      "Apêndice, a mesma oração em latim: «Réquiem ætérnam dona eis, Dómine, / et lux perpétua lúceat eis. / Requiéscant in pace. Amen.»",
+      "Primeira Parte, Segunda Secção, «O Credo»: texto em português do Símbolo dos Apóstolos e do Credo Niceno-Constantinopolitano.",
+      "Apêndice, orações em português: «Lembrai-vos», «Rainha do Céu (no Tempo Pascal)» e «Ao Anjo da Guarda»."
     ]
   },
   {
@@ -3700,6 +3702,19 @@
     "note": "Versão em português no sítio do Vaticano.",
     "supports": [
       "No que tange à indulgência parcial, fica abolida a antiga determinação por dias e anos."
+    ]
+  },
+  {
+    "id": "patris-corde",
+    "type": "magisterio",
+    "title": "Papa Francisco, Carta Apostólica Patris corde sobre São José",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/apost_letters/documents/papa-francesco-lettera-ap_20201208_patris-corde.html",
+    "documentDate": "2020-12-08",
+    "accessedDate": "2026-12-06",
+    "note": "Versão em português no sítio do Vaticano. Termina com uma oração a São José.",
+    "supports": [
+      "Oração final, em português: «Salve, guardião do Redentor / e esposo da Virgem Maria! / A vós, Deus confiou o seu Filho; ...»"
     ]
   }
 ]

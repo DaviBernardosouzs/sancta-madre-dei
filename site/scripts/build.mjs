@@ -1470,17 +1470,27 @@ function pageHolyFamily() {
 
 // ---------- orações ----------
 function pagePrayers() {
-  const items = cat.prayers.map((p) => filterItem({ text: normalize(`${p.title} ${p.summary} ${p.text.join(' ')} ${(p.latin ?? []).join(' ')}`), grupo: p.marian ? 'mariana' : 'geral' },
-    `<article><h2 class="item-t"><a href="${urlOf[p.id]}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></article>`)).join('');
+  const GRUPOS = [
+    ['nossa-senhora', _('Nossa Senhora'), _('Orações que pedem a intercessão de Maria ou recordam o seu lugar na história da salvação.')],
+    ['santos', _('Santos e anjos'), _('Pedir a um santo ou a um anjo que reze por nós é prática antiga da Igreja; a adoração é devida só a Deus.')],
+    ['credo', _('Credo'), _('O Credo, ou Símbolo da fé, é a fórmula com que a Igreja exprime e transmite a sua fé. Os mais importantes são o dos Apóstolos e o niceno-constantinopolitano.')],
+    ['comuns', _('Orações comuns'), _('As orações de todos os dias: o Sinal da Cruz, o Pai-Nosso, o Glória e a oração pelos defuntos.')],
+  ];
+  const ordem = (p) => { const i = GRUPOS.findIndex(([c]) => c === p.category); return i < 0 ? GRUPOS.length : i; };
+  const rotulo = Object.fromEntries(GRUPOS.map(([c, r]) => [c, r]));
+  const items = [...cat.prayers].sort((a, b) => ordem(a) - ordem(b)).map((p) => filterItem({ text: normalize(`${p.title} ${p.summary} ${p.text.join(' ')} ${(p.latin ?? []).join(' ')} ${rotulo[p.category] ?? ''}`), grupo: p.category ?? 'comuns' },
+    `<article><p class="item-grupo">${esc(rotulo[p.category] ?? '')}</p><h2 class="item-t"><a href="${urlOf[p.id]}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></article>`)).join('');
+  const guia = `<div class="oracoes-guia">${GRUPOS.map(([c, r, d]) => `<section aria-labelledby="g-${c}"><h2 id="g-${c}">${esc(r)}</h2><p>${esc(d)}</p></section>`).join('')}</div>`;
   const body = `<div class="miolo pagina">
   ${deco('crucifixo', 'deco--pag deco--crucifixo', DIM.crucifixo[0], DIM.crucifixo[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/']])}
 <h1>${esc(_('Orações'))}</h1>
 <p class="lede">${esc(_('Textos conferidos na fonte, com a procedência e a situação de direitos de cada um. Há um modo de leitura sem distrações em cada oração.'))}</p>
 <p><a class="botao" href="${href('oracoes/rosario/')}">${esc(_('Guia do Rosário'))}</a></p>
+${guia}
 <form class="filtros" data-filter-form role="search" aria-label="${esc(_('Filtrar orações'))}">
   ${searchBox()}
-  <div><label for="grupo">${esc(_('Tipo'))}</label><select id="grupo" data-field="grupo"><option value="">${esc(_('Todas'))}</option><option value="mariana">${esc(_('Marianas'))}</option><option value="geral">${esc(_('Gerais'))}</option></select></div>
+  <div><label for="grupo">${esc(_('Tipo'))}</label><select id="grupo" data-field="grupo"><option value="">${esc(_('Todas'))}</option>${GRUPOS.map(([c, r]) => `<option value="${c}">${esc(r)}</option>`).join('')}</select></div>
   ${resetBtn()}
 </form>
 ${`<p class="contagem" data-contagem role="status" aria-live="polite">${esc(_n('{n} oração(ões)', cat.prayers.length))}</p>`}
