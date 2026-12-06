@@ -793,7 +793,7 @@ function pageArticleIndex(category, intro) {
   const thumb = (a) => (vida && MANIFEST[a.banner] ? `<a class="cap__img" href="${urlOf[a.id]}" tabindex="-1" aria-hidden="true">${img(a.banner, { sizes: '(min-width: 48rem) 14rem, 0px', alt: '' })}</a>` : '');
   const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${vida ? ROMANOS[i] : i + 1}</span>` : ''}${thumb(a)}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(ordered ? a.title.replace(/^\d+\.\s*/, '') : a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
   const body = `<div class="miolo pagina">
-${vida ? `${deco('anjo-vitoriano', 'deco--pag deco--anjo', DIM.anjo[0], DIM.anjo[1])}` : ''}
+${vida ? `${deco('anjo-vitoriano', 'deco--pag deco--anjo', DIM.anjo[0], DIM.anjo[1])}${deco('ramo-barroco-ouro', 'deco--pag deco--ramo-vida', DIM.ramo[0], DIM.ramo[1])}` : ''}
 ${crumbs([[HOME(), ''], [label, `${dir}/`]])}
 <h1>${esc(label)}</h1>
 ${intro}

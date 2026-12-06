@@ -796,3 +796,60 @@ html.cortina.anim::after { bottom: 0; animation-name: cortina-baixo; }
   .capitulos--vida > li:hover .cap__img img { transform: scale(1.05); }
   .capitulos--vida .cap__img img { transition: transform .8s var(--f-ease, ease); }
 }
+
+/* =================== RENASCENTISTA · botões, painéis e cantos (substitui o vidro) =================== */
+:root { --mold-ouro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect x='1.5' y='1.5' width='45' height='45' stroke='%23c9a24b' stroke-width='1.2'/%3E%3Crect x='5.5' y='5.5' width='37' height='37' stroke='%23c9a24b' stroke-opacity='.65' stroke-width='.8'/%3E%3Cg fill='%23e3c27a'%3E%3Cpath d='M5.5 1.2 9.8 5.5 5.5 9.8 1.2 5.5z'/%3E%3Cpath d='M42.5 1.2 46.8 5.5 42.5 9.8 38.2 5.5z'/%3E%3Cpath d='M5.5 38.2 9.8 42.5 5.5 46.8 1.2 42.5z'/%3E%3Cpath d='M42.5 38.2 46.8 42.5 42.5 46.8 38.2 42.5z'/%3E%3C/g%3E%3Cg stroke='%23c9a24b' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M10 5.5c3 0 3.5-2.4 6-2.4M5.5 10c0 3-2.4 3.5-2.4 6M38 5.5c-3 0-3.5-2.4-6-2.4M42.5 10c0 3 2.4 3.5 2.4 6M10 42.5c3 0 3.5 2.4 6 2.4M5.5 38c0-3-2.4-3.5-2.4-6M38 42.5c-3 0-3.5 2.4-6 2.4M42.5 38c0-3 2.4-3.5 2.4-6'/%3E%3C/g%3E%3C/svg%3E"); --mold-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect x='1.5' y='1.5' width='45' height='45' stroke='%235c3f10' stroke-width='1.2'/%3E%3Crect x='5.5' y='5.5' width='37' height='37' stroke='%235c3f10' stroke-opacity='.65' stroke-width='.8'/%3E%3Cg fill='%233b2807'%3E%3Cpath d='M5.5 1.2 9.8 5.5 5.5 9.8 1.2 5.5z'/%3E%3Cpath d='M42.5 1.2 46.8 5.5 42.5 9.8 38.2 5.5z'/%3E%3Cpath d='M5.5 38.2 9.8 42.5 5.5 46.8 1.2 42.5z'/%3E%3Cpath d='M42.5 38.2 46.8 42.5 42.5 46.8 38.2 42.5z'/%3E%3C/g%3E%3Cg stroke='%235c3f10' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M10 5.5c3 0 3.5-2.4 6-2.4M5.5 10c0 3-2.4 3.5-2.4 6M38 5.5c-3 0-3.5-2.4-6-2.4M42.5 10c0 3 2.4 3.5 2.4 6M10 42.5c3 0 3.5 2.4 6 2.4M5.5 38c0-3-2.4-3.5-2.4-6M38 42.5c-3 0-3.5 2.4-6 2.4M42.5 38c0-3 2.4-3.5 2.4-6'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* botões em moldura de iluminura: fio duplo, losangos nos cantos e pequenas volutas; sem pílula e sem vidro */
+.botao, .pedir {
+  --miolo: linear-gradient(180deg, #162055 0%, #0f1740 100%); --texto: #f3deaa; --anel: transparent; --brilho: transparent; --sombra-cor: #000;
+  --mold: var(--mold-ouro);
+  border: 9px solid transparent; border-image: var(--mold) 16 / 9px stretch; border-radius: 0;
+  padding: .3rem 1.15rem; min-height: 3.1rem; box-shadow: none; text-transform: none;
+  font-family: var(--serifa); font-size: 1.12rem; font-weight: 600; letter-spacing: .03em;
+  transition: transform .35s var(--b-ease), filter .35s var(--b-ease), background .3s var(--b-ease), color .3s var(--b-ease);
+}
+.botao:hover, .pedir:hover { box-shadow: none; transform: translateY(-2px); filter: drop-shadow(0 6px 14px #c9a24b55); background: linear-gradient(180deg, #1d2a6e 0%, #131d4d 100%); color: #fff3cf; }
+.botao--luz, .pedir {
+  --mold: var(--mold-escuro); --miolo: linear-gradient(180deg, #f0d695 0%, #d9b565 55%, #bf9a49 100%); --texto: #2a1c06;
+  background: var(--miolo); color: var(--texto);
+}
+.botao--luz:hover, .pedir:hover { background: linear-gradient(180deg, #f8e4ad 0%, #e6c476 55%, #cda655 100%); color: #1b1408; }
+.botao--sec, .botao--fio, .botao--fio-claro { --miolo: transparent; background: transparent; color: var(--f-marfim, #efe6cf); box-shadow: none; }
+.botao--sec:hover, .botao--fio:hover, .botao--fio-claro:hover { background: #c9a24b1f; color: #fff3cf; box-shadow: none; }
+.botao::before, .pedir::before { opacity: .55; }
+a.botao::after { border-radius: 0; width: 1.9rem; height: 1.9rem; transform: rotate(45deg) scale(.7); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 40%, transparent); background-image: none; background-color: color-mix(in srgb, var(--texto) 18%, transparent); }
+a.botao:hover::after { transform: rotate(45deg) scale(.8); }
+a.botao::after { content: '→'; display: grid; place-items: center; font-size: 1rem; color: var(--texto); }
+a.botao::after { rotate: 0deg; }
+.pedir { padding-inline: 1rem; }
+
+/* painel do rodapé: pergaminho escuro com moldura, no lugar do vidro */
+.rodape__vidro {
+  background: linear-gradient(160deg, #101a47 0%, #0b1236 100%); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 22px solid transparent; border-image: var(--mold-ouro) 16 / 22px stretch; border-radius: 0;
+  box-shadow: 0 40px 70px -40px #000c; padding: clamp(1rem, 3vw, 2.4rem);
+}
+.rodape__vidro::before, .rodape__vidro::after, .passagens > .passagem::before, .passagens > .passagem::after {
+  content: ''; position: absolute; width: 4.2rem; height: 4rem; border: 0; border-radius: 0; opacity: .95;
+  background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; pointer-events: none;
+}
+.rodape__vidro::before, .passagens > .passagem::before { top: -1.6rem; left: -1.6rem; right: auto; bottom: auto; }
+.rodape__vidro::after, .passagens > .passagem::after { right: -1.6rem; bottom: -1.6rem; left: auto; top: auto; transform: scale(-1, -1); }
+.passagens > .passagem::before { top: -.5rem; left: -.5rem; width: 3rem; height: 2.9rem; }
+.passagens > .passagem::after { right: -.5rem; bottom: -.5rem; width: 3rem; height: 2.9rem; }
+
+/* título de cada página termina num florão (folha de Aldus entre fios de ouro) */
+.pagina > h1::after, .miolo > h1::after {
+  content: ''; display: block; height: 1.5rem; max-width: 22rem; margin-top: .9rem;
+  background: url("../img/ornamentos/folha-aldus-ouro.webp") center / 1.3rem no-repeat,
+    linear-gradient(90deg, var(--ouro-filete), transparent) left center / calc(50% - 1.3rem) 1px no-repeat,
+    linear-gradient(270deg, var(--ouro-filete), transparent) right center / calc(50% - 1.3rem) 1px no-repeat;
+}
+/* avisos e notas com um canto barroco */
+.aviso, .nota-acervo, .chamada-pedido { position: relative; }
+.aviso::before, .chamada-pedido::before { content: ''; position: absolute; left: -.9rem; top: -.9rem; width: 2.6rem; height: 2.5rem; background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; pointer-events: none; opacity: .9; }
+
+/* A vida de Maria: ramo nas laterais e cantos nas pontas da linha do tempo */
+.capitulos--vida::after { content: ''; position: absolute; right: -1rem; bottom: -1.5rem; width: 4.5rem; height: 4.3rem; background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; transform: scale(-1, -1); opacity: .85; pointer-events: none; }
+.deco--ramo-vida { left: -9rem; top: 28rem; width: 7rem; opacity: .7; transform: scaleX(-1); }
