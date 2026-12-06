@@ -418,7 +418,7 @@ const sourcesLine = (ids = []) =>
     : `<p class="bloco__fontes bloco__fontes--nenhuma">${esc(_('Sem fonte específica: nota editorial do projeto.'))}</p>`;
 
 /** Ornamento decorativo (sem significado para leitores de tela), carregado só quando chega perto da tela. */
-const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546], cruz: [260, 423], medalha: [420, 811], crucifixo: [300, 631], maos: [400, 617], exvoto: [380, 455] };
+const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546], cruz: [260, 423], medalha: [420, 811], crucifixo: [300, 631], maos: [400, 617], exvoto: [380, 455], terco: [300, 719] };
 const deco = (arquivo, cls, w, h) => `<img class="deco ${cls}" src="${asset(`assets/img/ornamentos/${arquivo}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" aria-hidden="true">`;
 const blockId = (i) => `b${i + 1}`;
 /** Letras que têm capitular ilustrada em assets/img/ornamentos (capitular-X-renascentista-ouro.webp). */
@@ -1511,11 +1511,10 @@ function pageRosary() {
   const src = srcById[rosary.sourceId];
   const cycles = rosary.cycles.map((c) => `<section class="ciclo" aria-labelledby="c-${c.id}"><h3 id="c-${c.id}">${esc(c.name)}</h3><p class="meta">${esc(_('Tradicionalmente às {dias}.', { dias: c.days }))}</p><ol>${c.mysteries.map((m) => `<li>${esc(m.name)} <span class="refs">(${esc(bibleRef(m.ref))})</span></li>`).join('')}</ol></section>`).join('');
   const body = `<article class="miolo pagina oracao">
-  ${deco('maos-rosario', 'deco--pag deco--maos', DIM.maos[0], DIM.maos[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/'], [_('Rosário'), '']])}
 <header><p class="sobretitulo">${esc(_('Oração'))}</p><h1>${esc(_('Como rezar o Rosário'))}</h1><p class="lede">${esc(_('Uma oração simples que percorre, com Maria, os mistérios da vida de Jesus. Pode ser rezada devagar, em pouco ou muito tempo.'))}</p>
 <p class="oracao__acoes"><button type="button" class="botao botao--sec" data-leitura-toggle aria-pressed="false">${esc(_('Modo de leitura sem distrações'))}</button></p></header>
-<section><h2>${esc(_('Passo a passo'))}</h2><ol class="passos">${rosary.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+<section class="passo-terco">${deco('rosario-ouro', 'deco--terco', DIM.terco[0], DIM.terco[1])}<h2>${esc(_('Passo a passo'))}</h2><ol class="passos">${rosary.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
 <p class="nota-peq">${esc(rosary.stepsNote)}</p></section>
 <section><h2>${esc(_('Orações usadas'))}</h2><ul>${['ora-sinal-da-cruz', 'ora-ave-maria', 'ora-gloria', 'ora-salve-rainha'].map((id) => `<li><a href="${urlOf[id]}">${esc(pubById[id].title)}</a></li>`).join('')}<li><a href="${urlOf['ora-pai-nosso']}">${esc(pubById['ora-pai-nosso'].title)}</a></li><li><a href="${urlOf['ora-ladainha']}">${esc(pubById['ora-ladainha'].title)}</a></li></ul></section>
 <section><h2>${esc(_('Os vinte mistérios'))}</h2><p>${esc(_('Segundo o sítio do Vaticano, distribuem-se assim: gozosos às segundas e sábados, luminosos às quintas, dolorosos às terças e sextas, gloriosos às quartas e domingos.'))}</p><div class="ciclos">${cycles}</div></section>

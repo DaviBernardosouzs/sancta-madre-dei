@@ -762,3 +762,7 @@ html.cortina.anim::after { bottom: 0; animation-name: cortina-baixo; }
 @media (min-width: 75rem) { .pagina > .deco--pag { display: block; } }
 .deco--medalha { width: 13rem; } .deco--exvoto { width: 11rem; } .deco--cruz { width: 8rem; }
 .deco--crucifixo { width: 8rem; } .deco--maos { width: 12rem; } .deco--espelho { transform: scaleX(-1); }
+
+/* terço dourado ao lado do passo a passo do Rosário: flutua à direita e o texto contorna */
+.passo-terco::after { content: ''; display: block; clear: both; }
+.passo-terco > .deco--terco { position: static; float: right; width: clamp(5.5rem, 16vw, 9rem); height: auto; margin: 0 0 1rem 1.5rem; shape-outside: margin-box; filter: drop-shadow(0 6px 14px #0006); }
