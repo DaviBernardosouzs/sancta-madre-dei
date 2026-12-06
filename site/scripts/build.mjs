@@ -418,7 +418,7 @@ const sourcesLine = (ids = []) =>
     : `<p class="bloco__fontes bloco__fontes--nenhuma">${esc(_('Sem fonte específica: nota editorial do projeto.'))}</p>`;
 
 /** Ornamento decorativo (sem significado para leitores de tela), carregado só quando chega perto da tela. */
-const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546], cruz: [260, 423], medalha: [420, 811], crucifixo: [300, 631], maos: [400, 617], exvoto: [380, 455], terco: [300, 719] };
+const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546], cruz: [260, 423], medalha: [420, 811], crucifixo: [300, 631], maos: [400, 617], exvoto: [380, 455], terco: [300, 719], anjo: [360, 465] };
 const deco = (arquivo, cls, w, h) => `<img class="deco ${cls}" src="${asset(`assets/img/ornamentos/${arquivo}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" aria-hidden="true">`;
 const blockId = (i) => `b${i + 1}`;
 /** Letras que têm capitular ilustrada em assets/img/ornamentos (capitular-X-renascentista-ouro.webp). */
@@ -789,12 +789,15 @@ function pageArticleIndex(category, intro) {
   const dir = ART_DIR[category];
   const ordered = category === 'vida' || category === 'dossie';
   const label = _(CAT_LABEL[category]);
-  const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${i + 1}</span>` : ''}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(ordered ? a.title.replace(/^\d+\.\s*/, '') : a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
+  const vida = category === 'vida';
+  const thumb = (a) => (vida && MANIFEST[a.banner] ? `<a class="cap__img" href="${urlOf[a.id]}" tabindex="-1" aria-hidden="true">${img(a.banner, { sizes: '(min-width: 48rem) 14rem, 0px', alt: '' })}</a>` : '');
+  const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${vida ? ROMANOS[i] : i + 1}</span>` : ''}${thumb(a)}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(ordered ? a.title.replace(/^\d+\.\s*/, '') : a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
   const body = `<div class="miolo pagina">
+${vida ? `${deco('anjo-vitoriano', 'deco--pag deco--anjo', DIM.anjo[0], DIM.anjo[1])}` : ''}
 ${crumbs([[HOME(), ''], [label, `${dir}/`]])}
 <h1>${esc(label)}</h1>
 ${intro}
-<${ordered ? 'ol' : 'ul'} class="capitulos" data-reveal="fade">${list}</${ordered ? 'ol' : 'ul'}>
+<${ordered ? 'ol' : 'ul'} class="capitulos${vida ? ' capitulos--vida' : ''}" data-reveal="fade">${list}</${ordered ? 'ol' : 'ul'}>
 </div>`;
   return { items, dir, html: layout({ title: label, path: `${dir}/`, section: `${dir}/`, body, art: { id: category === 'vida' ? 'obra-david-virgem-paisagem' : 'obra-raphael-entronizada' }, description: _n('{cat}: {n} páginas com fontes identificadas.', items.length, { cat: label }) }) };
 }
