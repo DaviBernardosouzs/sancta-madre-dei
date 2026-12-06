@@ -417,6 +417,9 @@ const sourcesLine = (ids = []) =>
     ? `<p class="bloco__fontes">${_h('Fontes: {lista}', { lista: ids.map((id) => `<a href="${href('biblioteca/')}#fonte-${id}">${esc(srcById[id].title)}</a>`).join('; ') })}</p>`
     : `<p class="bloco__fontes bloco__fontes--nenhuma">${esc(_('Sem fonte específica: nota editorial do projeto.'))}</p>`;
 
+/** Ornamento decorativo (sem significado para leitores de tela), carregado só quando chega perto da tela. */
+const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546] };
+const deco = (arquivo, cls, w, h) => `<img class="deco ${cls}" src="${asset(`assets/img/ornamentos/${arquivo}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" aria-hidden="true">`;
 const blockId = (i) => `b${i + 1}`;
 /** Letras que têm capitular ilustrada em assets/img/ornamentos (capitular-X-renascentista-ouro.webp). */
 const CAPITULARES = new Set(
@@ -550,6 +553,7 @@ function indiceDoSite() {
   const secoes = [...NAV, ...UTIL].filter(([p]) => p !== 'pedidos-de-oracao/' && RESUMO_SECAO[p]);
   return `<section class="secao indice-site" id="indice" aria-labelledby="indice-titulo">
   <div class="miolo">
+    ${deco('virgem-recorte', 'deco--virgem', DIM.virgem[0], DIM.virgem[1])}
     <p class="indice-site__sobre" data-revela>${esc(_('Por onde continuar'))}</p>
     <h2 id="indice-titulo" data-revela>${esc(_('Todos os conteúdos sobre Maria'))}</h2>
     <a class="indice-site__pedir" href="${href('pedidos-de-oracao/')}" data-revela>${VELA}<span class="indice-site__pt">${esc(_('Pedir oração'))}</span><span class="indice-site__pr">${esc(_('Deixe o seu nome e a sua necessidade no mural da semana. Outras pessoas rezam por você.'))}</span><span class="indice-site__seta" aria-hidden="true">→</span></a>
@@ -642,6 +646,7 @@ function pageHome() {
   <div class="f-cena__palco" data-cena-palco>
     ${fundoVideo('poeira', 'f-video--poeira')}
     <div class="f-raios" data-raios aria-hidden="true"></div>
+    ${deco('pomba-espirito-santo', 'deco--pomba', DIM.pomba[0], DIM.pomba[1])}
     <div class="miolo f-cena__grade">
       <figure class="f-quadro f-quadro--cena" data-cena-quadro>
         <div class="f-ouro"><div class="f-quadro__moldura" style="--ar:${MANIFEST[memling.id].ratio};${focusStyle(memling.id)}">${img(memling.id, { sizes: '(min-width: 62rem) 26rem, (min-width: 48rem) 40vw, 72vw', alt: memling.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div></div>
@@ -660,6 +665,7 @@ function pageHome() {
 
 <section class="f-pelicula" id="ato-2" data-pelicula aria-labelledby="pelicula-titulo">
   <div class="miolo f-pelicula__cab">
+    ${deco('ramo-barroco-ouro', 'deco--ramo', DIM.ramo[0], DIM.ramo[1])}
     <p class="f-ato" data-revela><span>${esc(_('Ato II'))}</span> ${esc(_('Treze capítulos'))}</p>
     <h2 id="pelicula-titulo" data-revela>${esc(_('A vida de Maria'))}</h2>
     <p data-revela>${esc(_('Da Nazaré do século I à Igreja nascente. Em cada capítulo, o que diz a Escritura fica separado da doutrina e da tradição.'))}</p>
@@ -678,11 +684,13 @@ function pageHome() {
     <p class="f-ato f-ato--claro" data-revela><span>${esc(_('Ato III'))}</span> ${esc(_('Uma oração'))}</p>
     <h2 id="oracao" class="sr-only">${esc(_('Uma oração'))}</h2>
     <figure class="f-oracao">
+      ${['nw', 'ne', 'sw', 'se'].map((c) => deco('canto-barroco-ouro', `deco--canto deco--${c}`, DIM.canto[0], DIM.canto[1])).join('')}
       ${ORNAMENTO}
       <blockquote aria-label="${esc(ave.title)}" data-ave lang="${L.lang}">${ave.text.slice(0, 2).map((l) => `<p>${palavras(l)}</p>`).join('')}</blockquote>
       <figcaption>${esc(_('{oracao}, na redação do Compêndio do Catecismo no sítio do Vaticano.', { oracao: ave.title }))}</figcaption>
       <p class="f-manto__acoes"><a class="botao botao--luz" href="${href('oracoes/rosario/')}">${esc(_('Rezar o Rosário'))}</a> <a class="botao botao--fio-claro" href="${href('pedidos-de-oracao/')}">${esc(_('Deixar um pedido de oração'))}</a> <button class="botao botao--fio-claro" type="button" data-manto-pause aria-pressed="false" hidden>${esc(_('Pausar o céu estrelado'))}</button></p>
     </figure>
+    ${deco('coracao-chama', 'deco--coracao', DIM.coracao[0], DIM.coracao[1])}
     ${fundoCredito('obra-bellini-madona')}
   </div>
 </section>

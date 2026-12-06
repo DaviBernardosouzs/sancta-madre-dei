@@ -149,7 +149,7 @@
           .fromTo(cluz, { xPercent: -120 }, { xPercent: 260, duration: .9 }, .9)
           .to(cq, { scale: 1.03, duration: .5 }, 1.3);
       } else {
-        g.fromTo(cq, { autoAlpha: .2, scale: .92, filter: 'brightness(.3)' }, { autoAlpha: 1, scale: 1, filter: 'brightness(1)', ease: 'none', scrollTrigger: { trigger: cq, start: 'top 90%', end: 'center 55%', scrub: .6 } });
+        g.fromTo(cq, { autoAlpha: .2, scale: .92 }, { autoAlpha: 1, scale: 1, ease: 'none', scrollTrigger: { trigger: cq, start: 'top 90%', end: 'center 55%', scrub: .6 } });
         g.fromTo(linhas, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 1, stagger: .12, ease: 'power3.out', scrollTrigger: { trigger: linhas[0], start: 'top 88%', once: true } });
       }
     }
@@ -204,7 +204,7 @@
       }
       g.fromTo(q('.f-manto__tecido', manto), { yPercent: -5, scale: 1.08 }, { yPercent: 5, scale: 1, ease: 'none', scrollTrigger: { trigger: manto, start: 'top bottom', end: 'bottom top', scrub: true } });
       var pal = qa('[data-ave] .f-pal', manto);
-      if (pal.length) g.fromTo(pal, { opacity: .18, filter: 'blur(3px)' }, { opacity: 1, filter: 'blur(0px)', ease: 'none', stagger: .06, scrollTrigger: { trigger: q('[data-ave]', manto), start: 'top 82%', end: 'bottom 48%', scrub: .5 } });
+      if (pal.length) g.fromTo(pal, { opacity: .18 }, { opacity: 1, ease: 'none', stagger: .06, scrollTrigger: { trigger: q('[data-ave]', manto), start: 'top 82%', end: 'bottom 48%', scrub: .5 } });
     }
 
     /* ---------- ATO IV: o mapa se acende ---------- */
