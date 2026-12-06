@@ -258,6 +258,18 @@
 /* Escrituras */
 .passagens { display: grid; gap: 0; }
 .passagem { padding: 1.6rem 0; border-top: 1px solid var(--filete); scroll-margin-top: 1.5rem; }
+/* .passagem também é o cartão de navegação entre capítulos (style.css); aqui o bloco da Escritura volta a ser um cartão de leitura em vidro */
+.passagens { gap: 1.25rem; }
+.passagens > .passagem {
+  display: block; grid-template-columns: none; grid-template-rows: none; align-items: initial; overflow: visible; transform: none; transition: box-shadow .4s var(--b-ease, ease), background-color .4s var(--b-ease, ease);
+  padding: clamp(1.25rem, 3vw, 2.25rem); border: 0; border-radius: 1.5rem;
+  background: color-mix(in srgb, var(--papel-3) 62%, transparent);
+  box-shadow: inset 0 1px 0 #ffffff26, inset 0 0 0 1px var(--filete), 0 0 0 4px color-mix(in srgb, var(--ouro-filete) 8%, transparent), 0 24px 40px -30px #0008;
+}
+.passagens > .passagem:hover { transform: none; box-shadow: inset 0 1px 0 #ffffff33, inset 0 0 0 1px var(--ouro-filete), 0 0 0 4px color-mix(in srgb, var(--ouro-filete) 14%, transparent), 0 28px 44px -28px #000a; }
+.passagens > .passagem > * { min-width: 0; }
+.passagem__cab { margin-bottom: .6rem; }
+.passagem__ref { display: inline-flex; padding: .15rem .75rem; border-radius: 2rem; font-size: .8125rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ouro-filete) 60%, transparent); }
 .passagem__cab { display: flex; flex-wrap: wrap; gap: .3rem 1rem; align-items: baseline; }
 .passagem__ref { font-weight: 700; color: var(--ultramar); font-size: 1.0625rem; letter-spacing: .02em; }
 .passagem__t { margin: 0; font-family: var(--serifa); font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.1; }

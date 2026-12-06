@@ -44,6 +44,14 @@ const href = (p = '') => hrefIn(L.code, p);
 /** Arquivos compartilhados entre idiomas (estilos, scripts, fontes, imagens): sempre na raiz. */
 const asset = (p = '') => BASE + p;
 
+// páginas de estudo e documentos, onde a cartela abre com o pergaminho
+const PAGINAS_PERGAMINHO = new Set(['escrituras/', 'padres/', 'concilios/', 'dogmas/', 'latim/', 'mariologia/', 'pesquisa/', 'biblioteca-mariana/']);
+
+// vídeo decorativo de fundo: só ambiente (poeira, tecido); o script video.js decide se toca
+function fundoVideo(nome, extra = '', uma = false) {
+  return `<video class="f-video ${extra}" aria-hidden="true" tabindex="-1" muted ${uma ? 'data-uma' : 'loop'} playsinline disablepictureinpicture disableremoteplayback preload="none" poster="${asset(`assets/img/cinema/${nome}-poster.webp`)}" data-fundo data-webm="${asset(`assets/video/${nome}.webm`)}" data-mp4="${asset(`assets/video/${nome}.mp4`)}"></video>`;
+}
+
 // ---------- carga e validação ----------
 const rawPt = loadContent();
 const errors = validateContent(rawPt);
@@ -201,10 +209,11 @@ function abertura(id, head, { compacta = false } = {}) {
 }
 
 /** Cartela de título (páginas sem obra própria): fundo noturno com estrelas, como a abertura de uma cena. */
-function cartela(body) {
+function cartela(body, perg = false) {
   const sp = splitHead(body);
   if (!sp.head) return body;
   return `<header class="cartela" data-cartela>
+  ${perg ? fundoVideo('pergaminho', 'f-video--perg', true) : ''}
   <canvas class="f-estrelas" data-estrelas aria-hidden="true"></canvas>
   <div class="cartela__luz" aria-hidden="true"></div>
   <div class="miolo cartela__in">${sp.head}</div>
@@ -266,7 +275,8 @@ const clientStrings = () => JSON.stringify({
 });
 
 /** Chama de vela: o sinal do pedido de oração no cabeçalho, no índice e na página dos pedidos. */
-const VELA = `<svg class="pedir__icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2.5c1.9 2.3 3 4 3 5.6a3 3 0 0 1-6 0c0-1.6 1.1-3.3 3-5.6z" fill="currentColor"/><rect x="9" y="12" width="6" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+// vela real (imagem com transparência) usada como ícone de "Pedir oração"
+const VELA = `<img class="pedir__icone" src="${asset('assets/img/cinema/vela.webp')}" srcset="${asset('assets/img/cinema/vela.webp')} 67w" alt="" width="67" height="240" decoding="async">`;
 
 const GLOBE = `<svg class="idioma__icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 2.8c2.6 2.4 4 5.7 4 9.2s-1.4 6.8-4 9.2c-2.6-2.4-4-5.7-4-9.2s1.4-6.8 4-9.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 
@@ -309,7 +319,7 @@ ${APP ? '' : `<link rel="manifest" href="${asset(`manifest.${L.code}.webmanifest
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">`}
 <link rel="preload" href="${asset('assets/fonts/cormorant-garamond-latin-500-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${asset('assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('assets/fonts/plus-jakarta-sans-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('assets/css/style.css')}">
 <link rel="stylesheet" href="${asset('assets/css/cinematic.css')}">
 <link rel="stylesheet" href="${asset('assets/css/filme.css')}">
@@ -350,27 +360,35 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
   </div>
 </header>
 <main id="conteudo" tabindex="-1"${art ? ' class="com-abertura"' : home ? '' : ' class="com-cartela"'}>
-${art ? (() => { const sp = splitHead(body); return abertura(art.id, sp.head, { compacta: !!art.fina }) + sp.body; })() : home ? body : cartela(body)}
+${art ? (() => { const sp = splitHead(body); return abertura(art.id, sp.head, { compacta: !!art.fina }) + sp.body; })() : home ? body : cartela(body, PAGINAS_PERGAMINHO.has(path))}
 </main>
 <footer class="rodape">
-  <div class="miolo rodape__in">
+  ${fundoVideo('vela', 'f-video--vela')}
+  <div class="miolo"><div class="rodape__in rodape__vidro">
+  <div class="rodape__col rodape__col--marca">
     <p class="rodape__marca">Sancta Mater Dei</p>
-    <p class="rodape__pedir"><a href="${href('pedidos-de-oracao/')}">${VELA}${esc(_('Pedir oração'))}</a></p>
-    ${APP ? '' : `<p class="rodape__instalar"><a href="${href('instalar/')}">${esc(_('Instalar no celular (Android e iPhone)'))}</a></p>`}
+    <p class="rodape__pedir"><a class="botao botao--luz" href="${href('pedidos-de-oracao/')}">${VELA}${esc(_('Pedir oração'))}</a></p>
+    ${APP ? '' : `<p class="rodape__instalar"><a class="botao botao--fio" href="${href('instalar/')}">${esc(_('Instalar no celular (Android e iPhone)'))}</a></p>`}
     ${APP ? '' : `<div class="visitas" data-visitas hidden><p class="visitas__n" data-visitas-n></p><p class="visitas__r"><span data-visitas-a></span> · <a href="${href('privacidade/')}#visitas">${esc(_('Contador anônimo, sem cookies'))}</a></p></div>`}
+  </div>
+  <div class="rodape__col rodape__col--texto">
     <p>${_h('Projeto pessoal, independente, gratuito e sem fins lucrativos. <strong>Não é um órgão oficial da Igreja Católica</strong> e não substitui o ensino do Magistério nem a orientação de um pároco ou de um diretor espiritual.')}</p>
     <p>${_h('O conteúdo passou por pesquisa documental, mas ainda não por revisão teológica humana. Encontrou um erro? <a href="{link}">Veja como pedir uma correção</a>.', { link: href('sobre/#correcoes') })}</p>
     ${L.code === DEFAULT_LOCALE ? '' : `<p lang="${L.lang}">${esc(_('Esta é uma tradução do texto de referência em português. Ela ainda não passou por revisão de falantes nativos nem por revisão teológica.'))}</p>`}
-    <p class="rodape__peq">${_h('Sem anúncios, sem rastreamento e sem cadastro. <a href="{galeria}">Galeria de obras</a> · <a href="{fontes}">Fontes e créditos</a> · <a href="{sobre}">Sobre e metodologia</a> · <a href="{priv}">Privacidade</a>', { galeria: href('galeria/'), fontes: href('biblioteca/'), sobre: href('sobre/'), priv: href('privacidade/') })}</p>
-    <p class="rodape__tex">${esc(_('As obras vêm do acervo Open Access do The Metropolitan Museum of Art (CC0) e do Wikimedia Commons; o crédito de cada uma está junto à imagem e na Biblioteca. A textura de tela do fundo foi gerada pelo projeto.'))}</p>
-    ${alternates ? `<nav class="rodape__idiomas" aria-label="${esc(_('Idioma'))}" translate="no">${LOCALES.map((x) => `<a href="${hrefIn(x.code, path)}" hreflang="${x.lang}" lang="${x.lang}" data-idioma="${x.code}"${x.code === L.code ? ' aria-current="true"' : ''}>${esc(x.native)}</a>`).join(' · ')}</nav>` : ''}
   </div>
+  <div class="rodape__base">
+    <p class="rodape__peq">${_h('Sem anúncios, sem rastreamento e sem cadastro. <a href="{galeria}">Galeria de obras</a> · <a href="{fontes}">Fontes e créditos</a> · <a href="{sobre}">Sobre e metodologia</a> · <a href="{priv}">Privacidade</a>', { galeria: href('galeria/'), fontes: href('biblioteca/'), sobre: href('sobre/'), priv: href('privacidade/') }).replace(/<\/a> · <a/g, '</a><a')}</p>
+    <p class="rodape__tex">${esc(_('As obras vêm do acervo Open Access do The Metropolitan Museum of Art (CC0) e do Wikimedia Commons; o crédito de cada uma está junto à imagem e na Biblioteca. A textura de tela do fundo foi gerada pelo projeto.'))}</p>
+    ${alternates ? `<nav class="rodape__idiomas" aria-label="${esc(_('Idioma'))}" translate="no">${LOCALES.map((x) => `<a href="${hrefIn(x.code, path)}" hreflang="${x.lang}" lang="${x.lang}" data-idioma="${x.code}"${x.code === L.code ? ' aria-current="true"' : ''}>${esc(x.native)}</a>`).join('')}</nav>` : ''}
+  </div>
+  </div></div>
 </footer>
 ${LB}
 <script src="${asset('assets/vendor/gsap.min.js')}" fetchpriority="low" defer></script>
 <script src="${asset('assets/vendor/ScrollTrigger.min.js')}" fetchpriority="low" defer></script>
 <script src="${asset('assets/js/filtro.js')}" defer></script>
 <script src="${asset('assets/js/filme.js')}" defer></script>
+<script src="${asset('assets/js/video.js')}" defer></script>
 ${js.map((f) => `<script src="${asset(`assets/js/${f}`)}" defer></script>`).join('\n')}
 ${APP ? '' : `<script src="${asset('assets/js/visitas.js')}" defer></script>
 <script src="${asset('assets/js/pwa.js')}" defer data-base="${BASE}"></script>`}
@@ -586,6 +604,7 @@ function pageHome() {
 <div class="f-progresso" aria-hidden="true"><span data-progresso></span></div>
 
 <section class="f-prologo" data-prologo aria-labelledby="titulo-site">
+  ${fundoVideo('prologo')}
   <canvas class="f-poeira" data-poeira aria-hidden="true"></canvas>
   <div class="f-prologo__aura" aria-hidden="true"></div>
   <div class="miolo f-prologo__grade">
@@ -600,7 +619,7 @@ function pageHome() {
       </p>
     </div>
     <figure class="f-quadro f-quadro--heroi" data-prologo-quadro>
-      <div class="f-quadro__moldura" style="--ar:${MANIFEST[hero.id].ratio};${focusStyle(hero.id)}">${img(hero.id, { sizes: '(min-width: 62rem) min(36vw, 32rem), (min-width: 48rem) 44vw, min(78vw, 34svh)', eager: true, alt: hero.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div>
+      <div class="f-ouro"><div class="f-quadro__moldura" style="--ar:${MANIFEST[hero.id].ratio};${focusStyle(hero.id)}">${img(hero.id, { sizes: '(min-width: 62rem) min(36vw, 32rem), (min-width: 48rem) 44vw, min(78vw, 34svh)', eager: true, alt: hero.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div></div>
       <figcaption class="f-legenda" data-f>${esc(hero.caption)} <span class="legenda__credito">${esc(creditText(hero))} ${originLink(hero)}</span> <a class="link-obra" href="${href('galeria/')}#${hero.id}" data-lightbox="${hero.id}">${seeWork()}</a></figcaption>
     </figure>
   </div>
@@ -609,10 +628,11 @@ function pageHome() {
 
 <section class="f-cena" id="ato-1" data-cena aria-labelledby="cena-titulo">
   <div class="f-cena__palco" data-cena-palco>
+    ${fundoVideo('poeira', 'f-video--poeira')}
     <div class="f-raios" data-raios aria-hidden="true"></div>
     <div class="miolo f-cena__grade">
       <figure class="f-quadro f-quadro--cena" data-cena-quadro>
-        <div class="f-quadro__moldura" style="--ar:${MANIFEST[memling.id].ratio};${focusStyle(memling.id)}">${img(memling.id, { sizes: '(min-width: 62rem) 26rem, (min-width: 48rem) 40vw, 72vw', alt: memling.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div>
+        <div class="f-ouro"><div class="f-quadro__moldura" style="--ar:${MANIFEST[memling.id].ratio};${focusStyle(memling.id)}">${img(memling.id, { sizes: '(min-width: 62rem) 26rem, (min-width: 48rem) 40vw, 72vw', alt: memling.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div></div>
         <figcaption class="f-legenda">${esc(memling.caption)} <span class="legenda__credito">${esc(creditText(memling))} ${originLink(memling)}</span></figcaption>
       </figure>
       <div class="f-cena__texto">
@@ -639,7 +659,7 @@ function pageHome() {
 </section>
 
 <section class="f-manto" id="ato-3" data-manto aria-labelledby="oracao">
-  <div class="f-manto__tecido" aria-hidden="true">${img('obra-bellini-madona:manto', { sizes: '100vw', alt: '' })}</div>
+  <div class="f-manto__tecido" aria-hidden="true">${img('obra-bellini-madona:manto', { sizes: '100vw', alt: '' })}${fundoVideo('manto', 'f-video--fade')}</div>
   <canvas class="f-estrelas" data-estrelas aria-hidden="true"></canvas>
   <div class="f-manto__veu" aria-hidden="true"></div>
   <div class="miolo f-manto__in">
@@ -656,6 +676,7 @@ function pageHome() {
 </section>
 
 <section class="f-mundo" id="ato-4" data-mundo aria-labelledby="mundo-titulo">
+  ${fundoVideo('mapa', 'f-video--mapa', true)}
   <div class="miolo f-mundo__grade">
     <div class="f-mundo__texto">
       <p class="f-ato f-ato--claro" data-revela><span>${esc(_('Ato IV'))}</span> ${esc(_('Títulos, santuários, festas'))}</p>
@@ -676,6 +697,7 @@ function pageHome() {
 </section>
 
 <section class="f-creditos" aria-labelledby="creditos-titulo" data-creditos>
+  ${fundoVideo('vitral', 'f-video--vitral')}
   <div class="miolo f-creditos__in">
     <p class="f-ato f-ato--claro"><span>${esc(_('Fim da apresentação'))}</span></p>
     <h2 id="creditos-titulo">${esc(_('Créditos'))}</h2>
@@ -746,7 +768,7 @@ function pageArticleIndex(category, intro) {
   const dir = ART_DIR[category];
   const ordered = category === 'vida' || category === 'dossie';
   const label = _(CAT_LABEL[category]);
-  const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${i + 1}</span>` : ''}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
+  const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${i + 1}</span>` : ''}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(ordered ? a.title.replace(/^\d+\.\s*/, '') : a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
   const body = `<div class="miolo pagina">
 ${crumbs([[HOME(), ''], [label, `${dir}/`]])}
 <h1>${esc(label)}</h1>
@@ -1929,9 +1951,9 @@ if (isDefault) {
   if (!APP) {
     const pre = [
       'assets/css/responsive.css', 'assets/css/style.css', 'assets/css/cinematic.css', 'assets/css/filme.css', 'assets/css/instalar.css',
-      'assets/js/app.js', 'assets/js/filme.js', 'assets/js/filtro.js', 'assets/js/pwa.js',
+      'assets/js/app.js', 'assets/js/filme.js', 'assets/js/video.js', 'assets/js/filtro.js', 'assets/js/pwa.js',
       'assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js',
-      'assets/fonts/cormorant-garamond-latin-500-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
+      'assets/fonts/cormorant-garamond-latin-500-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-400-normal.woff2',
       'assets/img/favicons/favicon.ico', 'assets/img/favicons/favicon-32x32.png', 'assets/img/favicons/favicon-192x192.png',
       ...LOCALES.map((x) => `${x.prefix}offline/`)
     ].map((p) => BASE + p);
