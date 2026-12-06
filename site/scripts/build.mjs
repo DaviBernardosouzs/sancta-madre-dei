@@ -644,6 +644,7 @@ function pageHome() {
 
 <section class="f-cena" id="ato-1" data-cena aria-labelledby="cena-titulo">
   <div class="f-cena__palco" data-cena-palco>
+    ${fundoVideo('capela', 'f-video--capela')}
     ${fundoVideo('poeira', 'f-video--poeira')}
     <div class="f-raios" data-raios aria-hidden="true"></div>
     ${deco('pomba-espirito-santo', 'deco--pomba', DIM.pomba[0], DIM.pomba[1])}
