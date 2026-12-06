@@ -1208,9 +1208,32 @@ function retratoFig(id) {
   return `<figure class="fig fig--leitura retrato-fig"><div class="quadro" style="--ar:${MANIFEST[id].ratio};${focusStyle(id)}">${img(id, { sizes: '(min-width: 62rem) 26rem, 80vw', alt: im.alt })}</div><figcaption class="legenda"><strong>${esc(_('A imagem venerada.'))}</strong> ${esc(im.caption)} ${creditoLinha(id)}</figcaption></figure>`;
 }
 
+/** Link direto para o lugar no Google Maps (só um link: nenhum conteúdo do Google é carregado na página). */
+const gmapsUrl = (sh) => {
+  const c = sh.place?.coordinates;
+  const q = c ? `${c.lat},${c.lon}` : encodeURIComponent(`${sh.title} ${joinPlace([sh.place?.locality, sh.place?.country])}`);
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+};
+/** Mapinha local: recorte do mapa-múndi do próprio site, com o ponto do lugar. O contorno vem de um <symbol> definido uma vez por página. */
+const MAPA_DEFS = () => `<svg class="mapinha-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="mt-terra" d="${MAPA.d}"/></defs></svg>`;
+function mapinha(sh, { grande = false } = {}) {
+  const c = sh.place?.coordinates;
+  if (!c) return '';
+  const [x, y] = project(c.lon, c.lat);
+  const vw = grande ? MAPA.w * 0.1 : MAPA.w * 0.14, vh = vw * 0.62;
+  const vx = Math.min(Math.max(x - vw / 2, 0), MAPA.w - vw), vy = Math.min(Math.max(y - vh / 2, 0), MAPA.h - vh);
+  const r = vw * 0.018;
+  return `<svg class="mapinha${grande ? ' mapinha--grande' : ''}" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="${esc(_('Mapa de localização: {lugar}', { lugar: sh.title }))}"><rect class="mapinha__mar" x="${vx.toFixed(1)}" y="${vy.toFixed(1)}" width="${vw.toFixed(1)}" height="${vh.toFixed(1)}"/><use href="#mt-terra" class="mapinha__terra"/><circle class="mapinha__halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 2.6).toFixed(2)}"/><circle class="mapinha__ponto" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/></svg>`;
+}
+const botaoMapa = (sh) => `<a class="botao botao--fio mapa-link" href="${esc(gmapsUrl(sh))}" target="_blank" rel="noopener noreferrer">${esc(_('Abrir no Google Maps'))}<span class="sr-only"> ${esc(_('(abre em nova aba)'))}</span></a>`;
+
 function pageShrines() {
   const items = cat.shrines.map((sh) => filterItem({ text: normalize(`${sh.title} ${sh.summary} ${placeLine(sh.place)}`), regiao: macroKey(sh.place.macro) },
-    `<article${sh.photo || sh.portrait ? ' class="com-mini"' : ''}>${miniatura(sh.photo ?? sh.portrait)}<div><h2 class="item-t"><a href="${urlOf[sh.id]}">${esc(sh.title)}</a></h2><p class="meta">${placeLine(sh.place)}</p><p>${esc(sh.summary)}</p>${sh.photo ? `<p class="mini__cred">${esc(_('Foto: {autor} · {licenca}', { autor: _p(imageById[sh.photo].author), licenca: licShort(imageById[sh.photo].license) }))}</p>` : ''}</div></article>`)).join('');
+    `<article class="santuario">
+  <a class="santuario__foto" href="${urlOf[sh.id]}" tabindex="-1" aria-hidden="true">${sh.photo || sh.portrait ? miniatura(sh.photo ?? sh.portrait, '(min-width: 62rem) 13rem, 40vw') : '<span class="santuario__sem" aria-hidden="true">✦</span>'}</a>
+  <div class="santuario__corpo"><p class="santuario__lugar">${placeLine(sh.place)}</p><h2 class="item-t"><a href="${urlOf[sh.id]}">${esc(sh.title)}</a></h2><p>${esc(sh.summary)}</p>${sh.photo ? `<p class="mini__cred">${esc(_('Foto: {autor} · {licenca}', { autor: _p(imageById[sh.photo].author), licenca: licShort(imageById[sh.photo].license) }))}</p>` : ''}</div>
+  <div class="santuario__mapa">${mapinha(sh)}${botaoMapa(sh)}</div>
+</article>`)).join('');
   const body = `<div class="miolo pagina">
   ${deco('cruz-ornada', 'deco--pag deco--cruz', DIM.cruz[0], DIM.cruz[1])}
 ${crumbs([[HOME(), ''], [_('Santuários'), 'santuarios/']])}
@@ -1223,7 +1246,8 @@ ${crumbs([[HOME(), ''], [_('Santuários'), 'santuarios/']])}
   ${resetBtn()}
 </form>
 ${countLine(cat.shrines.length)}
-<ul class="catalogo" data-filter-list>${items}</ul>
+${MAPA_DEFS()}
+<ul class="catalogo catalogo--santuarios" data-filter-list>${items}</ul>
 ${emptyState(_('Nenhum santuário encontrado.'))}
 ${cat.shrines.length === 0 ? `<p class="vazio">${esc(_('Nenhum santuário publicado ainda.'))}</p>` : ''}
 </div>`;
@@ -1242,7 +1266,7 @@ ${sh.gaps?.length ? `<section aria-labelledby="lacunas" class="lacunas"><h2 id="
 ${reviewLine(sh.review)}
 ${relatedBlock(sh)}
 </article>
-<aside class="doc__lado" aria-label="${esc(_('Ficha do santuário'))}"><dl class="ficha">
+<aside class="doc__lado" aria-label="${esc(_('Ficha do santuário'))}">${MAPA_DEFS()}<div class="ficha-mapa">${mapinha(sh, { grande: true })}${botaoMapa(sh)}</div><dl class="ficha">
   <div><dt>${esc(_('Lugar'))}</dt><dd>${placeLine(sh.place)} (${esc(macroLabel(sh.place.macro))})</dd></div>
   ${sh.place.coordinates ? `<div><dt>${esc(_('Coordenadas'))}</dt><dd>${sh.place.coordinates.lat}, ${sh.place.coordinates.lon}<br><span class="nota-peq">${esc(sh.place.coordinates.precision)}</span></dd></div>` : ''}
   ${sh.officialUrl ? `<div><dt>${esc(_('Sítio oficial'))}</dt><dd><a href="${esc(sh.officialUrl)}" rel="noopener">${esc(sh.officialUrl.replace(/^https:\/\//, ''))}</a></dd></div>` : ''}
