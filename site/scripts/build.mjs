@@ -1550,7 +1550,12 @@ function pagePrayers() {
     ['nossa-senhora', _('Nossa Senhora'), _('Orações que pedem a intercessão de Maria ou recordam o seu lugar na história da salvação.')],
     ['santos', _('Santos e anjos'), _('Pedir a um santo ou a um anjo que reze por nós é prática antiga da Igreja; a adoração é devida só a Deus.')],
     ['credo', _('Credo'), _('O Credo, ou Símbolo da fé, é a fórmula com que a Igreja exprime e transmite a sua fé. Os mais importantes são o dos Apóstolos e o niceno-constantinopolitano.')],
-    ['comuns', _('Orações comuns'), _('As orações de todos os dias: o Sinal da Cruz, o Pai-Nosso, o Glória e a oração pelos defuntos.')],
+    ['espirito-santo', _('Espírito Santo'), _('Orações que invocam o Espírito Santo, como o Veni Creator e a Sequência de Pentecostes.')],
+    ['cristo', _('Jesus Cristo'), _('Orações dirigidas a Cristo, como a Alma de Cristo.')],
+    ['atos', _('Atos de fé, esperança, caridade e contrição'), _('Fórmulas breves para renovar as virtudes teologais e pedir perdão.')],
+    ['criacao', _('Criação e paz'), _('Orações pela casa comum e pela fraternidade entre os povos.')],
+    ['defuntos', _('Pelos defuntos'), _('Orações pelos que já partiram.')],
+    ['comuns', _('Orações comuns'), _('As orações de todos os dias: o Sinal da Cruz, o Pai-Nosso, o Glória e outras da liturgia.')],
   ];
   const ordem = (p) => { const i = GRUPOS.findIndex(([c]) => c === p.category); return i < 0 ? GRUPOS.length : i; };
   const rotulo = Object.fromEntries(GRUPOS.map(([c, r]) => [c, r]));

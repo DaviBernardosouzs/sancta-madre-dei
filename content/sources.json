@@ -117,7 +117,20 @@
       "Apêndice, oração pelos defuntos em português: «Dai-lhes, Senhor, o eterno descanso / Entre os esplendores da luz perpétua. / Descansem em paz. Ámen.»",
       "Apêndice, a mesma oração em latim: «Réquiem ætérnam dona eis, Dómine, / et lux perpétua lúceat eis. / Requiéscant in pace. Amen.»",
       "Primeira Parte, Segunda Secção, «O Credo»: texto em português do Símbolo dos Apóstolos e do Credo Niceno-Constantinopolitano.",
-      "Apêndice, orações em português: «Lembrai-vos», «Rainha do Céu (no Tempo Pascal)» e «Ao Anjo da Guarda»."
+      "Apêndice, orações em português: «Lembrai-vos», «Rainha do Céu (no Tempo Pascal)» e «Ao Anjo da Guarda».",
+      "Texto em português de: Benedictus.",
+      "Texto em português de: Te Deum.",
+      "Texto em português de: Vem, ó Espírito Santo (Veni Creator Spiritus).",
+      "Texto em português de: Vem, Espírito Santo (Sequência de Pentecostes).",
+      "Texto em português de: Alma de Cristo.",
+      "Texto em português de: Oração no fim do Santo Rosário.",
+      "Texto em português de: Oração do Incenso (Tradição Copta).",
+      "Texto em português de: Oração de «Adeus ao Altar» (Tradição Siro-Maronita).",
+      "Texto em português de: Oração pelos Defuntos (Tradição bizantina).",
+      "Texto em português de: Acto de Fé.",
+      "Texto em português de: Acto de Esperança.",
+      "Texto em português de: Acto de Caridade.",
+      "Texto em português de: Acto de Contrição."
     ]
   },
   {
@@ -3715,6 +3728,138 @@
     "note": "Versão em português no sítio do Vaticano. Termina com uma oração a São José.",
     "supports": [
       "Oração final, em português: «Salve, guardião do Redentor / e esposo da Virgem Maria! / A vós, Deus confiou o seu Filho; ...»"
+    ]
+  },
+  {
+    "id": "evangelii-gaudium",
+    "type": "magisterio",
+    "title": "Exortação Apostólica Evangelii Gaudium",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20131124_evangelii-gaudium.html",
+    "documentDate": "2013-11-24",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração a Maria, Mãe da evangelização."
+    ]
+  },
+  {
+    "id": "lumen-fidei",
+    "type": "magisterio",
+    "title": "Carta Encíclica Lumen Fidei",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20130629_enciclica-lumen-fidei.html",
+    "documentDate": "2013-06-29",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração a Maria (Lumen Fidei)."
+    ]
+  },
+  {
+    "id": "laudato-si",
+    "type": "magisterio",
+    "title": "Carta Encíclica Laudato Si’",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20150524_enciclica-laudato-si.html",
+    "documentDate": "2015-05-24",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração pela nossa terra.",
+      "Texto em português de: Oração cristã com a criação."
+    ]
+  },
+  {
+    "id": "fratelli-tutti",
+    "type": "magisterio",
+    "title": "Carta Encíclica Fratelli Tutti",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/encyclicals/documents/papa-francesco_20201003_enciclica-fratelli-tutti.html",
+    "documentDate": "2020-10-03",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração ao Criador.",
+      "Texto em português de: Oração cristã ecuménica."
+    ]
+  },
+  {
+    "id": "amoris-laetitia",
+    "type": "magisterio",
+    "title": "Exortação Apostólica Amoris Laetitia",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20160319_amoris-laetitia.html",
+    "documentDate": "2016-03-19",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração à Sagrada Família."
+    ]
+  },
+  {
+    "id": "evangelium-vitae",
+    "type": "magisterio",
+    "title": "Carta Encíclica Evangelium Vitae",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/john-paul-ii/pt/encyclicals/documents/hf_jp-ii_enc_25031995_evangelium-vitae.html",
+    "documentDate": "1995-03-25",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração a Maria, aurora do mundo novo."
+    ]
+  },
+  {
+    "id": "deus-caritas-est",
+    "type": "magisterio",
+    "title": "Carta Encíclica Deus Caritas Est",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/benedict-xvi/pt/encyclicals/documents/hf_ben-xvi_enc_20051225_deus-caritas-est.html",
+    "documentDate": "2005-12-25",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração a Santa Maria, Mãe de Deus (Deus Caritas Est)."
+    ]
+  },
+  {
+    "id": "veritatis-splendor",
+    "type": "magisterio",
+    "title": "Carta Encíclica Veritatis Splendor",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/john-paul-ii/pt/encyclicals/documents/hf_jp-ii_enc_06081993_veritatis-splendor.html",
+    "documentDate": "1993-08-06",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração a Maria, Mãe de misericórdia."
+    ]
+  },
+  {
+    "id": "ecclesia-in-europa",
+    "type": "magisterio",
+    "title": "Exortação Apostólica Ecclesia in Europa",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/john-paul-ii/pt/apost_exhortations/documents/hf_jp-ii_exh_20030628_ecclesia-in-europa.html",
+    "documentDate": "2003-06-28",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Súplica a Maria, Mãe da esperança."
+    ]
+  },
+  {
+    "id": "querida-amazonia",
+    "type": "magisterio",
+    "title": "Exortação Apostólica Querida Amazónia",
+    "institution": "Santa Sé",
+    "url": "https://www.vatican.va/content/francesco/pt/apost_exhortations/documents/papa-francesco_esortazione-ap_20200202_querida-amazonia.html",
+    "documentDate": "2020-02-02",
+    "accessedDate": "2026-12-06",
+    "note": "Texto da oração copiado da página indicada.",
+    "supports": [
+      "Texto em português de: Oração a Maria, Mãe da Amazónia."
     ]
   }
 ]
