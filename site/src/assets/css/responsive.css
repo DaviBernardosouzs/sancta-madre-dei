@@ -95,3 +95,92 @@ body.modo-leitura .oracao__acoes { position: sticky; top: .5rem; right: auto; ma
   .lb__legenda { max-height: 100%; overflow: auto; padding: .25rem; }
 }
 @media (max-height: 39.99rem) { .lb__palco { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; } }
+
+/* ---------- cabeçalho em telas largas: marca à esquerda; "Pedir oração" e "Menu" lado a lado, à direita ---------- */
+@media (min-width: 48rem) {
+  .topo > .miolo { position: relative; flex-wrap: nowrap; justify-content: flex-end; gap: 1rem 1.25rem; padding-block: 1rem; }
+  .topo > .miolo > .topo__linha { display: contents; }
+  .topo .marca { flex: 1 1 auto; align-self: center; }
+  .topo .pedir { flex: none; }
+  .topo > .miolo > .menu { width: auto; flex: none; position: static; }
+  .topo .menu summary { margin: 0; min-height: 44px; align-items: center; padding-inline: .75rem; }
+  /* o painel aberto ocupa a largura do cabeçalho, logo abaixo da linha */
+  .menu__det[open] .menu__painel { position: absolute; left: 0; right: 0; top: 100%; z-index: 40; padding: 1rem 1.25rem 1.25rem; background: var(--papel-3); border: 1px solid var(--filete); border-top: 0; box-shadow: 0 24px 40px -24px #000a; }
+}
+
+/* =================== EXPERIÊNCIA DE APP NO CELULAR =================== */
+.aba, .tour-ctl { display: none; }
+a, button, summary, label, select { -webkit-tap-highlight-color: #c9a24b33; touch-action: manipulation; }
+
+@media (max-width: 47.99rem) {
+  /* barra de abas fixa, ao alcance do polegar, respeitando a área segura do aparelho */
+  .aba {
+    position: fixed; inset: auto 0 0 0; z-index: 70; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+    padding: 0 .25rem env(safe-area-inset-bottom); background: #0b1236; border-top: 1px solid #c9a24b;
+    box-shadow: 0 -10px 24px -14px #000c;
+  }
+  .aba > a, .aba > button {
+    position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem;
+    min-height: 3.6rem; padding: .35rem .15rem; border: 0; background: transparent; color: #cfd3e6; font: inherit; font-size: .7rem; font-weight: 600; letter-spacing: .01em;
+    text-decoration: none; cursor: pointer;
+  }
+  .aba svg { width: 1.45rem; height: 1.45rem; }
+  .aba span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .aba > [aria-current="page"] { color: #f0d695; }
+  .aba > [aria-current="page"]::before { content: ''; position: absolute; top: 0; left: 22%; right: 22%; height: 2px; background: #e3c27a; }
+  .aba > a:active, .aba > button:active { background: #c9a24b22; }
+  body { padding-bottom: calc(3.6rem + env(safe-area-inset-bottom)); }
+  .rodape { padding-bottom: .5rem; }
+  .skip:focus { z-index: 80; }
+
+  /* campos a 16 px: o iPhone não dá zoom ao tocar */
+  input, select, textarea { font-size: 16px; min-height: 2.9rem; }
+  .filtros { display: grid; gap: .75rem; }
+  .filtros > * { min-width: 0; }
+  .botao, .pedir, summary, .filtros button { min-height: 2.9rem; }
+  .f-acoes, .oracao__acoes, .f-manto__acoes { display: grid; gap: .75rem; }
+  .f-acoes .botao, .f-manto__acoes .botao, .oracao__acoes .botao { width: 100%; }
+
+  /* moldura do rodapé mais fina; cantos menores */
+  .rodape__vidro { border-width: 14px; border-image-width: 14px; padding: 1rem; }
+  .rodape__vidro::before { top: -1.2rem; left: -1.2rem; width: 3rem; height: 2.9rem; }
+  .rodape__vidro::after { right: -1.2rem; bottom: -1.2rem; width: 3rem; height: 2.9rem; }
+
+  .tour-ctl { display: inline-flex; align-items: center; min-height: 2.9rem; padding: .4rem .9rem; background: transparent; color: var(--ultramar); border: 1px solid var(--filete); font: inherit; font-size: .9rem; cursor: pointer; }
+
+  /* títulos e textos respiram melhor numa coluna só */
+  .pagina { padding-inline: 0; }
+  h1 { font-size: clamp(1.9rem, 8vw, 2.5rem); line-height: 1.1; overflow-wrap: anywhere; }
+  .capitulos--vida > li { padding-right: .25rem; }
+  .catalogo > li, .capitulos li { padding-block: 1.1rem; }
+}
+
+/* ---------- tour de boas-vindas ---------- */
+.tour { position: fixed; inset: 0; z-index: 2147482000; pointer-events: auto; }
+.tour__foco {
+  position: fixed; border-radius: .6rem; box-shadow: 0 0 0 100vmax #050a22e6, 0 0 0 2px #e3c27a, 0 0 22px 2px #e3c27a88;
+  transition: left .35s ease, top .35s ease, width .35s ease, height .35s ease; pointer-events: none;
+}
+.tour--centro .tour__foco { box-shadow: 0 0 0 100vmax #050a22e6; border-radius: 50%; }
+.tour__cartao {
+  position: fixed; left: .75rem; right: .75rem; bottom: calc(.75rem + env(safe-area-inset-bottom)); max-width: 28rem; margin-inline: auto;
+  padding: 1.1rem 1.15rem 1rem; background: #0e1740; color: #f1e8d2; outline: 0;
+  border: 12px solid transparent; border-image: var(--mold-ouro) 16 / 12px stretch;
+  box-shadow: 0 24px 50px -20px #000;
+}
+.tour--cartao-cima .tour__cartao { bottom: auto; top: calc(.75rem + env(safe-area-inset-top)); }
+.tour__passo { margin: 0 0 .15rem; font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: #e3c27a; }
+.tour__t { margin: 0 0 .35rem; font-family: var(--serifa, serif); font-size: 1.45rem; line-height: 1.15; color: #fff3cf; }
+.tour__x { margin: 0 0 .6rem; font-size: .98rem; line-height: 1.5; color: #d9dcec; }
+.tour__link { display: inline-block; margin-bottom: .6rem; color: #f0d695; font-size: .95rem; }
+.tour__pontos { display: flex; gap: .4rem; margin: .1rem 0 .8rem; }
+.tour__pontos i { width: .5rem; height: .5rem; border-radius: 50%; background: #c9a24b44; }
+.tour__pontos i.on { background: #e3c27a; transform: scale(1.25); }
+.tour__acoes { display: flex; align-items: center; gap: .5rem; }
+.tour__espaco { flex: 1; }
+.tour__btn { min-height: 2.75rem; padding: .35rem 1rem; font: inherit; font-size: .95rem; font-weight: 700; cursor: pointer; border: 1px solid #c9a24b; }
+.tour__btn--fio { background: transparent; color: #e9d9a8; }
+.tour__btn--ouro { background: linear-gradient(180deg, #f0d695, #cda655); color: #1b1408; }
+.tour__btn:focus-visible, .tour__link:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 3px; }
+.tour-aberto { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) { .tour__foco { transition: none; } }

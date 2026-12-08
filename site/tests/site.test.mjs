@@ -95,7 +95,7 @@ test('toda página com abertura mostra crédito (autoria e licença) e link "Ver
 
 test('imagens do capítulo têm dimensões declaradas, srcset e carregamento adequado', () => {
   const html = read('vida-de-maria/anunciacao/index.html');
-  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('data-lb-img'));
+  const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]).filter((t) => !t.includes('data-lb-img') && !t.includes('class="deco '));
   assert.ok(imgs.length >= 3);
   for (const t of imgs) assert.ok(/width="\d+"/.test(t) && /height="\d+"/.test(t) && /srcset="/.test(t), t.slice(0, 80));
   assert.ok(imgs.some((t) => t.includes('fetchpriority="high"')), 'imagem principal sem prioridade');

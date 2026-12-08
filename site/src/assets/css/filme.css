@@ -18,10 +18,9 @@
 
 /* ---------- grão de película e vinheta (decorativos, sobre toda a página) ---------- */
 body::after {
-  content: ''; position: fixed; inset: -50%; z-index: 90; pointer-events: none; opacity: .045;
+  content: ''; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .045;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .1 0 0 0 0 .09 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
-.anim:not(.anim-off) body::after { animation: f-grao 1.2s steps(6) infinite; }
 @keyframes f-grao {
   0% { transform: translate(0, 0); } 20% { transform: translate(-3%, 2%); } 40% { transform: translate(2%, -3%); }
   60% { transform: translate(-2%, -1%); } 80% { transform: translate(3%, 3%); } 100% { transform: translate(0, 0); }
@@ -372,3 +371,541 @@ html:not(.js) .inicio .topo, html:not(.js) .f-prologo { color: var(--f-marfim); 
 .mapa__atalhos button[aria-pressed="true"] { background: #111a3d; color: #f0d695; border-color: #111a3d; }
 @media (max-width: 47.99rem) { .mapa__atalhos { flex-wrap: nowrap; overflow-x: auto; padding-bottom: .3rem; } .mapa__atalhos button { flex: none; } }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mapa__atalhos button { color: #d9cfb8; } :root:not([data-theme="light"]) .mapa__atalhos button[aria-pressed="true"] { background: #e3c27a; color: #1b1408; border-color: #e3c27a; } }
+
+/* =================== CAMADA DE ATMOSFERA (vídeos e texturas do Higgsfield) ===================
+   Decorativa: sem texto e sem figuras. Tudo some ou fica parado em movimento reduzido. */
+.f-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; pointer-events: none; }
+.f-prologo > .f-video { mix-blend-mode: screen; opacity: .85; }
+.anim:not(.anim-off) .f-video--fade { opacity: 0; transition: opacity 1.6s var(--f-ease); }
+.anim:not(.anim-off) .f-video--fade.is-on { opacity: 1; }
+.sem-movimento .f-video--fade { display: none; }
+.f-manto__tecido .f-video { z-index: 1; filter: saturate(1.15) brightness(.9); }
+
+/* geometria sagrada em fio de ouro, ao fundo do mapa */
+.f-mundo { isolation: isolate; }
+.f-mundo::before {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; width: min(120vmin, 1100px); aspect-ratio: 1; left: -8%; top: 50%; translate: 0 -50%;
+  background: url("../img/cinema/geometria.webp") center / cover no-repeat; mix-blend-mode: screen; opacity: .28;
+  mask-image: radial-gradient(circle, #000 35%, transparent 70%); -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .anim:not(.anim-off) .f-mundo::before { animation: f-geometria 240s linear infinite; }
+}
+@keyframes f-geometria { to { rotate: 360deg; } }
+
+/* paisagem em perspectiva atmosférica sob a Anunciação */
+.f-cena__palco::before {
+  content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  background: url("../img/cinema/paisagem.webp") center 70% / cover no-repeat; opacity: .17; filter: saturate(.8) brightness(.8);
+  mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent); -webkit-mask-image: linear-gradient(transparent, #000 25%, #000 75%, transparent);
+}
+
+/* pergaminho sob o texto de leitura, só no tema claro */
+@media (prefers-color-scheme: light) {
+  body { background-image: linear-gradient(#f8f1e1d1, #f8f1e1d1), url("../img/cinema/pergaminho.webp"); background-size: cover; background-attachment: fixed; }
+}
+
+/* moldura dourada (Higgsfield, PNG transparente) em 9 fatias: cantos intactos, laterais esticam */
+.f-ouro {
+  --mt: 2.4rem; --mr: 2.25rem; --mb: 2.6rem; --ml: 2.35rem;
+  position: relative; padding: var(--mt) var(--mr) var(--mb) var(--ml);
+  filter: drop-shadow(0 28px 36px #000a);
+}
+.f-ouro::after {
+  content: ''; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  border-style: solid; border-color: transparent; border-width: var(--mt) var(--mr) var(--mb) var(--ml);
+  border-image: url("../img/cinema/moldura.webp") 225 210 245 222 / var(--mt) var(--mr) var(--mb) var(--ml) stretch;
+}
+.f-ouro .f-quadro__moldura { box-shadow: none; outline: 0; }
+@media (max-width: 47.99rem) { .f-ouro { --mt: 1.6rem; --mr: 1.5rem; --mb: 1.75rem; --ml: 1.6rem; } }
+
+/* poeira dourada sobre os Atos I e IV; vitral nos créditos */
+.f-video--poeira { mix-blend-mode: screen; opacity: .55; }
+.f-creditos { isolation: isolate; }
+.f-video--vitral {
+  inset: 0 auto 0 30%; width: 100%; opacity: .5; filter: saturate(1.1) brightness(.9);
+  mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(transparent, #000 22%, #000 70%, transparent); mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 35%), linear-gradient(transparent, #000 22%, #000 70%, transparent); -webkit-mask-composite: source-in;
+}
+@media (max-width: 47.99rem) { .f-video--vitral { inset: 0; width: 100%; opacity: .3; } }
+
+/* estudo de mãos em traço dourado (inverso do original em sanguínea), sob a Anunciação */
+.f-cena__palco::after {
+  content: ''; position: absolute; z-index: -1; pointer-events: none; right: -3%; bottom: -2%; width: min(46vw, 42rem); aspect-ratio: 1000 / 760;
+  background: url("../img/cinema/maos.webp") center / contain no-repeat; mix-blend-mode: screen; opacity: .24;
+  mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 40%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 62% 62% at 50% 50%, #000 40%, transparent 100%);
+}
+@media (max-width: 47.99rem) { .f-cena__palco::after { display: none; } }
+
+/* tecido azul-noite sob o texto de leitura, só no tema escuro */
+@media (prefers-color-scheme: dark) {
+  body { background-image: linear-gradient(#0f1530cc, #0f1530cc), url("../img/cinema/pergaminho-escuro.webp"); background-size: cover; background-attachment: fixed; }
+}
+
+/* vela no rodapé de todas as páginas: espelhada, para a chama ficar à direita do texto */
+.rodape { isolation: isolate; overflow: clip; }
+.f-video--vela {
+  inset: 0 0 0 auto; width: 62%; transform: scaleX(-1); opacity: .55; filter: saturate(.9) brightness(.85);
+  mask-image: linear-gradient(90deg, #000 25%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 25%, transparent);
+}
+@media (max-width: 47.99rem) { .f-video--vela { width: 100%; opacity: .3; } }
+
+/* =================== BOTÕES · folha de ouro e tinta ultramar ===================
+   Cada botão é uma peça em duas camadas, como uma iluminura: miolo (folha de ouro ou tinta) e um anel
+   fino de ouro ao redor, com raio concêntrico. Link de ação ganha o selo circular com a seta, que se
+   desloca ao passar o mouse. Só transform e opacity se movem; a cor nunca depende só do movimento. */
+:root {
+  --b-ease: cubic-bezier(.32, .72, 0, 1);
+  --b-ouro-claro: #f4dd9f; --b-ouro: #e3c27a; --b-ouro-fundo: #c79f52; --b-tinta: #1b1408;
+  --seta-tinta: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231b1408' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12h13M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+  --seta-ouro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f0d695' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12h13M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+  --seta-ultramar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231d3a8c' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.5 12h13M13.5 6.5 19 12l-5.5 5.5'/%3E%3C/svg%3E");
+}
+
+.botao, .pedir {
+  --miolo: linear-gradient(165deg, #2a4cad 0%, #1d3a8c 52%, #14296b 100%);
+  --texto: #f6e6b8; --anel: #1d3a8c; --brilho: #ffffff38; --sombra-cor: #1d3a8c;
+  position: relative; isolation: isolate; overflow: hidden;
+  display: inline-flex; align-items: center; justify-content: center; gap: .85rem;
+  min-height: 3rem; padding: .5rem 1.6rem; border: 0; border-radius: 2rem;
+  font: inherit; font-size: 1rem; font-weight: 700; letter-spacing: .015em; line-height: 1.2; text-decoration: none; text-align: center;
+  color: var(--texto); background: var(--miolo);
+  box-shadow: inset 0 1px 0 var(--brilho), inset 0 -1px 0 #0b102466,
+              0 0 0 3px color-mix(in srgb, var(--anel) 10%, transparent),
+              0 0 0 4px color-mix(in srgb, var(--anel) 28%, transparent),
+              0 18px 26px -16px color-mix(in srgb, var(--sombra-cor) 70%, transparent);
+  transition: transform .5s var(--b-ease), box-shadow .5s var(--b-ease), background-color .3s var(--b-ease), color .3s var(--b-ease);
+}
+/* brilho de folha de ouro que atravessa o botão */
+.botao::before, .pedir::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: linear-gradient(105deg, transparent 30%, #fff6dc55 48%, transparent 66%);
+  transform: translateX(-130%); transition: transform .9s var(--b-ease);
+}
+.botao:hover, .pedir:hover {
+  color: var(--texto); background: var(--miolo); border-color: transparent; transform: translateY(-2px);
+  box-shadow: inset 0 1px 0 var(--brilho), inset 0 -1px 0 #0b102466,
+              0 0 0 3px color-mix(in srgb, var(--anel) 14%, transparent),
+              0 0 0 4px color-mix(in srgb, var(--anel) 46%, transparent),
+              0 24px 30px -16px color-mix(in srgb, var(--sombra-cor) 80%, transparent);
+}
+.botao:hover::before, .pedir:hover::before { transform: translateX(130%); }
+.botao:active, .pedir:active { transform: translateY(0) scale(.98); transition-duration: .15s; }
+.botao:focus-visible, .pedir:focus-visible { outline: 2px solid var(--foco); outline-offset: 7px; }
+
+/* selo circular com a seta, só nos links de ação */
+a.botao { padding-right: .4rem; }
+a.botao::after {
+  content: ''; flex: none; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+  background: var(--seta, var(--seta-ouro)) center / 1.05rem no-repeat, color-mix(in srgb, var(--texto) 14%, transparent);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 22%, transparent);
+  transition: transform .5s var(--b-ease), background-color .3s var(--b-ease);
+}
+a.botao:hover::after { transform: translate(3px, -1px) scale(1.08); background-color: color-mix(in srgb, var(--texto) 24%, transparent); }
+button.botao { padding-inline: 1.7rem; }
+
+/* folha de ouro: ação principal */
+.botao--luz {
+  --miolo: linear-gradient(165deg, var(--b-ouro-claro) 0%, var(--b-ouro) 48%, var(--b-ouro-fundo) 100%);
+  --texto: var(--b-tinta); --anel: #e3c27a; --brilho: #fffbe8cc; --sombra-cor: #b8893a; --seta: var(--seta-tinta);
+  background: var(--miolo); border: 0; color: var(--texto);
+}
+.botao--luz:hover { background: var(--miolo); color: var(--texto); }
+
+/* fio: ação secundária em vidro, o anel e o texto herdam a cor do contexto */
+.botao--sec, .botao--fio, .botao--fio-claro {
+  --miolo: color-mix(in srgb, currentColor 5%, transparent);
+  --brilho: color-mix(in srgb, currentColor 14%, transparent); --anel: currentColor; --sombra-cor: transparent;
+  --texto: currentColor; --seta: var(--seta-ultramar);
+  background: var(--miolo); color: var(--ultramar);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 38%, transparent),
+              0 0 0 3px color-mix(in srgb, currentColor 6%, transparent),
+              0 0 0 4px color-mix(in srgb, currentColor 16%, transparent);
+}
+.botao--sec:hover, .botao--fio:hover, .botao--fio-claro:hover {
+  background: color-mix(in srgb, currentColor 11%, transparent); color: inherit;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 70%, transparent),
+              0 0 0 3px color-mix(in srgb, currentColor 10%, transparent),
+              0 0 0 4px color-mix(in srgb, currentColor 30%, transparent),
+              0 18px 26px -18px #000a;
+}
+.botao--sec:hover { color: var(--noite); }
+.botao--sec::before, .botao--fio::before, .botao--fio-claro::before { background: linear-gradient(105deg, transparent 30%, color-mix(in srgb, currentColor 18%, transparent) 48%, transparent 66%); }
+a.botao--sec::after { background-color: color-mix(in srgb, currentColor 10%, transparent); }
+.botao--fio, .botao--fio-claro, .faixa-oracao .botao--sec { --seta: var(--seta-ouro); }
+.botao--fio { color: var(--f-marfim); }
+.botao--fio-claro { color: var(--f-marfim); }
+.faixa-oracao .botao--sec:hover, .botao--fio:hover, .botao--fio-claro:hover { color: #fff; }
+
+@media (prefers-color-scheme: dark) {
+  /* à noite o botão padrão vira folha de ouro, a tinta some no fundo escuro */
+  .botao:not(.botao--sec):not(.botao--fio):not(.botao--fio-claro):not(.botao--luz) {
+    --miolo: linear-gradient(165deg, var(--b-ouro-claro) 0%, var(--b-ouro) 48%, var(--b-ouro-fundo) 100%);
+    --texto: var(--b-tinta); --anel: #e3c27a; --brilho: #fffbe8cc; --sombra-cor: #b8893a; --seta: var(--seta-tinta);
+  }
+  .botao--sec { color: var(--ouro); --seta: var(--seta-ouro); }
+  .botao--sec:hover { color: var(--b-ouro-claro); }
+  .pedir { --miolo: linear-gradient(165deg, var(--b-ouro-claro) 0%, var(--b-ouro) 48%, var(--b-ouro-fundo) 100%); --texto: var(--b-tinta); --anel: #e3c27a; --brilho: #fffbe8cc; --sombra-cor: #b8893a; }
+}
+
+/* Pedir oração (cabeçalho): ouro no tema escuro, tinta no claro */
+.pedir { min-height: 2.75rem; padding: .35rem 1.15rem; gap: .5rem; font-size: .9375rem; border: 0; }
+.pedir[aria-current="page"] { --miolo: linear-gradient(165deg, var(--b-ouro-claro), var(--b-ouro) 50%, var(--b-ouro-fundo)); --texto: var(--b-tinta); background: var(--miolo); color: var(--texto); }
+.pedir__icone { transition: transform .5s var(--b-ease); }
+.pedir:hover .pedir__icone { transform: translateY(-1px) scale(1.12); }
+
+/* tamanho do texto: três peças dentro de uma cápsula só */
+.texto-ctl { border: 0; border-radius: 2rem; overflow: hidden; background: color-mix(in srgb, currentColor 5%, transparent); box-shadow: inset 0 0 0 1px var(--filete), 0 0 0 3px color-mix(in srgb, var(--ouro-filete) 12%, transparent); }
+.texto-ctl button { transition: background-color .3s var(--b-ease), transform .3s var(--b-ease); }
+.texto-ctl button + button { border-left: 0; position: relative; }
+.texto-ctl button + button::before { content: ''; position: absolute; left: 0; top: 28%; bottom: 28%; width: 1px; background: color-mix(in srgb, currentColor 22%, transparent); }
+.texto-ctl button:active { transform: scale(.94); }
+.texto-ctl button:focus-visible { outline-offset: -4px; border-radius: 2rem; }
+.inicio .topo .texto-ctl { box-shadow: inset 0 0 0 1px #e3c27a55, 0 0 0 3px #e3c27a14; }
+
+/* Ler sem animações: botão discreto com ponto de estado */
+.movimento-ctl { border: 0; border-radius: 2rem; padding: .35rem 1rem .35rem .85rem; display: inline-flex; align-items: center; gap: .55rem; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ouro-filete) 55%, transparent); transition: background-color .3s var(--b-ease), box-shadow .3s var(--b-ease), transform .3s var(--b-ease); }
+.movimento-ctl::before { content: ''; width: .5rem; height: .5rem; border-radius: 50%; background: var(--ouro-filete); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ouro-filete) 25%, transparent); }
+.movimento-ctl[aria-pressed="true"]::before { background: transparent; box-shadow: inset 0 0 0 1.5px var(--ouro-filete); }
+.movimento-ctl:hover { box-shadow: inset 0 0 0 1px var(--ouro-filete); }
+.movimento-ctl:active { transform: scale(.97); }
+
+@media (prefers-reduced-motion: reduce) {
+  .botao, .pedir, .botao::after, .botao::before, .pedir::before { transition: none; }
+  .botao:hover, .pedir:hover { transform: none; }
+}
+@media (max-width: 47.99rem) { .botao, .pedir { border-radius: 1.6rem; } }
+
+/* pergaminho abrindo na abertura do Dossiê: toca uma vez e fica no quadro final, sob um véu para o título ler bem */
+.f-video--perg { opacity: .4; filter: saturate(.85); mask-image: linear-gradient(90deg, transparent 5%, #000 55%), linear-gradient(transparent, #000 25%, #000 80%, transparent); mask-composite: intersect; -webkit-mask-image: linear-gradient(90deg, transparent 5%, #000 55%), linear-gradient(transparent, #000 25%, #000 80%, transparent); -webkit-mask-composite: source-in; }
+
+/* =================== RODAPÉ · vidro sobre a luz da vela =================== */
+.rodape { background: radial-gradient(ellipse at 85% 100%, #2a3a66, transparent 62%), #0d1330; margin-top: var(--e5); padding-block: clamp(2.5rem, 6vw, 5rem) max(2.5rem, env(safe-area-inset-bottom)); }
+.rodape__vidro {
+  display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.5fr); gap: 2.25rem clamp(2rem, 6vw, 5.5rem);
+  padding: clamp(1.5rem, 4vw, 3.25rem); border-radius: 2rem;
+  background: linear-gradient(150deg, #ffffff17 0%, #ffffff08 55%, #ffffff0d 100%);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+  box-shadow: inset 0 1px 0 #ffffff2e, inset 0 0 0 1px #ffffff1c, 0 0 0 5px #e3c27a0d, 0 40px 70px -40px #000c;
+}
+.rodape__col { display: grid; align-content: start; gap: 1.1rem; min-width: 0; }
+.rodape__col p { margin: 0; }
+.rodape__marca { font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem) !important; line-height: 1; letter-spacing: .005em; }
+.rodape__marca::after { content: ''; display: block; width: 3.2rem; height: 1px; margin-top: 1.1rem; background: linear-gradient(90deg, #e3c27a, transparent); }
+.rodape__pedir, .rodape__instalar { display: flex; }
+.rodape a.botao { color: var(--texto); text-decoration: none; }
+.rodape a.botao--fio { color: var(--f-marfim); }
+.rodape a.botao--fio:hover { color: #fff; }
+.rodape__col--texto p { font-size: .98rem; line-height: 1.7; color: #d3d6e6; max-width: 60ch; }
+.rodape__col--texto strong { color: #fff6dc; font-weight: 600; }
+.rodape__col--texto a { text-decoration-color: #e3c27a66; text-underline-offset: .25em; }
+.rodape__col--texto a:hover { text-decoration-color: currentColor; }
+.rodape__base { grid-column: 1 / -1; display: grid; gap: 1rem; padding-top: 1.75rem; border-top: 1px solid #ffffff1a; }
+.rodape__base p { margin: 0; max-width: none; }
+.rodape__peq { font-size: .875rem; color: #bfc4d8; display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .4rem; }
+.rodape__peq a { display: inline-flex; align-items: center; min-height: 2.25rem; padding: .2rem .8rem; border-radius: 2rem; text-decoration: none; color: #f0d995; box-shadow: inset 0 0 0 1px #e3c27a33; transition: background-color .3s var(--b-ease), box-shadow .3s var(--b-ease), transform .3s var(--b-ease); }
+.rodape__peq a:hover { background: #e3c27a1a; box-shadow: inset 0 0 0 1px #e3c27a88; transform: translateY(-1px); }
+.rodape__tex { font-size: .8125rem; line-height: 1.6; color: #9aa1bd; max-width: 78ch !important; margin-top: 0 !important; }
+.rodape__idiomas { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; line-height: 1; }
+.rodape__idiomas a { min-height: 2.25rem; display: inline-flex; align-items: center; padding: .3rem .85rem; border-radius: 2rem; font-size: .8125rem; text-decoration: none; color: #cfd3e6; box-shadow: inset 0 0 0 1px #ffffff1f; transition: background-color .3s var(--b-ease), color .3s var(--b-ease), box-shadow .3s var(--b-ease); }
+.rodape__idiomas a:hover { background: #ffffff12; color: #fff; }
+.rodape__idiomas a[aria-current="true"] { background: #e3c27a; color: #1b1408; font-weight: 700; box-shadow: none; }
+.rodape .visitas { font-size: .8125rem; color: #aab0c8; }
+@media (max-width: 52rem) { .rodape__vidro { grid-template-columns: 1fr; border-radius: 1.5rem; } }
+
+/* mapa antigo com os pontos de luz acendendo (toca uma vez), atrás do atlas do Ato IV */
+.f-video--mapa {
+  inset: 0 0 0 auto; width: 68%; opacity: .5; filter: saturate(.9) brightness(.9);
+  mask-image: linear-gradient(90deg, transparent, #000 38%), radial-gradient(ellipse 80% 80% at 60% 50%, #000 45%, transparent 100%); mask-composite: intersect;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%), radial-gradient(ellipse 80% 80% at 60% 50%, #000 45%, transparent 100%); -webkit-mask-composite: source-in;
+}
+@media (max-width: 62rem) { .f-video--mapa { width: 100%; opacity: .3; } }
+
+/* =================== ORNAMENTOS · iluminura em CSS puro =================== */
+:root {
+  --estrela-ouro: url("../img/ornamentos/folha-aldus-ouro.webp");
+}
+
+/* capitular: a primeira letra do capítulo, em ouro, como numa página de livro de horas */
+.leitura__corpo section.bloco:first-of-type .bloco__titulo + p::first-letter {
+  float: left; font-family: var(--serifa); font-weight: 600; font-size: 3.4em; line-height: .78; padding: .08em .1em 0 0; color: var(--ouro);
+  text-shadow: 0 1px 0 #ffffff33, 0 0 22px color-mix(in srgb, var(--ouro-filete) 45%, transparent);
+}
+
+/* capitular ilustrada (imagem em ouro e esmalte) quando existe para a letra; o texto continua no HTML */
+section.bloco[data-capitular] .bloco__titulo + p::first-letter {
+  float: left; font-size: 4.2rem; line-height: 1.02; margin: .2rem .7rem 0 0; padding: 0 .32em;
+  color: transparent; text-shadow: none; background: var(--cap) center / contain no-repeat;
+}
+section.bloco[data-capitular="a"] { --cap: url("../img/ornamentos/capitular-a-renascentista-ouro.webp"); }
+section.bloco[data-capitular="b"] { --cap: url("../img/ornamentos/capitular-b-renascentista-ouro.webp"); }
+section.bloco[data-capitular="c"] { --cap: url("../img/ornamentos/capitular-c-renascentista-ouro.webp"); }
+section.bloco[data-capitular="d"] { --cap: url("../img/ornamentos/capitular-d-renascentista-ouro.webp"); }
+section.bloco[data-capitular="e"] { --cap: url("../img/ornamentos/capitular-e-renascentista-ouro.webp"); }
+section.bloco[data-capitular="f"] { --cap: url("../img/ornamentos/capitular-f-renascentista-ouro.webp"); }
+section.bloco[data-capitular="g"] { --cap: url("../img/ornamentos/capitular-g-renascentista-ouro.webp"); }
+section.bloco[data-capitular="h"] { --cap: url("../img/ornamentos/capitular-h-renascentista-ouro.webp"); }
+section.bloco[data-capitular="i"] { --cap: url("../img/ornamentos/capitular-i-renascentista-ouro.webp"); }
+section.bloco[data-capitular="l"] { --cap: url("../img/ornamentos/capitular-l-renascentista-ouro.webp"); }
+section.bloco[data-capitular="m"] { --cap: url("../img/ornamentos/capitular-m-renascentista-ouro.webp"); }
+section.bloco[data-capitular="n"] { --cap: url("../img/ornamentos/capitular-n-renascentista-ouro.webp"); }
+section.bloco[data-capitular="o"] { --cap: url("../img/ornamentos/capitular-o-renascentista-ouro.webp"); }
+section.bloco[data-capitular="p"] { --cap: url("../img/ornamentos/capitular-p-renascentista-ouro.webp"); }
+section.bloco[data-capitular="q"] { --cap: url("../img/ornamentos/capitular-q-renascentista-ouro.webp"); }
+section.bloco[data-capitular="r"] { --cap: url("../img/ornamentos/capitular-r-renascentista-ouro.webp"); }
+section.bloco[data-capitular="s"] { --cap: url("../img/ornamentos/capitular-s-renascentista-ouro.webp"); }
+section.bloco[data-capitular="t"] { --cap: url("../img/ornamentos/capitular-t-renascentista-ouro.webp"); }
+section.bloco[data-capitular="u"] { --cap: url("../img/ornamentos/capitular-u-renascentista-ouro.webp"); }
+section.bloco[data-capitular="v"] { --cap: url("../img/ornamentos/capitular-v-renascentista-ouro.webp"); }
+
+/* divisor entre blocos de um capítulo: fio de ouro com estrela de oito pontas */
+.leitura__corpo > .bloco + .bloco { position: relative; margin-top: clamp(3.5rem, 7vw, 5rem); }
+.leitura__corpo > .bloco + .bloco::before {
+  content: ''; position: absolute; left: 0; right: 0; top: calc(clamp(3.5rem, 7vw, 5rem) / -2 - .7rem); height: 1.4rem; pointer-events: none;
+  background:
+    var(--estrela-ouro) center / 1.35rem no-repeat,
+    linear-gradient(90deg, transparent, var(--ouro-filete)) left center / calc(50% - 1.2rem) 1px no-repeat,
+    linear-gradient(270deg, transparent, var(--ouro-filete)) right center / calc(50% - 1.2rem) 1px no-repeat;
+  opacity: .75; max-width: 28rem;
+}
+
+/* progresso da home como um rosário: as contas se acendem conforme se rola */
+.f-progresso {
+  height: 10px; background: #e3c27a2e;
+  -webkit-mask-image: radial-gradient(circle at 7px 50%, #000 3.1px, transparent 3.5px), linear-gradient(#000, #000);
+  -webkit-mask-size: 14px 100%, 100% 1px; -webkit-mask-position: 0 0, 0 50%; -webkit-mask-repeat: repeat-x, no-repeat;
+  mask-image: radial-gradient(circle at 7px 50%, #000 3.1px, transparent 3.5px), linear-gradient(#000, #000);
+  mask-size: 14px 100%, 100% 1px; mask-position: 0 0, 0 50%; mask-repeat: repeat-x, no-repeat;
+}
+.f-progresso span { background: linear-gradient(90deg, #b8893a, #f0d695); box-shadow: 0 0 12px #e3c27a99; }
+
+/* cantos dourados nos cartões de vidro, como numa moldura de iluminura */
+.rodape__vidro, .passagens > .passagem { position: relative; }
+.rodape__vidro::before, .passagens > .passagem::before, .rodape__vidro::after, .passagens > .passagem::after {
+  content: ''; position: absolute; width: 1.15rem; height: 1.15rem; pointer-events: none; opacity: .65;
+  border: 0 solid var(--ouro-filete); transition: opacity .4s var(--b-ease, ease), transform .5s var(--b-ease, ease);
+}
+.rodape__vidro::before, .passagens > .passagem::before { top: .85rem; left: .85rem; border-top-width: 1px; border-left-width: 1px; border-top-left-radius: .7rem; }
+.rodape__vidro::after, .passagens > .passagem::after { right: .85rem; bottom: .85rem; border-bottom-width: 1px; border-right-width: 1px; border-bottom-right-radius: .7rem; }
+.passagens > .passagem:hover::before, .passagens > .passagem:hover::after { opacity: 1; }
+
+/* halo de vela que acompanha o ponteiro no manto estrelado (Ato III) */
+.f-manto::after { display: none; }
+.anim:not(.anim-off) .f-manto::after {
+  display: block; content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .6s var(--b-ease, ease);
+  background: radial-gradient(circle 14rem at var(--hx, 50%) var(--hy, 50%), #f0d69533, #e3c27a14 45%, transparent 70%); mix-blend-mode: screen;
+}
+.anim:not(.anim-off) .f-manto.f-halo::after { opacity: 1; }
+@media (prefers-reduced-motion: reduce), (hover: none) { .anim:not(.anim-off) .f-manto::after { display: none; } }
+.sem-movimento .f-manto::after { display: none !important; }
+
+/* vela real como ícone de "Pedir oração": estreita, alta, com a chama acesa */
+img.pedir__icone { flex: none; width: auto; height: 1.6em; margin-block: -.2em; vertical-align: -.35em; filter: drop-shadow(0 0 5px #ffcf7a99); }
+.pedir img.pedir__icone { height: 1.9rem; }
+.botao img.pedir__icone { height: 2.1rem; margin-right: -.2rem; }
+h2 img.pedir__icone { height: 1.4em; margin-right: .25em; }
+@media (prefers-reduced-motion: no-preference) {
+  .anim:not(.anim-off) img.pedir__icone { animation: f-vela 3.4s ease-in-out infinite; }
+}
+@keyframes f-vela { 0%, 100% { filter: drop-shadow(0 0 4px #ffcf7a88); } 38% { filter: drop-shadow(0 0 8px #ffd98acc); } 62% { filter: drop-shadow(0 0 5px #ffcf7a99); } }
+
+/* Relacionados: de lista com bullet para chips de vidro */
+.relacionados { border-top: 0; position: relative; padding-top: calc(var(--e3) + 1rem); }
+.relacionados::before { content: ''; position: absolute; top: 0; left: 0; right: 0; max-width: 28rem; height: 1.4rem; pointer-events: none; opacity: .75;
+  background: var(--estrela-ouro) center / 1.35rem no-repeat, linear-gradient(90deg, transparent, var(--ouro-filete)) left center / calc(50% - 1.2rem) 1px no-repeat, linear-gradient(270deg, transparent, var(--ouro-filete)) right center / calc(50% - 1.2rem) 1px no-repeat; }
+.relacionados ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.relacionados li { max-width: none; }
+.relacionados li a {
+  display: inline-flex; align-items: center; min-height: 2.5rem; padding: .3rem 1rem; border-radius: 2rem; text-decoration: none; font-size: .9375rem;
+  background: color-mix(in srgb, var(--papel-3) 55%, transparent); box-shadow: inset 0 0 0 1px var(--filete), inset 0 1px 0 #ffffff1f;
+  transition: box-shadow .35s var(--b-ease), transform .35s var(--b-ease), background-color .35s var(--b-ease);
+}
+.relacionados li a:hover { box-shadow: inset 0 0 0 1px var(--ouro-filete), 0 10px 20px -14px #0009; transform: translateY(-1px); background: color-mix(in srgb, var(--ouro-filete) 14%, transparent); }
+
+/* abertura compacta no celular: a obra fica pequena, mas a legenda usa a largura toda */
+@media (max-width: 61.99rem) {
+  .abertura--compacta .abertura__obra { width: min(100%, 22rem); max-width: none; }
+  .abertura--compacta .abertura__moldura { width: min(46%, 11rem); margin-inline: auto; }
+}
+
+/* cortina de abertura: duas metades pretas que se abrem na horizontal, uma para cima e outra para baixo,
+   revelando o site na primeira visita da sessão e a cada recarga (classe .cortina posta no <head>) */
+html.cortina.anim::before, html.cortina.anim::after {
+  content: ''; position: fixed; left: 0; right: 0; height: 50vh; background: #000; z-index: 2147483000; pointer-events: none;
+  animation-duration: 1.3s; animation-delay: .25s; animation-timing-function: cubic-bezier(.77, 0, .18, 1); animation-fill-mode: forwards;
+}
+html.cortina.anim::before { top: 0; animation-name: cortina-cima; }
+html.cortina.anim::after { bottom: 0; animation-name: cortina-baixo; }
+@keyframes cortina-cima { to { transform: translateY(-101%); } }
+@keyframes cortina-baixo { to { transform: translateY(101%); } }
+
+/* ornamentos barrocos (imagens decorativas); só aparecem onde há espaço e nunca atrapalham o texto */
+.deco { position: absolute; pointer-events: none; user-select: none; height: auto; max-width: none; }
+.f-cena__palco, .f-pelicula, .f-manto__in, .indice-site .miolo { position: relative; }
+.deco--pomba { z-index: 2; width: clamp(5.5rem, 12vw, 10rem); right: 6%; top: 9%; opacity: .95; filter: drop-shadow(0 6px 18px #0008); }
+.deco--ramo { z-index: 0; width: clamp(5rem, 9vw, 8rem); right: 2%; top: -1rem; opacity: .85; }
+.f-oracao { position: relative; }
+.deco--canto { width: clamp(3.4rem, 8vw, 6rem); opacity: .9; }
+.deco--nw { left: -1.2rem; top: -1.2rem; }
+.deco--ne { right: -1.2rem; top: -1.2rem; transform: scaleX(-1); }
+.deco--sw { left: -1.2rem; bottom: -1.2rem; transform: scaleY(-1); }
+.deco--se { right: -1.2rem; bottom: -1.2rem; transform: scale(-1, -1); }
+.deco--coracao { z-index: 1; width: clamp(7rem, 14vw, 12rem); right: 0; bottom: 3rem; opacity: .9; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.deco--virgem { display: none; z-index: 0; width: 14rem; right: -11rem; top: -2rem; opacity: .92; filter: drop-shadow(0 10px 30px #0006); }
+@media (min-width: 88rem) { .deco--virgem { display: block; } }
+@media (max-width: 47.99rem) { .deco--coracao, .deco--ramo { display: none; } .deco--pomba { right: 3%; top: 3%; } }
+.sem-movimento .deco { transition: none; }
+
+/* ornamentos nas páginas internas: marca discreta no canto, só em telas largas, atrás do texto */
+.pagina { position: relative; isolation: isolate; }
+.pagina > .deco--pag { display: none; position: absolute; z-index: -1; top: 1rem; right: -2rem; opacity: .32; }
+@media (min-width: 75rem) { .pagina > .deco--pag { display: block; } }
+.deco--medalha { width: 13rem; } .deco--exvoto { width: 11rem; } .deco--cruz { width: 8rem; }
+.deco--crucifixo { width: 8rem; } .deco--maos { width: 12rem; } .deco--espelho { transform: scaleX(-1); }
+
+/* terço dourado ao lado do passo a passo do Rosário: flutua à direita e o texto contorna */
+.passo-terco::after { content: ''; display: block; clear: both; }
+.passo-terco > .deco--terco { position: static; float: right; width: clamp(5.5rem, 16vw, 9rem); height: auto; margin: 0 0 1rem 1.5rem; shape-outside: margin-box; filter: drop-shadow(0 6px 14px #0006); }
+
+/* capela com raios de luz: fundo do Ato I (Anunciação), escurecido para o texto e o quadro seguirem legíveis */
+.f-video--capela { opacity: .5; filter: saturate(.9) brightness(.85); -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+@media (max-width: 47.99rem) { .f-video--capela { opacity: .3; } }
+
+/* guia das orações: quatro grupos e um selo de grupo em cada item */
+.oracoes-guia { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem 1.5rem; margin: 1.5rem 0 2rem; }
+.oracoes-guia section { padding: 1rem 1.1rem; border-left: 2px solid var(--ouro-filete); background: color-mix(in srgb, var(--papel-3) 70%, transparent); }
+.oracoes-guia h2 { margin: 0 0 .35rem; font-size: 1.15rem; }
+.oracoes-guia p { margin: 0; font-size: .95rem; }
+.item-grupo { margin: 0 0 .15rem; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--ouro-filete); }
+
+/* A vida de Maria: linha do tempo dourada, cada capítulo com numeral romano, miniatura da obra e referência bíblica */
+.deco--anjo { width: 11rem; top: 3rem; }
+.capitulos--vida { position: relative; display: grid; gap: 1rem; margin-block: 2.5rem; }
+.capitulos--vida::before { content: ''; position: absolute; left: 1.55rem; top: 1.5rem; bottom: 1.5rem; width: 1px; background: linear-gradient(var(--ouro-filete), color-mix(in srgb, var(--ouro-filete) 25%, transparent)); }
+.capitulos--vida > li { display: grid; grid-template-columns: 3.1rem minmax(0, 1fr); align-items: start; gap: .5rem 1.25rem; padding: 1.1rem 1.25rem 1.1rem .5rem; border: 1px solid transparent; border-radius: .6rem; transition: background .35s var(--f-ease, ease), border-color .35s var(--f-ease, ease), transform .35s var(--f-ease, ease); }
+.capitulos--vida > li:last-child { border-bottom: 1px solid transparent; }
+.capitulos--vida > li:hover, .capitulos--vida > li:focus-within { background: color-mix(in srgb, var(--papel-3) 75%, transparent); border-color: color-mix(in srgb, var(--ouro-filete) 45%, transparent); transform: translateX(.25rem); }
+.capitulos--vida .cap__n { position: relative; z-index: 1; display: grid; place-items: center; width: 3.1rem; height: 3.1rem; min-width: 0; border: 1px solid var(--ouro-filete); border-radius: 50%; background: var(--papel); color: var(--ouro); font-size: 1.05rem; line-height: 1; letter-spacing: .02em; box-shadow: 0 0 0 5px var(--papel); }
+.capitulos--vida .cap__img { display: none; }
+.capitulos--vida .cap__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.capitulos--vida .item-t { margin: 0 0 .15rem; }
+.capitulos--vida .refs { font-size: .85rem; letter-spacing: .02em; color: var(--ouro-filete); }
+@media (min-width: 48rem) {
+  .capitulos--vida > li { grid-template-columns: 3.1rem 11rem minmax(0, 1fr); }
+  .capitulos--vida .cap__img { display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: .35rem; outline: 1px solid color-mix(in srgb, var(--ouro-filete) 55%, transparent); outline-offset: 3px; }
+  .capitulos--vida > li:hover .cap__img img { transform: scale(1.05); }
+  .capitulos--vida .cap__img img { transition: transform .8s var(--f-ease, ease); }
+}
+
+/* =================== RENASCENTISTA · botões, painéis e cantos (substitui o vidro) =================== */
+:root { --mold-ouro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect x='1.5' y='1.5' width='45' height='45' stroke='%23c9a24b' stroke-width='1.2'/%3E%3Crect x='5.5' y='5.5' width='37' height='37' stroke='%23c9a24b' stroke-opacity='.65' stroke-width='.8'/%3E%3Cg fill='%23e3c27a'%3E%3Cpath d='M5.5 1.2 9.8 5.5 5.5 9.8 1.2 5.5z'/%3E%3Cpath d='M42.5 1.2 46.8 5.5 42.5 9.8 38.2 5.5z'/%3E%3Cpath d='M5.5 38.2 9.8 42.5 5.5 46.8 1.2 42.5z'/%3E%3Cpath d='M42.5 38.2 46.8 42.5 42.5 46.8 38.2 42.5z'/%3E%3C/g%3E%3Cg stroke='%23c9a24b' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M10 5.5c3 0 3.5-2.4 6-2.4M5.5 10c0 3-2.4 3.5-2.4 6M38 5.5c-3 0-3.5-2.4-6-2.4M42.5 10c0 3 2.4 3.5 2.4 6M10 42.5c3 0 3.5 2.4 6 2.4M5.5 38c0-3-2.4-3.5-2.4-6M38 42.5c-3 0-3.5 2.4-6 2.4M42.5 38c0-3 2.4-3.5 2.4-6'/%3E%3C/g%3E%3C/svg%3E"); --mold-escuro: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none'%3E%3Crect x='1.5' y='1.5' width='45' height='45' stroke='%235c3f10' stroke-width='1.2'/%3E%3Crect x='5.5' y='5.5' width='37' height='37' stroke='%235c3f10' stroke-opacity='.65' stroke-width='.8'/%3E%3Cg fill='%233b2807'%3E%3Cpath d='M5.5 1.2 9.8 5.5 5.5 9.8 1.2 5.5z'/%3E%3Cpath d='M42.5 1.2 46.8 5.5 42.5 9.8 38.2 5.5z'/%3E%3Cpath d='M5.5 38.2 9.8 42.5 5.5 46.8 1.2 42.5z'/%3E%3Cpath d='M42.5 38.2 46.8 42.5 42.5 46.8 38.2 42.5z'/%3E%3C/g%3E%3Cg stroke='%235c3f10' stroke-width='.9' stroke-linecap='round'%3E%3Cpath d='M10 5.5c3 0 3.5-2.4 6-2.4M5.5 10c0 3-2.4 3.5-2.4 6M38 5.5c-3 0-3.5-2.4-6-2.4M42.5 10c0 3 2.4 3.5 2.4 6M10 42.5c3 0 3.5 2.4 6 2.4M5.5 38c0-3-2.4-3.5-2.4-6M38 42.5c-3 0-3.5 2.4-6 2.4M42.5 38c0-3 2.4-3.5 2.4-6'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* botões em moldura de iluminura: fio duplo, losangos nos cantos e pequenas volutas; sem pílula e sem vidro */
+.botao, .pedir {
+  --miolo: linear-gradient(180deg, #162055 0%, #0f1740 100%); --texto: #f3deaa; --anel: transparent; --brilho: transparent; --sombra-cor: #000;
+  --mold: var(--mold-ouro);
+  border: 9px solid transparent; border-image: var(--mold) 16 / 9px stretch; border-radius: 0;
+  padding: .3rem 1.15rem; min-height: 3.1rem; box-shadow: none; text-transform: none;
+  font-family: var(--serifa); font-size: 1.12rem; font-weight: 600; letter-spacing: .03em;
+  transition: transform .35s var(--b-ease), filter .35s var(--b-ease), background .3s var(--b-ease), color .3s var(--b-ease);
+}
+.botao:hover, .pedir:hover { box-shadow: none; transform: translateY(-2px); filter: drop-shadow(0 6px 14px #c9a24b55); background: linear-gradient(180deg, #1d2a6e 0%, #131d4d 100%); color: #fff3cf; }
+.botao--luz, .pedir {
+  --mold: var(--mold-escuro); --miolo: linear-gradient(180deg, #f0d695 0%, #d9b565 55%, #bf9a49 100%); --texto: #2a1c06;
+  background: var(--miolo); color: var(--texto);
+}
+.botao--luz:hover, .pedir:hover { background: linear-gradient(180deg, #f8e4ad 0%, #e6c476 55%, #cda655 100%); color: #1b1408; }
+.botao--sec, .botao--fio, .botao--fio-claro { --miolo: transparent; background: transparent; color: var(--f-marfim, #efe6cf); box-shadow: none; }
+.botao--sec:hover, .botao--fio:hover, .botao--fio-claro:hover { background: #c9a24b1f; color: #fff3cf; box-shadow: none; }
+.botao::before, .pedir::before { opacity: .55; }
+a.botao::after { border-radius: 0; width: 1.9rem; height: 1.9rem; transform: rotate(45deg) scale(.7); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--texto) 40%, transparent); background-image: none; background-color: color-mix(in srgb, var(--texto) 18%, transparent); }
+a.botao:hover::after { transform: rotate(45deg) scale(.8); }
+a.botao::after { content: '→'; display: grid; place-items: center; font-size: 1rem; color: var(--texto); }
+a.botao::after { rotate: 0deg; }
+.pedir { padding-inline: 1rem; }
+
+/* painel do rodapé: pergaminho escuro com moldura, no lugar do vidro */
+.rodape__vidro {
+  background: linear-gradient(160deg, #101a47 0%, #0b1236 100%); -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 22px solid transparent; border-image: var(--mold-ouro) 16 / 22px stretch; border-radius: 0;
+  box-shadow: 0 40px 70px -40px #000c; padding: clamp(1rem, 3vw, 2.4rem);
+}
+.rodape__vidro::before, .rodape__vidro::after, .passagens > .passagem::before, .passagens > .passagem::after {
+  content: ''; position: absolute; width: 4.2rem; height: 4rem; border: 0; border-radius: 0; opacity: .95;
+  background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; pointer-events: none;
+}
+.rodape__vidro::before, .passagens > .passagem::before { top: -1.6rem; left: -1.6rem; right: auto; bottom: auto; }
+.rodape__vidro::after, .passagens > .passagem::after { right: -1.6rem; bottom: -1.6rem; left: auto; top: auto; transform: scale(-1, -1); }
+.passagens > .passagem::before { top: -.5rem; left: -.5rem; width: 3rem; height: 2.9rem; }
+.passagens > .passagem::after { right: -.5rem; bottom: -.5rem; width: 3rem; height: 2.9rem; }
+
+/* título de cada página termina num florão (folha de Aldus entre fios de ouro) */
+.pagina > h1::after, .miolo > h1::after {
+  content: ''; display: block; height: 1.5rem; max-width: 22rem; margin-top: .9rem;
+  background: url("../img/ornamentos/folha-aldus-ouro.webp") center / 1.3rem no-repeat,
+    linear-gradient(90deg, var(--ouro-filete), transparent) left center / calc(50% - 1.3rem) 1px no-repeat,
+    linear-gradient(270deg, var(--ouro-filete), transparent) right center / calc(50% - 1.3rem) 1px no-repeat;
+}
+/* avisos e notas com um canto barroco */
+.aviso, .nota-acervo, .chamada-pedido { position: relative; }
+.aviso::before, .chamada-pedido::before { content: ''; position: absolute; left: -.9rem; top: -.9rem; width: 2.6rem; height: 2.5rem; background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; pointer-events: none; opacity: .9; }
+
+/* A vida de Maria: ramo nas laterais e cantos nas pontas da linha do tempo */
+.capitulos--vida::after { content: ''; position: absolute; right: -1rem; bottom: -1.5rem; width: 4.5rem; height: 4.3rem; background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; transform: scale(-1, -1); opacity: .85; pointer-events: none; }
+.deco--ramo-vida { left: -9rem; top: 28rem; width: 7rem; opacity: .7; transform: scaleX(-1); }
+
+/* ornamento padrão e cantos barrocos em todas as páginas internas */
+.leitura { position: relative; isolation: isolate; }
+.leitura > .deco--pag { display: none; position: absolute; z-index: -1; top: 1rem; right: -2rem; opacity: .28; }
+@media (min-width: 75rem) { .leitura > .deco--pag { display: block; } }
+.deco--pomba-pag { width: 9rem; }
+.pagina > .deco--canto-pag, .leitura > .deco--canto-pag { width: 4.5rem; height: auto; opacity: .75; }
+.pagina > .deco--c-nw, .leitura > .deco--c-nw { top: .25rem; left: -1.5rem; right: auto; }
+.pagina > .deco--c-se, .leitura > .deco--c-se { top: auto; bottom: .25rem; right: -1.5rem; left: auto; transform: scale(-1, -1); }
+@media (min-width: 62rem) { .pagina > .deco--canto-pag, .leitura > .deco--canto-pag { display: block; } }
+@media (max-width: 61.99rem) { .pagina > .deco--canto-pag, .leitura > .deco--canto-pag { display: none; } }
+
+/* =================== molduras para as pinturas =================== */
+.fig .quadro, .apar .quadro, .abertura__moldura .quadro, .etapa__fig .quadro, .f-fotograma__janela, .santuario__foto .mini { position: relative; }
+.fig .quadro::after, .apar .quadro::after, .abertura__moldura .quadro::after, .etapa__fig .quadro::after, .f-fotograma__janela::after, .santuario__foto .mini::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  border-style: solid; border-color: transparent; border-width: .8rem .75rem .85rem .8rem;
+  border-image: url("../img/cinema/moldura.webp") 225 210 245 222 / .8rem .75rem .85rem .8rem stretch;
+  box-shadow: inset 0 0 14px #0009;
+}
+.fig .quadro, .apar .quadro, .etapa__fig .quadro { border-color: transparent; box-shadow: 0 18px 30px -20px #000b; }
+.abertura__moldura .quadro { outline: 0; }
+.f-fotograma__janela::after { border-width: .55rem; border-image-width: .55rem; }
+.santuario__foto .mini::after { border-width: .55rem; border-image-width: .55rem; }
+
+/* =================== santuários: cartões separados, com mapinha e link do Google Maps =================== */
+.mapinha-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.catalogo--santuarios { display: grid; gap: 1.6rem; padding: 0; list-style: none; }
+.catalogo--santuarios > li { padding: 0; border: 0; }
+.santuario {
+  position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem 1.5rem; padding: 1.25rem;
+  background: linear-gradient(160deg, #101a47 0%, #0b1236 100%); color: #e8e3d3;
+  border: 14px solid transparent; border-image: var(--mold-ouro) 16 / 14px stretch;
+  box-shadow: 0 26px 40px -30px #000;
+}
+.santuario::before, .santuario::after { content: ''; position: absolute; width: 3rem; height: 2.9rem; background: url("../img/ornamentos/canto-barroco-ouro.webp") center / contain no-repeat; pointer-events: none; z-index: 2; }
+.santuario::before { top: -1.15rem; left: -1.15rem; }
+.santuario::after { right: -1.15rem; bottom: -1.15rem; transform: scale(-1, -1); }
+.santuario__foto { display: block; align-self: start; text-decoration: none; }
+.santuario__foto .mini { aspect-ratio: 4 / 3; }
+.santuario__sem { display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px solid #c9a24b66; color: #c9a24b; font-size: 2rem; background: #0e1740; }
+.santuario__lugar { margin: 0 0 .15rem; font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; color: #e3c27a; }
+.santuario .item-t { margin: 0 0 .3rem; font-size: 1.55rem; }
+.santuario .item-t a { color: #f4e9c8; }
+.santuario__corpo p { color: #d6d9e8; }
+.santuario__mapa { display: grid; gap: .6rem; align-content: start; }
+.mapinha { display: block; width: 100%; height: auto; border: 1px solid #c9a24b88; background: #0a1030; }
+.mapinha__mar { fill: #0c1538; }
+.mapinha__terra { fill: #2a3770; stroke: #6f80c4; stroke-width: .25; }
+.mapinha__halo { fill: #e3c27a33; stroke: #e3c27a; stroke-width: .3; }
+.mapinha__ponto { fill: #f0d695; stroke: #1b1408; stroke-width: .25; }
+.mapa-link { justify-self: stretch; font-size: .98rem; }
+@media (min-width: 48rem) { .santuario { grid-template-columns: 11rem minmax(0, 1fr) 13rem; align-items: start; } }
+@media (min-width: 48rem) and (max-width: 61.99rem) { .santuario { grid-template-columns: 9rem minmax(0, 1fr); } .santuario__mapa { grid-column: 1 / -1; grid-template-columns: 14rem minmax(0, 1fr); align-items: center; } }
+.ficha-mapa { display: grid; gap: .6rem; margin-bottom: 1.25rem; }
+.mapinha--grande { border-width: 2px; }

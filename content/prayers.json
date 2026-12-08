@@ -26,7 +26,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
   },
   {
     "id": "ora-pai-nosso",
@@ -81,7 +82,8 @@
       "lastVerified": "2026-10-08",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
   },
   {
     "id": "ora-gloria",
@@ -111,7 +113,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
   },
   {
     "id": "ora-ave-maria",
@@ -142,7 +145,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-salve-rainha",
@@ -176,7 +180,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-sob-a-vossa-protecao",
@@ -202,7 +207,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-magnificat",
@@ -237,7 +243,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-angelus",
@@ -274,7 +281,8 @@
       "lastVerified": "2026-10-04",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-ladainha",
@@ -394,7 +402,8 @@
       "lastVerified": "2026-10-08",
       "humanTheologicalReview": false
     },
-    "banner": "img-virgem-em-oracao"
+    "banner": "img-virgem-em-oracao",
+    "category": "nossa-senhora"
   },
   {
     "id": "ora-requiem",
@@ -451,6 +460,882 @@
     "review": {
       "state": "texto-conferido-na-fonte",
       "lastVerified": "2026-10-08",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao",
+    "category": "comuns"
+  },
+  {
+    "id": "ora-credo-apostolico",
+    "slug": "credo-dos-apostolos",
+    "type": "oracao",
+    "status": "published",
+    "title": "Credo (Símbolo dos Apóstolos)",
+    "summary": "A profissão de fé do antigo Símbolo batismal da Igreja de Roma.",
+    "text": [
+      "Creio em Deus, Pai todo-poderoso, Criador do Céu e da Terra",
+      "E em Jesus Cristo, seu único Filho, nosso Senhor que foi concebido pelo poder do Espírito Santo; nasceu da Virgem Maria; padeceu sob Pôncio Pilatos, foi crucificado, morto e sepultado; desceu à mansão dos mortos; ressuscitou ao terceiro dia; subiu aos Céus; está sentado à direita de Deus Pai todo-poderoso, de onde há-de vir a julgar os vivos e os mortos.",
+      "Creio no Espírito Santo; na santa Igreja Católica; na comunhão dos Santos; na remissão dos pecados; na ressurreição da carne; e na vida eterna. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Primeira Parte, Segunda Secção: «O Credo».",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "credo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-credo-niceno",
+    "slug": "credo-niceno-constantinopolitano",
+    "type": "oracao",
+    "status": "published",
+    "title": "Credo Niceno-Constantinopolitano",
+    "summary": "A profissão de fé dos Concílios de Niceia (325) e de Constantinopla (381), rezada na Missa.",
+    "text": [
+      "Creio em um só Deus, Pai todo-poderoso Criador do Céu e da Terra, de todas as coisas visíveis e invisíveis.",
+      "Creio em um só Senhor, Jesus Cristo, Filho Unigénito de Deus, nascido do Pai antes de todos os séculos: Deus de Deus, luz da luz, Deus verdadeiro de Deus verdadeiro; gerado, não criado, consubstancial ao Pai. Por Ele todas as coisas foram feitas. E por nós homens e para nossa salvação desceu dos Céus. E encarnou pelo Espírito Santo, no seio da Virgem Maria, e se fez homem. Também por nós foi crucificado sob Pôncio Pilatos; padeceu e foi sepultado.",
+      "Ressuscitou ao terceiro dia, conforme as Escrituras; e subiu aos Céus, onde está sentado à direita do Pai. De novo há-de vir em sua glória para julgar os vivos e os mortos; e o seu Reino não terá fim.",
+      "Creio no Espírito Santo, Senhor que dá a vida, e procede do Pai e do Filho; e com o Pai e o Filho é adorado e glorificado: Ele que falou pelos profetas.",
+      "Creio na Igreja una, santa, católica e apostólica. Professo um só Baptismo para a remissão dos pecados. E espero a ressurreição dos mortos e a vida do mundo que há-de vir. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Primeira Parte, Segunda Secção: «O Credo».",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "credo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-lembrai-vos",
+    "slug": "lembrai-vos",
+    "type": "oracao",
+    "status": "published",
+    "title": "Lembrai-vos (Memorare)",
+    "summary": "Oração de confiança na intercessão de Nossa Senhora.",
+    "text": [
+      "Lembrai-vos, ó puríssima Virgem Maria, que nunca se ouviu dizer que algum daqueles que tenha recorrido à Vossa protecção, implorado a Vossa assistência e reclamado o Vosso socorro, fosse por Vós desamparado.",
+      "Animado eu, pois, de igual confiança, a Vós, Virgem entre todas singular, como a Mãe recorro, de Vós me valho, e, gemendo sob o peso dos meus pecados, me prostro aos Vossos pés. Não desprezeis as minhas súplicas, ó Mãe do Filho de Deus humanado, mas dignai-Vos de as ouvir propícia e de me alcançar o que Vos rogo. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Apêndice.",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-rainha-do-ceu",
+    "slug": "rainha-do-ceu",
+    "type": "oracao",
+    "status": "published",
+    "title": "Rainha do Céu (Regina Caeli)",
+    "summary": "Oração a Nossa Senhora própria do Tempo Pascal.",
+    "text": [
+      "Rainha dos céus, alegrai-vos. Aleluia!",
+      "Porque Aquele que merecestes trazer em vosso seio. Aleluia!",
+      "Ressuscitou como disse. Aleluia!",
+      "Rogai por nós a Deus. Aleluia!",
+      "D./ Alegrai-vos e exultai, ó Virgem Maria. Aleluia!",
+      "C./ Porque o Senhor ressuscitou, verdadeiramente. Aleluia!",
+      "Oremos. Ó Deus, que enchestes o mundo de alegria com a ressurreição do Vosso Filho, nosso Senhor Jesus Cristo, concedei, nós vo-lo pedimos, que pela intercessão da Virgem Maria, Sua Mãe, alcancemos as alegrias da vida eterna. Por Cristo, Senhor nosso."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Apêndice.",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-anjo-da-guarda",
+    "slug": "anjo-da-guarda",
+    "type": "oracao",
+    "status": "published",
+    "title": "Ao Anjo da Guarda",
+    "summary": "Oração tradicional de confiança no anjo que Deus confia a cada pessoa.",
+    "text": [
+      "Santo Anjo do Senhor,",
+      "meu zeloso guardador,",
+      "pois que a ti me confiou a Piedade divina,",
+      "hoje e sempre",
+      "me governa, rege, guarda e ilumina.",
+      "Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica (versão em português, sítio do Vaticano), Apêndice.",
+    "rights": "Oração tradicional da Igreja. A redação em português segue a edição do Compêndio no sítio do Vaticano, de uso comum; direitos autorais da tradução/edição não foram objeto de parecer jurídico. Reproduzida em extensão curta com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "santos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-sao-jose",
+    "slug": "oracao-a-sao-jose",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a São José",
+    "summary": "Oração de Francisco a São José, esposo de Maria e guardião do Redentor.",
+    "text": [
+      "Salve, guardião do Redentor",
+      "e esposo da Virgem Maria!",
+      "A vós, Deus confiou o seu Filho;",
+      "em vós, Maria depositou a sua confiança;",
+      "convosco, Cristo tornou-Se homem.",
+      "Ó Bem-aventurado José, mostrai-vos pai também para nós",
+      "e guiai-nos no caminho da vida.",
+      "Alcançai-nos graça, misericórdia e coragem,",
+      "e defendei-nos de todo o mal. Amen."
+    ],
+    "provenance": "Papa Francisco, Carta Apostólica Patris corde (8 de dezembro de 2020), oração final (versão em português, sítio do Vaticano).",
+    "rights": "Texto magisterial publicado no sítio do Vaticano; direitos autorais da edição não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "patris-corde"
+    ],
+    "marian": false,
+    "category": "santos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-benedictus",
+    "slug": "benedictus",
+    "type": "oracao",
+    "status": "published",
+    "title": "Benedictus",
+    "summary": "Cântico de Zacarias, proferido por ocasião do nascimento de São João Baptista, tal como figura nas orações comuns do Compêndio.",
+    "text": [
+      "Bendito o Senhor Deus de Israel que visitou e redimiu o seu povo, e nos deu um Salvador poderoso na casa de David, seu servo, conforme prometeu pela boca dos seus santos, os profetas dos tempos antigos, para nos libertar dos nossos inimigos, e das mãos daqueles que nos odeiam.",
+      "Para mostrar a sua misericórdia a favor dos nossos pais, recordando a sua sagrada aliança, e o juramento que fizera a Abraão, nosso pai, que nos havia de conceder esta graça: de O servirmos um dia, sem temor, livres das mãos dos nossos inimigos, em santidade e justiça, na sua presença, todos os dias da nossa vida.",
+      "E tu, menino, serás chamado profeta do Altíssimo, porque irás à sua frente a preparar os seus caminhos, para dar a conhecer ao seu povo a salvação pela remissão dos seus pecados, graças ao coração misericordioso do nosso Deus, que das alturas nos visita como sol nascente, para iluminar os que jazem nas trevas e na sombra da morte e dirigir os nossos passos no caminho da paz.",
+      "Glória ao Pai e ao Filho e ao Espírito Santo.",
+      "Como era no princípio, agora e sempre. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Benedictus».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-te-deum",
+    "slug": "te-deum",
+    "type": "oracao",
+    "status": "published",
+    "title": "Te Deum",
+    "summary": "Antigo hino de louvor e acção de graças, na versão em português do Compêndio.",
+    "text": [
+      "Nós Vos louvamos, ó Deus, nós Vos bendizemos, Senhor.",
+      "Toda a terra Vos adora, Pai eterno e omnipotente.",
+      "Os Anjos, os Céus e todas as Potestades, os Querubins e os Serafins Vos aclamam sem cessar: Santo, Santo, Santo, Senhor Deus do Universo, o céu e a terra proclamam a vossa glória.",
+      "O coro glorioso dos Apóstolos, a falange venerável dos Profetas, o exército resplandecente dos Mártires cantam os vossos louvores.",
+      "A santa Igreja anuncia por toda a terra a glória do vosso nome: Deus de infinita majestade, Pai, Filho e Espírito Santo.",
+      "Senhor Jesus Cristo, Rei da glória, Filho do Eterno Pai, para salvar o homem, tomastes a condição humana no seio da Virgem Maria.",
+      "Vós despedaçastes as cadeias da morte e abristes as portas do céu.",
+      "Vós estais sentado à direita de Deus, na glória do Pai, e de novo haveis de vir para julgar os vivos e os mortos.",
+      "Socorrei os vossos servos, Senhor, que remistes com vosso Sangue precioso; e recebei-os na luz da glória, na assembleia dos vossos Santos.",
+      "Salvai o vosso povo, Senhor, e abençoai a vossa herança; sede o seu pastor e guia através dos tempos e conduzi-o às fontes da vida eterna.",
+      "Nós Vos bendiremos todos os dias da nossa vida e louvaremos para sempre o vosso nome.",
+      "Dignai-Vos, Senhor, neste dia, livrar-nos do pecado.",
+      "Tende piedade de nós, Senhor, tende piedade de nós.",
+      "Desça sobre nós a vossa misericórdia, Porque em Vós esperamos.",
+      "Em Vós espero, meu Deus, não serei confundido eternamente."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Te Deum».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-veni-creator-spiritus",
+    "slug": "veni-creator-spiritus",
+    "type": "oracao",
+    "status": "published",
+    "title": "Vem, ó Espírito Santo (Veni Creator Spiritus)",
+    "summary": "Hino de invocação do Espírito Santo, em estrofes.",
+    "text": [
+      "Vem, ó Espírito Santo, E da tua luz celeste Soltando raios piedosos Nossos ânimos reveste. Pai carinhoso dos pobres. Distribuidor da riqueza, Vem, ó luz dos corações, Amparar a natureza.",
+      "Vem, Consolador supremo, Das almas hóspede amável, Suavíssimo refrigério Do mortal insaciável.",
+      "És no trabalho descanso, Refresco na calma ardente; És no pranto doce alívio De um ânimo penitente.",
+      "Suave origem do bem, Ó fonte da luz divina, Enche nossos corações, Nossas almas ilumina.",
+      "Sem o teu celeste influxo, No mortal nada há perfeito; A tudo quanto é nocivo Está o homem sujeito.",
+      "Lava o que nele há de impuro, Quanto há de árido humedece; Sara-lhe quanto é moléstia, Quanto na vida padece.",
+      "O que há de dureza abranda, O que há de mais frio aquece; Endireita o desvairado Que o caminho desconhece.",
+      "Os sete dons com que alentas Os que humildes te confessam, Aos teus devotos concede Sempre fiéis to mereçam.",
+      "Por virtudes merecidas, Dá-lhes fim que leve aos Céus; Dá-lhes eternas delícias Que aos bons prometes, meu Deus."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Vem, ó Espírito Santo (Veni Creator Spiritus)».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "espirito-santo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-sequencia-de-pentecostes",
+    "slug": "sequencia-de-pentecostes",
+    "type": "oracao",
+    "status": "published",
+    "title": "Vem, Espírito Santo (Sequência de Pentecostes)",
+    "summary": "Sequência de Pentecostes, em que se pede ao Espírito Santo que venha.",
+    "text": [
+      "Vinde, ó santo Espírito, vinde Amor ardente, acendei na terra vossa luz fulgente.",
+      "Vinde, Pai dos pobres: na dor e aflições, vinde encher de gozo nossos corações.",
+      "Benfeitor supremo em todo o momento, habitando em nós sois o nosso alento.",
+      "Descanso na luta e na paz encanto, no calor sois brisa, conforto no pranto.",
+      "Luz de santidade, que no Céu ardeis, abrasai as almas dos vossos fiéis,",
+      "Sem a vossa força e favor clemente, nada há no homem que seja inocente.",
+      "Lavai nossas manchas, a aridez regai, sarai os enfermos e a todos salvai.",
+      "Abrandai durezas para os caminhantes, animai os tristes, guiai os errantes.",
+      "Vossos sete dons concedei à alma do que em Vós confia: Virtude na vida, amparo na morte, no Céu alegria."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Vem, Espírito Santo (Sequência de Pentecostes)».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "espirito-santo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-alma-de-cristo",
+    "slug": "alma-de-cristo",
+    "type": "oracao",
+    "status": "published",
+    "title": "Alma de Cristo",
+    "summary": "Oração de súplica a Cristo, começada pelas palavras «Alma de Cristo, santificai-me».",
+    "text": [
+      "Alma de Cristo, santificai-me. Corpo de Cristo, salvai-me. Sangue de Cristo, inebriai-me. Água do lado de Cristo, lavai-me Paixão de Cristo, confortai-me. Ó bom Jesus, ouvi-me. Dentro das Vossas chagas, escondei-me. Não permitais que eu me separe de Vós. Do inimigo maligno defendei-me. Na hora da minha morte, chamai-me. Mandai-me ir para Vós, Para que Vos louve com os Vossos Santos Pelos séculos dos séculos. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Alma de Cristo».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "cristo",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-no-fim-do-rosario",
+    "slug": "oracao-no-fim-do-rosario",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração no fim do Santo Rosário",
+    "summary": "Versículos e oração conclusiva com que se termina o Santo Rosário.",
+    "text": [
+      "D./ Rogai por nós, santa Mãe de Deus. C./ Para que sejamos dignos das promessas de Cristo.",
+      "Oremos:",
+      "Ó Deus, que, pela vida, morte e ressurreição do Vosso Filho Unigénito, nos adquiristes o prémio da salvação eterna: concedei-nos, Vos pedimos, que venerando os mistérios do santíssimo Rosário da Virgem Maria, imitemos o que eles contêm e alcancemos o que eles prometem. Por Cristo Senhor nosso. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Oração no fim do Santo Rosário».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-do-incenso",
+    "slug": "oracao-do-incenso",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração do Incenso (Tradição Copta)",
+    "summary": "Oração da tradição copta que acompanha o incenso na liturgia.",
+    "text": [
+      "Ó Rei da paz, concedei-nos a Vossa paz e perdoai os nossos pecados. Afugentai os inimigos da Igreja e defendei-a, para que não pereça. O Emanuel, nosso Deus, está no meio de nós na glória do Pai e do Espírito Santo. Ele nos abençoe, purifique o nosso coração e cure as doenças da alma e do corpo. Nós Vos adoramos, ó Cristo, com o Vosso Pai misericordioso e o Espírito Santo, porque viestes até junto de nós e nos salvastes."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Oração do Incenso (Tradição Copta)».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-adeus-ao-altar",
+    "slug": "oracao-adeus-ao-altar",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração de «Adeus ao Altar» (Tradição Siro-Maronita)",
+    "summary": "Oração da tradição siro-maronita dita antes de deixar a igreja após a liturgia.",
+    "text": [
+      "Permanece em paz, ó Altar de Deus. A oblação que de ti recebi me sirva para remissão das ofensas e perdão dos pecados, e me obtenha a graça de comparecer diante do tribunal de Cristo sem condenação e sem confusão. Não sei se me será concedido voltar e oferecer sobre ti um outro Sacrifício. Protegei-me, Senhor, e conservai a Vossa Igreja, como caminho de verdade e salvação. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Oração de «Adeus ao Altar» (Tradição Siro-Maronita)».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-pelos-defuntos-bizantina",
+    "slug": "oracao-pelos-defuntos-bizantina",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração pelos Defuntos (Tradição bizantina)",
+    "summary": "Oração da tradição bizantina pelos defuntos.",
+    "text": [
+      "Ó Deus dos espíritos e de toda a carne, que vencestes a morte, aniquilastes o diabo e destes a vida ao mundo; Vós, ó Senhor, concedei à alma do Vosso servo N. defunto o descanso num lugar luminoso, num lugar verdejante, num lugar de frescura, onde não há sofrimento, dor e gemidos.",
+      "Porque sois um Deus bom e misericordioso, perdoai toda a culpa por ele cometida em palavras, obras ou pensamentos, uma vez que não há homem que não peque, que só Vós sois sem pecado, a Vossa justiça é justiça eterna e a Vossa palavra é a verdade.",
+      "Vós que sois a ressurreição, a vida e o repouso do Vosso servo N. defunto, ó Cristo nosso Deus, nós Vos damos glória, em comunhão com o Vosso Pai ingénito e com o Vosso santíssimo bom e vivificante Espírito, agora e sempre e pelos séculos dos séculos. Descanse em paz. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Oração pelos Defuntos (Tradição bizantina)».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "defuntos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-acto-de-fe",
+    "slug": "acto-de-fe",
+    "type": "oracao",
+    "status": "published",
+    "title": "Acto de Fé",
+    "summary": "Acto de Fé tal como vem nas orações comuns do Compêndio.",
+    "text": [
+      "Meu Deus, eu creio tudo o que Vós revelastes e a Santa Igreja nos ensina, porque não podeis enganar-Vos nem enganar-nos.",
+      "E, expressamente, creio em Vós, único e verdadeiro Deus em três pessoas iguais e distintas: Pai, Filho e Espírito Santo; e creio em Jesus Cristo, Filho de Deus encarnado, morto e ressuscitado por nós, e que a cada um dará, segundo as suas obras, o prémio ou o castigo eterno. Nesta fé quero viver e morrer.",
+      "Senhor, aumentai a minha fé. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Acto de Fé».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "atos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-acto-de-esperanca",
+    "slug": "acto-de-esperanca",
+    "type": "oracao",
+    "status": "published",
+    "title": "Acto de Esperança",
+    "summary": "Acto de Esperança tal como vem nas orações comuns do Compêndio.",
+    "text": [
+      "Meu Deus, porque sois omnipotente, infinitamente misericordioso e fidelíssimo às Vossas promessas, eu espero da Vossa bondade que, em atenção aos méritos de Jesus Cristo, nosso Salvador, me dareis a vida eterna e as graças necessárias para a alcançar, como prometestes aos que praticassem as boas obras, que eu me proponho realizar ajudado com o auxílio da Vossa divina graça. Senhor, minha esperança, na qual quero viver e morrer: jamais serei confundido. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Acto de Esperança».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "atos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-acto-de-caridade",
+    "slug": "acto-de-caridade",
+    "type": "oracao",
+    "status": "published",
+    "title": "Acto de Caridade",
+    "summary": "Acto de Caridade tal como vem nas orações comuns do Compêndio.",
+    "text": [
+      "Meu Deus, porque sois infinitamente bom e digno de ser amado sobre todas as coisas, eu Vos amo de todo o meu coração, a exemplo de Jesus; e, por Vosso amor, amo também o meu próximo como a mim mesmo. Senhor, fazei que eu Vos ame cada vez mais. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Acto de Caridade».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "atos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-acto-de-contricao",
+    "slug": "acto-de-contricao",
+    "type": "oracao",
+    "status": "published",
+    "title": "Acto de Contrição",
+    "summary": "Acto de Contrição tal como vem nas orações comuns do Compêndio.",
+    "text": [
+      "Meu Deus, porque sois infinitamente bom e Vos amo de todo o meu coração, pesa-me de Vos ter ofendido e, com o auxílio da Vossa divina graça, proponho firmemente emendar-me e nunca mais Vos tornar a ofender. Peço e espero o perdão das minhas culpas pela Vossa infinita misericórdia. Ámen."
+    ],
+    "provenance": "Compêndio do Catecismo da Igreja Católica, Apêndice, A) Orações comuns, «Acto de Contrição».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "compendio-ccc-oracoes"
+    ],
+    "marian": false,
+    "category": "atos",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-maria-mae-da-evangelizacao",
+    "slug": "oracao-a-maria-mae-da-evangelizacao",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a Maria, Mãe da evangelização",
+    "summary": "Oração a Maria que conclui a exortação apostólica Evangelii Gaudium.",
+    "text": [
+      "Virgem e Mãe Maria, Vós que, movida pelo Espírito, acolhestes o Verbo da vida na profundidade da vossa fé humilde, totalmente entregue ao Eterno, ajudai-nos a dizer o nosso «sim» perante a urgência, mais imperiosa do que nunca, de fazer ressoar a Boa Nova de Jesus.",
+      "Vós, cheia da presença de Cristo, levastes a alegria a João o Baptista, fazendo-o exultar no seio de sua mãe. Vós, estremecendo de alegria, cantastes as maravilhas do Senhor. Vós, que permanecestes firme diante da Cruz com uma fé inabalável, e recebestes a jubilosa consolação da ressurreição, reunistes os discípulos à espera do Espírito para que nascesse a Igreja evangelizadora.",
+      "Alcançai-nos agora um novo ardor de ressuscitados para levar a todos o Evangelho da vida que vence a morte. Dai-nos a santa ousadia de buscar novos caminhos para que chegue a todos o dom da beleza que não se apaga.",
+      "Vós, Virgem da escuta e da contemplação, Mãe do amor, esposa das núpcias eternas intercedei pela Igreja, da qual sois o ícone puríssimo, para que ela nunca se feche nem se detenha na sua paixão por instaurar o Reino.",
+      "Estrela da nova evangelização, ajudai-nos a refulgir com o testemunho da comunhão, do serviço, da fé ardente e generosa, da justiça e do amor aos pobres, para que a alegria do Evangelho chegue até aos confins da terra e nenhuma periferia fique privada da sua luz.",
+      "Mãe do Evangelho vivente, manancial de alegria para os pequeninos, rogai por nós.",
+      "Amen. Aleluia!"
+    ],
+    "provenance": "Evangelii Gaudium, n. 288, oração final a Maria.",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "evangelii-gaudium"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-maria-lumen-fidei",
+    "slug": "oracao-a-maria-lumen-fidei",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a Maria (Lumen Fidei)",
+    "summary": "Oração a Maria, Mãe da Igreja e Mãe da nossa fé, que conclui a encíclica Lumen Fidei.",
+    "text": [
+      "Ajudai, ó Mãe, a nossa fé.",
+      "Abri o nosso ouvido à Palavra, para reconhecermos a voz de Deus e a sua chamada.",
+      "Despertai em nós o desejo de seguir os seus passos, saindo da nossa terra e acolhendo a sua promessa.",
+      "Ajudai-nos a deixar-nos tocar pelo seu amor, para podermos tocá-Lo com a fé.",
+      "Ajudai-nos a confiar-nos plenamente a Ele, a crer no seu amor, sobretudo nos momentos de tribulação e cruz, quando a nossa fé é chamada a amadurecer.",
+      "Semeai, na nossa fé, a alegria do Ressuscitado.",
+      "Recordai-nos que quem crê nunca está sozinho.",
+      "Ensinai-nos a ver com os olhos de Jesus, para que Ele seja luz no nosso caminho. E que esta luz da fé cresça sempre em nós até chegar aquele dia sem ocaso que é o próprio Cristo, vosso Filho, nosso Senhor."
+    ],
+    "provenance": "Lumen Fidei, n. 60, oração a Maria.",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "lumen-fidei"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-pela-nossa-terra",
+    "slug": "oracao-pela-nossa-terra",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração pela nossa terra",
+    "summary": "Oração partilhada por todos os que acreditam num Deus Criador omnipotente.",
+    "text": [
+      "Deus Omnipotente, que estais presente em todo o universo e na mais pequenina das vossas criaturas, Vós que envolveis com a vossa ternura tudo o que existe, derramai em nós a força do vosso amor para cuidarmos da vida e da beleza. Inundai-nos de paz, para que vivamos como irmãos e irmãs sem prejudicar ninguém. Ó Deus dos pobres, ajudai-nos a resgatar os abandonados e esquecidos desta terra que valem tanto aos vossos olhos. Curai a nossa vida, para que protejamos o mundo e não o depredemos, para que semeemos beleza e não poluição nem destruição. Tocai os corações daqueles que buscam apenas benefícios à custa dos pobres e da terra. Ensinai-nos a descobrir o valor de cada coisa, a contemplar com encanto, a reconhecer que estamos profundamente unidos com todas as criaturas no nosso caminho para a vossa luz infinita. Obrigado porque estais connosco todos os dias. Sustentai-nos, por favor, na nossa luta pela justiça, o amor e a paz."
+    ],
+    "provenance": "Laudato Si’, n. 246, «Oração pela nossa terra».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "laudato-si"
+    ],
+    "marian": false,
+    "category": "criacao",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-crista-com-a-criacao",
+    "slug": "oracao-crista-com-a-criacao",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração cristã com a criação",
+    "summary": "Oração em que os cristãos louvam o Pai, o Filho e o Espírito Santo com todas as criaturas.",
+    "text": [
+      "Nós Vos louvamos, Pai, com todas as vossas criaturas, que saíram da vossa mão poderosa. São vossas e estão repletas da vossa presença e da vossa ternura. Louvado sejais!",
+      "Filho de Deus, Jesus, por Vós foram criadas todas as coisas. Fostes formado no seio materno de Maria, fizestes-Vos parte desta terra, e contemplastes este mundo com olhos humanos. Hoje estais vivo em cada criatura com a vossa glória de ressuscitado. Louvado sejais!",
+      "Espírito Santo, que, com a vossa luz, guiais este mundo para o amor do Pai e acompanhais o gemido da criação, Vós viveis também nos nossos corações a fim de nos impelir para o bem. Louvado sejais!",
+      "Senhor Deus, Uno e Trino, comunidade estupenda de amor infinito, ensinai-nos a contemplar-Vos na beleza do universo, onde tudo nos fala de Vós. Despertai o nosso louvor e a nossa gratidão por cada ser que criastes. Dai-nos a graça de nos sentirmos intimamente unidos a tudo o que existe. Deus de amor, mostrai-nos o nosso lugar neste mundo como instrumentos do vosso carinho por todos os seres desta terra, porque nem um deles sequer é esquecido por Vós. Iluminai os donos do poder e do dinheiro para que não caiam no pecado da indiferença, amem o bem comum, promovam os fracos, e cuidem deste mundo que habitamos. Os pobres e a terra estão bradando: Senhor, tomai-nos sob o vosso poder e a vossa luz, para proteger cada vida, para preparar um futuro melhor, para que venha o vosso Reino de justiça, paz, amor e beleza. Louvado sejais! Amen."
+    ],
+    "provenance": "Laudato Si’, n. 246, «Oração cristã com a criação».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "laudato-si"
+    ],
+    "marian": false,
+    "category": "criacao",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-ao-criador",
+    "slug": "oracao-ao-criador",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração ao Criador",
+    "summary": "Oração ao Senhor e Pai da humanidade pela fraternidade entre os povos.",
+    "text": [
+      "Senhor e Pai da humanidade, que criastes todos os seres humanos com a mesma dignidade, infundi nos nossos corações um espírito fraterno. Inspirai-nos o sonho de um novo encontro, de diálogo, de justiça e de paz. Estimulai-nos a criar sociedades mais sadias e um mundo mais digno, sem fome, sem pobreza, sem violência, sem guerras.",
+      "Que o nosso coração se abra a todos os povos e nações da terra, para reconhecer o bem e a beleza que semeastes em cada um deles, para estabelecer laços de unidade, de projetos comuns, de esperanças compartilhadas. Amen."
+    ],
+    "provenance": "Fratelli Tutti, final, «Oração ao Criador».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "fratelli-tutti"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-crista-ecumenica",
+    "slug": "oracao-crista-ecumenica",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração cristã ecuménica",
+    "summary": "Oração à Trindade pelo amor fraterno entre os cristãos e entre todos os povos.",
+    "text": [
+      "Deus nosso, Trindade de amor, a partir da poderosa comunhão da vossa intimidade divina infundi no meio de nós o rio do amor fraterno. Dai-nos o amor que transparecia nos gestos de Jesus, na sua família de Nazaré e na primeira comunidade cristã.",
+      "Concedei-nos, a nós cristãos, que vivamos o Evangelho e reconheçamos Cristo em cada ser humano, para O vermos crucificado nas angústias dos abandonados e dos esquecidos deste mundo e ressuscitado em cada irmão que se levanta.",
+      "Vinde, Espírito Santo! Mostrai-nos a vossa beleza refletida em todos os povos da terra, para descobrirmos que todos são importantes, que todos são necessários, que são rostos diferentes da mesma humanidade amada por Deus. Amen."
+    ],
+    "provenance": "Fratelli Tutti, final, «Oração cristã ecuménica».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "fratelli-tutti"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-sagrada-familia",
+    "slug": "oracao-a-sagrada-familia",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração à Sagrada Família",
+    "summary": "Oração a Jesus, Maria e José pelas famílias.",
+    "text": [
+      "Jesus, Maria e José, em Vós contemplamos o esplendor do verdadeiro amor, confiantes, a Vós nos consagramos.",
+      "Sagrada Família de Nazaré, tornai também as nossas famílias lugares de comunhão e cenáculos de oração, autênticas escolas do Evangelho e pequenas igrejas domésticas.",
+      "Sagrada Família de Nazaré, que nunca mais haja nas famílias episódios de violência, de fechamento e divisão; e quem tiver sido ferido ou escandalizado seja rapidamente consolado e curado.",
+      "Sagrada Família de Nazaré, fazei que todos nos tornemos conscientes do carácter sagrado e inviolável da família, da sua beleza no projecto de Deus.",
+      "Jesus, Maria e José, ouvi-nos e acolhei a nossa súplica. Ámen."
+    ],
+    "provenance": "Amoris Laetitia, final, «Oração à Sagrada Família».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "amoris-laetitia"
+    ],
+    "marian": false,
+    "category": "comuns",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-maria-aurora-do-mundo-novo",
+    "slug": "oracao-a-maria-aurora-do-mundo-novo",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a Maria, aurora do mundo novo",
+    "summary": "Oração a Maria pela causa da vida, que conclui a encíclica Evangelium Vitae.",
+    "text": [
+      "Ó Maria, aurora do mundo novo, Mãe dos viventes, confiamo-Vos a causa da vida: olhai, Mãe, para o número sem fim de crianças a quem é impedido nascer, de pobres para quem se torna difícil viver, de homens e mulheres vítimas de inumana violência, de idosos e doentes assassinados pela indiferença ou por uma presunta compaixão. Fazei com que todos aqueles que crêem no vosso Filho saibam anunciar com desassombro e amor aos homens do nosso tempo o Evangelho da vida. Alcançai-lhes a graça de o acolher como um dom sempre novo, a alegria de o celebrar com gratidão em toda a sua existência, e a coragem para o testemunhar com laboriosa tenacidade, para construírem, juntamente com todos os homens de boa vontade, a civilização da verdade e do amor, para louvor e glória de Deus Criador e amante da vida."
+    ],
+    "provenance": "Evangelium Vitae, n. 105, oração a Maria.",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "evangelium-vitae"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-santa-maria-mae-de-deus-deus-caritas-est",
+    "slug": "oracao-a-santa-maria-mae-de-deus-deus-caritas-est",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a Santa Maria, Mãe de Deus (Deus Caritas Est)",
+    "summary": "Oração a Maria com que se conclui a encíclica Deus Caritas Est.",
+    "text": [
+      "Santa Maria, Mãe de Deus, Vós destes ao mundo a luz verdadeira, Jesus, vosso Filho – Filho de Deus. Entregastes-Vos completamente ao chamamento de Deus e assim Vos tornastes fonte da bondade que brota d'Ele. Mostrai-nos Jesus. Guiai-nos para Ele. Ensinai-nos a conhecê-Lo e a amá-Lo, para podermos também nós tornar-nos capazes de verdadeiro amor e de ser fontes de água viva no meio de um mundo sequioso."
+    ],
+    "provenance": "Deus Caritas Est, n. 42, oração a Maria.",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "deus-caritas-est"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-maria-mae-de-misericordia",
+    "slug": "oracao-a-maria-mae-de-misericordia",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a Maria, Mãe de misericórdia",
+    "summary": "Oração a Maria que conclui a encíclica Veritatis Splendor.",
+    "text": [
+      "Ó Maria, Mãe de misericórdia, velai sobre todos para não se desvirtuar a Cruz de Cristo, para que o homem não se extravie do caminho do bem, nem perca a consciência do pecado, mas cresça na esperança em Deus «rico de misericórdia» (Ef 2, 4), cumpra livremente as boas obras por Ele de antemão preparadas (cf. Ef 2, 10) e toda a sua vida seja assim «para louvor da Sua glória» (Ef 1, 12)."
+    ],
+    "provenance": "Veritatis Splendor, conclusão, oração a Maria.",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "veritatis-splendor"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-suplica-a-maria-mae-da-esperanca",
+    "slug": "suplica-a-maria-mae-da-esperanca",
+    "type": "oracao",
+    "status": "published",
+    "title": "Súplica a Maria, Mãe da esperança",
+    "summary": "Súplica a Maria pela Igreja e pelos povos da Europa.",
+    "text": [
+      "Maria, Mãe da esperança, caminhai connosco! Ensinai-nos a anunciar o Deus vivo; ajudai-nos a dar testemunho de Jesus, o único Salvador; tornai-nos serviçais com o próximo, acolhedores com os necessitados, obreiros de justiça, construtores apaixonados dum mundo mais justo; intercedei por nós que agimos na história certos de que o desígnio do Pai se realizará.",
+      "Aurora dum mundo novo, mostrai-Vos Mãe da esperança e velai por nós! Velai pela Igreja na Europa: que ela seja transparência do Evangelho; seja autêntico espaço de comunhão; viva a sua missão de anunciar, celebrar e servir o Evangelho da esperança para a paz e a alegria de todos.",
+      "Rainha da paz, protegei a humanidade do terceiro milénio! Velai por todos os cristãos: que eles prossigam cheios de confiança no caminho da unidade, como fermento para a concórdia do continente. Velai pelos jovens, esperança do futuro: que eles respondam generosamente ao chamamento de Jesus.",
+      "Velai pelos responsáveis das nações: que eles se empenhem na construção duma casa comum, onde sejam respeitados a dignidade e o direito de cada um. Maria, dai-nos Jesus! Fazei que O sigamos e amemos! Ele é a esperança da Igreja, da Europa e da humanidade. Ele vive connosco, entre nós, na sua Igreja. Convosco dizemos: « Vem, Senhor Jesus » (Ap 22, 20)! Que a esperança da glória, por Ele infundida nos nossos corações, produza frutos de justiça e de paz!"
+    ],
+    "provenance": "Ecclesia in Europa, n. 125, «Súplica a Maria, Mãe da esperança».",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "ecclesia-in-europa"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
+      "humanTheologicalReview": false
+    },
+    "banner": "img-virgem-em-oracao"
+  },
+  {
+    "id": "ora-oracao-a-maria-mae-da-amazonia",
+    "slug": "oracao-a-maria-mae-da-amazonia",
+    "type": "oracao",
+    "status": "published",
+    "title": "Oração a Maria, Mãe da Amazónia",
+    "summary": "Oração a Maria pela Amazónia, que conclui a exortação Querida Amazónia.",
+    "text": [
+      "Mãe da vida, no vosso seio materno formou-Se Jesus, que é o Senhor de tudo o que existe. Ressuscitado, Ele transformou-Vos com a sua luz e fez-Vos Rainha de toda a criação. Por isso Vos pedimos que reineis, Maria, no coração palpitante da Amazónia.",
+      "Mostrai-Vos como mãe de todas as criaturas, na beleza das flores, dos rios, do grande rio que a atravessa e de tudo o que vibra nas suas florestas. Protegei, com o vosso carinho, aquela explosão de beleza.",
+      "Pedi a Jesus que derrame todo o seu amor nos homens e mulheres que moram lá, para que saibam admirá-la e cuidar dela.",
+      "Fazei nascer vosso Filho nos seus corações para que Ele brilhe na Amazónia, nos seus povos e nas suas culturas, com a luz da sua Palavra, com o conforto do seu amor, com a sua mensagem de fraternidade e justiça.",
+      "Que, em cada Eucaristia, se eleve também tanta maravilha para a glória do Pai.",
+      "Mãe, olhai para os pobres da Amazónia, porque o seu lar está a ser destruído por interesses mesquinhos. Quanta dor e quanta miséria, quanto abandono e quanto atropelo nesta terra bendita, transbordante de vida!",
+      "Tocai a sensibilidade dos poderosos porque, apesar de sentirmos que já é tarde, Vós nos chamais a salvar o que ainda vive.",
+      "Mãe do coração trespassado, que sofreis nos vossos filhos ultrajados e na natureza ferida, reinai Vós na Amazónia juntamente com vosso Filho. Reinai, de modo que ninguém mais se sinta dono da obra de Deus.",
+      "Em Vós confiamos, Mãe da vida! Não nos abandoneis nesta hora escura. Amen."
+    ],
+    "provenance": "Querida Amazónia, n. 111, oração a Maria.",
+    "rights": "Texto publicado no sítio da Santa Sé; direitos autorais da edição/tradução não foram objeto de parecer jurídico. Reproduzida em extensão curta, com indicação da fonte.",
+    "sources": [
+      "querida-amazonia"
+    ],
+    "marian": true,
+    "category": "nossa-senhora",
+    "relations": {},
+    "review": {
+      "state": "texto-conferido-na-fonte",
+      "lastVerified": "2026-12-06",
       "humanTheologicalReview": false
     },
     "banner": "img-virgem-em-oracao"

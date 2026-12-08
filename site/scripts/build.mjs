@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Gera o site de um idioma (LOCALE=pt|en|es|fr|it|de|ja|zh; padrão pt). Para todos: node site/scripts/build-all.mjs
-import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, existsSync } from 'node:fs';
+import { mkdirSync, writeFileSync, rmSync, cpSync, readFileSync, existsSync, readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import {
   ROOT, loadContent, validateContent, buildPublicCatalog, draftCounts,
@@ -43,6 +43,14 @@ const hrefIn = (code, p = '') => {
 const href = (p = '') => hrefIn(L.code, p);
 /** Arquivos compartilhados entre idiomas (estilos, scripts, fontes, imagens): sempre na raiz. */
 const asset = (p = '') => BASE + p;
+
+// páginas de estudo e documentos, onde a cartela abre com o pergaminho
+const PAGINAS_PERGAMINHO = new Set(['escrituras/', 'padres/', 'concilios/', 'dogmas/', 'latim/', 'mariologia/', 'pesquisa/', 'biblioteca-mariana/']);
+
+// vídeo decorativo de fundo: só ambiente (poeira, tecido); o script video.js decide se toca
+function fundoVideo(nome, extra = '', uma = false) {
+  return `<video class="f-video ${extra}" aria-hidden="true" tabindex="-1" muted ${uma ? 'data-uma' : 'loop'} playsinline disablepictureinpicture disableremoteplayback preload="none" poster="${asset(`assets/img/cinema/${nome}-poster.webp`)}" data-fundo data-webm="${asset(`assets/video/${nome}.webm`)}" data-mp4="${asset(`assets/video/${nome}.mp4`)}"></video>`;
+}
 
 // ---------- carga e validação ----------
 const rawPt = loadContent();
@@ -201,10 +209,11 @@ function abertura(id, head, { compacta = false } = {}) {
 }
 
 /** Cartela de título (páginas sem obra própria): fundo noturno com estrelas, como a abertura de uma cena. */
-function cartela(body) {
+function cartela(body, perg = false) {
   const sp = splitHead(body);
   if (!sp.head) return body;
   return `<header class="cartela" data-cartela>
+  ${perg ? fundoVideo('pergaminho', 'f-video--perg', true) : ''}
   <canvas class="f-estrelas" data-estrelas aria-hidden="true"></canvas>
   <div class="cartela__luz" aria-hidden="true"></div>
   <div class="miolo cartela__in">${sp.head}</div>
@@ -266,7 +275,8 @@ const clientStrings = () => JSON.stringify({
 });
 
 /** Chama de vela: o sinal do pedido de oração no cabeçalho, no índice e na página dos pedidos. */
-const VELA = `<svg class="pedir__icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M12 2.5c1.9 2.3 3 4 3 5.6a3 3 0 0 1-6 0c0-1.6 1.1-3.3 3-5.6z" fill="currentColor"/><rect x="9" y="12" width="6" height="9.5" rx="1" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
+// vela real (imagem com transparência) usada como ícone de "Pedir oração"
+const VELA = `<img class="pedir__icone" src="${asset('assets/img/cinema/vela.webp')}" srcset="${asset('assets/img/cinema/vela.webp')} 67w" alt="" width="67" height="240" decoding="async">`;
 
 const GLOBE = `<svg class="idioma__icone" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M3 12h18M12 2.8c2.6 2.4 4 5.7 4 9.2s-1.4 6.8-4 9.2c-2.6-2.4-4-5.7-4-9.2s1.4-6.8 4-9.2z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>`;
 
@@ -275,7 +285,52 @@ function langSwitcher(path) {
   return `<details class="idioma" data-idioma-menu><summary aria-controls="idiomas-lista" aria-label="${esc(_('Idioma: {idioma}', { idioma: L.native }))}">${GLOBE}<span>${L.short}</span></summary><ul id="idiomas-lista">${items}</ul></details>`;
 }
 
+/** Barra de abas inferior (só no celular): as quatro seções principais e o menu completo. */
+const ICONES_ABA = {
+  inicio: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 11.2 12 4l8 7.2V20h-5.5v-5.5h-5V20H4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  vida: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 6.5C10 5 7 4.6 4 5v13c3-.4 6 0 8 1.5 2-1.5 5-1.9 8-1.5V5c-3-.4-6 0-8 1.5ZM12 6.5v13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>',
+  oracoes: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M7 8h10" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><circle cx="12" cy="8" r="1.1" fill="currentColor"/></svg>',
+  santuarios: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6-6.5-11a6.5 6.5 0 0 1 13 0c0 5-6.5 11-6.5 11Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.2" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>',
+  menu: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 7h15M4.5 12h15M4.5 17h15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+};
+function abasMovel(section, home) {
+  const itens = [
+    ['', _('Início'), 'inicio', home],
+    ['vida-de-maria/', _('Vida'), 'vida', section === 'vida-de-maria/'],
+    ['oracoes/', _('Orações'), 'oracoes', section === 'oracoes/'],
+    ['santuarios/', _('Santuários'), 'santuarios', section === 'santuarios/'],
+  ];
+  return `<nav class="aba" aria-label="${esc(_('Navegação rápida'))}" data-aba>
+${itens.map(([p, rot, ic, ativo]) => `  <a href="${href(p)}"${ativo ? ' aria-current="page"' : ''}>${ICONES_ABA[ic]}<span>${esc(rot)}</span></a>`).join('\n')}
+  <button type="button" data-aba-menu aria-controls="menu-painel">${ICONES_ABA.menu}<span>${esc(_('Menu'))}</span></button>
+</nav>`;
+}
+/** Passos do tour de boas-vindas no celular (dados lidos por tour.js). */
+function tourDados() {
+  const passos = [
+    { alvo: '[data-aba]', t: _('Navegue pelas abas'), x: _('Estas abas ficam sempre ao alcance do polegar: Início, Vida de Maria, Orações e Santuários. O botão Menu abre todo o resto.') },
+    { alvo: '.topo .pedir', t: _('Pedir oração'), x: _('Deixe o seu nome e a sua necessidade. Outras pessoas rezam por você. O mural é renovado todo domingo.') },
+    { alvo: '.topo .menu summary', t: _('Mais opções no Menu'), x: _('Aí você muda o idioma, aumenta o texto e escolhe ler sem animações.') },
+    { alvo: '', t: _('Instale como um app'), x: _('Adicione o site à tela inicial do celular e abra-o como um aplicativo.'), link: APP ? '' : href('instalar/'), linkRot: _('Ver como instalar') },
+  ];
+  return JSON.stringify({ passos, rot: { pular: _('Pular'), voltar: _('Voltar'), proximo: _('Próximo'), comecar: _('Começar'), fechar: _('Fechar o tour'), de: _('Passo {n} de {t}') } }).replace(/</g, '\u003c');
+}
+
+/** Páginas internas sem ornamento próprio recebem um por padrão (sorteado de forma estável pelo endereço) e dois cantos barrocos. */
+const POOL_ORNAMENTOS = [
+  ['ramo-barroco-ouro', 'deco--ramo', 'ramo'], ['maos-rosario', 'deco--maos', 'maos'], ['cruz-ornada', 'deco--cruz', 'cruz'], ['crucifixo', 'deco--crucifixo', 'crucifixo'],
+  ['virgem-medalha', 'deco--medalha', 'medalha'], ['coracao-ex-voto', 'deco--exvoto', 'exvoto'], ['pomba-espirito-santo', 'deco--pomba-pag', 'pomba'], ['anjo-vitoriano', 'deco--anjo', 'anjo'],
+];
+function adornar(body, path) {
+  if (body.includes('deco--pag') || body.includes('f-prologo') || !/class="miolo (pagina|leitura)\b/.test(body)) return body;
+  let h = 0;
+  for (const ch of path) h = (h * 31 + ch.charCodeAt(0)) >>> 0;
+  const [arq, cls, k] = POOL_ORNAMENTOS[h % POOL_ORNAMENTOS.length];
+  const itens = [deco(arq, `deco--pag ${cls}`, DIM[k][0], DIM[k][1]), deco('canto-barroco-ouro', 'deco--pag deco--canto-pag deco--c-nw', DIM.canto[0], DIM.canto[1]), deco('canto-barroco-ouro', 'deco--pag deco--canto-pag deco--c-se', DIM.canto[0], DIM.canto[1])].join('');
+  return body.replace(/(<(?:div|article) class="miolo (?:pagina|leitura)\b[^"]*"[^>]*>)/, `$1${itens}`);
+}
 function layout({ title, description, path, body, section = '', jsonLd = null, art = null, home = false, ogImage = null, alternates = true, css = [], js = [] }) {
+  body = adornar(body, path);
   const full = path === '' ? `${SITE}, ${_('Santa Mãe de Deus')}` : `${title} | ${SITE}`;
   const nav = NAV.map(([p, label]) => `<li><a href="${href(p)}"${p === section ? ' aria-current="page"' : ''}>${esc(_(label))}</a></li>`).join('');
   const util = UTIL.map(([p, label]) => `<a href="${href(p)}"${p === section ? ' aria-current="page"' : ''}>${esc(_(label))}</a>`).join('');
@@ -309,7 +364,7 @@ ${APP ? '' : `<link rel="manifest" href="${asset(`manifest.${L.code}.webmanifest
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">`}
 <link rel="preload" href="${asset('assets/fonts/cormorant-garamond-latin-500-normal.woff2')}" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="${asset('assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="${asset('assets/fonts/plus-jakarta-sans-latin-400-normal.woff2')}" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${asset('assets/css/style.css')}">
 <link rel="stylesheet" href="${asset('assets/css/cinematic.css')}">
 <link rel="stylesheet" href="${asset('assets/css/filme.css')}">
@@ -317,7 +372,7 @@ ${css.map((f) => `<link rel="stylesheet" href="${asset(`assets/css/${f}`)}">`).j
 <link rel="stylesheet" href="${asset('assets/css/responsive.css')}">
 ${lcpId ? `<link rel="preload" as="image" type="image/webp" href="${fileOf(lcpId, midOf(lcpId))}" imagesrcset="${srcsetOf(lcpId)}" imagesizes="${lcpSizes}" fetchpriority="high">` : ''}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ''}
-<script>(function(d){var h=d.documentElement;h.classList.add('js');try{var s=localStorage.getItem('smd-fonte');if(s)h.style.fontSize=s+'%'}catch(e){}try{if(localStorage.getItem('smd-movimento')==='off')h.classList.add('sem-movimento')}catch(e){}if(!h.classList.contains('sem-movimento')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('anim');setTimeout(function(){if(!h.classList.contains('f-ok'))h.classList.add('anim-off')},3500)}})(document)</script>
+<script>(function(d){var h=d.documentElement;h.classList.add('js');try{var s=localStorage.getItem('smd-fonte');if(s)h.style.fontSize=s+'%'}catch(e){}try{if(localStorage.getItem('smd-movimento')==='off')h.classList.add('sem-movimento')}catch(e){}if(!h.classList.contains('sem-movimento')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('anim');try{var n=performance.getEntriesByType('navigation')[0];if((n&&n.type==='reload')||!sessionStorage.getItem('smd-cortina'))h.classList.add('cortina');sessionStorage.setItem('smd-cortina','1')}catch(e){}setTimeout(function(){if(!h.classList.contains('f-ok'))h.classList.add('anim-off')},3500)}})(document)</script>
 <script>(function(d){var A=${targets},c=d.documentElement.getAttribute('data-locale'),s=null;function go(l){if(A[l])location.replace(A[l]+location.search+location.hash)}try{s=localStorage.getItem('smd-lang')}catch(e){}if(s){if(c==='pt'&&s!=='pt')go(s);return}if(c!=='pt'||navigator.webdriver||/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent))return;var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''],p=null,i,t;for(i=0;i<ls.length&&!p;i++){t=String(ls[i]).toLowerCase().split('-')[0];if(t==='pt'||A[t])p=t}if(!p)p='en';if(p!=='pt')go(p)})(document)</script>
 <script>window.SMD=${clientStrings()}</script>
 </head>
@@ -334,6 +389,7 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
         <summary aria-controls="menu-painel">${esc(_('Menu'))}</summary>
         <div class="menu__painel" id="menu-painel">
           <div class="utilidades"><button class="movimento-ctl" type="button" data-motion-toggle aria-pressed="false" hidden>${esc(_('Ler sem animações'))}</button>
+            <button class="tour-ctl" type="button" data-tour-abrir>${esc(_('Ver o tour do app'))}</button>
             <span class="utilidades__links">${util}</span>
             ${alternates ? langSwitcher(path) : ''}
             <div class="texto-ctl" role="group" aria-label="${esc(_('Tamanho do texto'))}">
@@ -350,27 +406,38 @@ ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd)}</script
   </div>
 </header>
 <main id="conteudo" tabindex="-1"${art ? ' class="com-abertura"' : home ? '' : ' class="com-cartela"'}>
-${art ? (() => { const sp = splitHead(body); return abertura(art.id, sp.head, { compacta: !!art.fina }) + sp.body; })() : home ? body : cartela(body)}
+${art ? (() => { const sp = splitHead(body); return abertura(art.id, sp.head, { compacta: !!art.fina }) + sp.body; })() : home ? body : cartela(body, PAGINAS_PERGAMINHO.has(path))}
 </main>
 <footer class="rodape">
-  <div class="miolo rodape__in">
+  ${fundoVideo('vela', 'f-video--vela')}
+  <div class="miolo"><div class="rodape__in rodape__vidro">
+  <div class="rodape__col rodape__col--marca">
     <p class="rodape__marca">Sancta Mater Dei</p>
-    <p class="rodape__pedir"><a href="${href('pedidos-de-oracao/')}">${VELA}${esc(_('Pedir oração'))}</a></p>
-    ${APP ? '' : `<p class="rodape__instalar"><a href="${href('instalar/')}">${esc(_('Instalar no celular (Android e iPhone)'))}</a></p>`}
+    <p class="rodape__pedir"><a class="botao botao--luz" href="${href('pedidos-de-oracao/')}">${VELA}${esc(_('Pedir oração'))}</a></p>
+    ${APP ? '' : `<p class="rodape__instalar"><a class="botao botao--fio" href="${href('instalar/')}">${esc(_('Instalar no celular (Android e iPhone)'))}</a></p>`}
     ${APP ? '' : `<div class="visitas" data-visitas hidden><p class="visitas__n" data-visitas-n></p><p class="visitas__r"><span data-visitas-a></span> · <a href="${href('privacidade/')}#visitas">${esc(_('Contador anônimo, sem cookies'))}</a></p></div>`}
+  </div>
+  <div class="rodape__col rodape__col--texto">
     <p>${_h('Projeto pessoal, independente, gratuito e sem fins lucrativos. <strong>Não é um órgão oficial da Igreja Católica</strong> e não substitui o ensino do Magistério nem a orientação de um pároco ou de um diretor espiritual.')}</p>
     <p>${_h('O conteúdo passou por pesquisa documental, mas ainda não por revisão teológica humana. Encontrou um erro? <a href="{link}">Veja como pedir uma correção</a>.', { link: href('sobre/#correcoes') })}</p>
     ${L.code === DEFAULT_LOCALE ? '' : `<p lang="${L.lang}">${esc(_('Esta é uma tradução do texto de referência em português. Ela ainda não passou por revisão de falantes nativos nem por revisão teológica.'))}</p>`}
-    <p class="rodape__peq">${_h('Sem anúncios, sem rastreamento e sem cadastro. <a href="{galeria}">Galeria de obras</a> · <a href="{fontes}">Fontes e créditos</a> · <a href="{sobre}">Sobre e metodologia</a> · <a href="{priv}">Privacidade</a>', { galeria: href('galeria/'), fontes: href('biblioteca/'), sobre: href('sobre/'), priv: href('privacidade/') })}</p>
-    <p class="rodape__tex">${esc(_('As obras vêm do acervo Open Access do The Metropolitan Museum of Art (CC0) e do Wikimedia Commons; o crédito de cada uma está junto à imagem e na Biblioteca. A textura de tela do fundo foi gerada pelo projeto.'))}</p>
-    ${alternates ? `<nav class="rodape__idiomas" aria-label="${esc(_('Idioma'))}" translate="no">${LOCALES.map((x) => `<a href="${hrefIn(x.code, path)}" hreflang="${x.lang}" lang="${x.lang}" data-idioma="${x.code}"${x.code === L.code ? ' aria-current="true"' : ''}>${esc(x.native)}</a>`).join(' · ')}</nav>` : ''}
   </div>
+  <div class="rodape__base">
+    <p class="rodape__peq">${_h('Sem anúncios, sem rastreamento e sem cadastro. <a href="{galeria}">Galeria de obras</a> · <a href="{fontes}">Fontes e créditos</a> · <a href="{sobre}">Sobre e metodologia</a> · <a href="{priv}">Privacidade</a>', { galeria: href('galeria/'), fontes: href('biblioteca/'), sobre: href('sobre/'), priv: href('privacidade/') }).replace(/<\/a> · <a/g, '</a><a')}</p>
+    <p class="rodape__tex">${esc(_('As obras vêm do acervo Open Access do The Metropolitan Museum of Art (CC0) e do Wikimedia Commons; o crédito de cada uma está junto à imagem e na Biblioteca. A textura de tela do fundo foi gerada pelo projeto.'))}</p>
+    ${alternates ? `<nav class="rodape__idiomas" aria-label="${esc(_('Idioma'))}" translate="no">${LOCALES.map((x) => `<a href="${hrefIn(x.code, path)}" hreflang="${x.lang}" lang="${x.lang}" data-idioma="${x.code}"${x.code === L.code ? ' aria-current="true"' : ''}>${esc(x.native)}</a>`).join('')}</nav>` : ''}
+  </div>
+  </div></div>
 </footer>
+${abasMovel(section, home)}
+<script type="application/json" id="tour-dados">${tourDados()}</script>
 ${LB}
 <script src="${asset('assets/vendor/gsap.min.js')}" fetchpriority="low" defer></script>
 <script src="${asset('assets/vendor/ScrollTrigger.min.js')}" fetchpriority="low" defer></script>
 <script src="${asset('assets/js/filtro.js')}" defer></script>
 <script src="${asset('assets/js/filme.js')}" defer></script>
+<script src="${asset('assets/js/video.js')}" defer></script>
+<script src="${asset('assets/js/tour.js')}" defer></script>
 ${js.map((f) => `<script src="${asset(`assets/js/${f}`)}" defer></script>`).join('\n')}
 ${APP ? '' : `<script src="${asset('assets/js/visitas.js')}" defer></script>
 <script src="${asset('assets/js/pwa.js')}" defer data-base="${BASE}"></script>`}
@@ -399,11 +466,26 @@ const sourcesLine = (ids = []) =>
     ? `<p class="bloco__fontes">${_h('Fontes: {lista}', { lista: ids.map((id) => `<a href="${href('biblioteca/')}#fonte-${id}">${esc(srcById[id].title)}</a>`).join('; ') })}</p>`
     : `<p class="bloco__fontes bloco__fontes--nenhuma">${esc(_('Sem fonte específica: nota editorial do projeto.'))}</p>`;
 
+/** Ornamento decorativo (sem significado para leitores de tela), carregado só quando chega perto da tela. */
+const DIM = { pomba: [480, 476], canto: [440, 425], ramo: [380, 831], virgem: [440, 919], coracao: [420, 546], cruz: [260, 423], medalha: [420, 811], crucifixo: [300, 631], maos: [400, 617], exvoto: [380, 455], terco: [300, 719], anjo: [360, 465] };
+const deco = (arquivo, cls, w, h) => `<img class="deco ${cls}" src="${asset(`assets/img/ornamentos/${arquivo}.webp`)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async" aria-hidden="true">`;
 const blockId = (i) => `b${i + 1}`;
+/** Letras que têm capitular ilustrada em assets/img/ornamentos (capitular-X-renascentista-ouro.webp). */
+const CAPITULARES = new Set(
+  readdirSync(join(CAMINHOS.ativos, 'img', 'ornamentos'))
+    .map((f) => /^capitular-([a-z])-renascentista-ouro\.webp$/.exec(f)?.[1])
+    .filter(Boolean),
+);
+/** Primeira letra do texto, sem acento e em minúscula, se houver capitular para ela. */
+const capitularDe = (texto = '') => {
+  const l = String(texto).trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').match(/[a-z]/i)?.[0]?.toLowerCase();
+  return l && CAPITULARES.has(l) ? l : '';
+};
 function renderBlocks(blocks = [], figures = []) {
   return blocks
     .map((b, i) => {
-      const html = `<section class="bloco bloco--${b.kind}" data-reveal="rise"${b.heading ? ` aria-labelledby="${blockId(i)}"` : ''}>
+      const cap = i === 0 ? capitularDe(Array.isArray(b.text) ? b.text[0] : b.text) : '';
+      const html = `<section class="bloco bloco--${b.kind}" data-reveal="rise"${cap ? ` data-capitular="${cap}"` : ''}${b.heading ? ` aria-labelledby="${blockId(i)}"` : ''}>
   <p class="bloco__rotulo"><span class="sr-only">${esc(_('Tipo de conteúdo: '))}</span>${esc(_(BLOCK_KINDS[b.kind]))}</p>
   ${b.heading ? `<h2 class="bloco__titulo" id="${blockId(i)}">${esc(b.heading)}</h2>` : ''}
   ${paragraphs(b.text)}
@@ -520,6 +602,7 @@ function indiceDoSite() {
   const secoes = [...NAV, ...UTIL].filter(([p]) => p !== 'pedidos-de-oracao/' && RESUMO_SECAO[p]);
   return `<section class="secao indice-site" id="indice" aria-labelledby="indice-titulo">
   <div class="miolo">
+    ${deco('virgem-recorte', 'deco--virgem', DIM.virgem[0], DIM.virgem[1])}
     <p class="indice-site__sobre" data-revela>${esc(_('Por onde continuar'))}</p>
     <h2 id="indice-titulo" data-revela>${esc(_('Todos os conteúdos sobre Maria'))}</h2>
     <a class="indice-site__pedir" href="${href('pedidos-de-oracao/')}" data-revela>${VELA}<span class="indice-site__pt">${esc(_('Pedir oração'))}</span><span class="indice-site__pr">${esc(_('Deixe o seu nome e a sua necessidade no mural da semana. Outras pessoas rezam por você.'))}</span><span class="indice-site__seta" aria-hidden="true">→</span></a>
@@ -586,6 +669,7 @@ function pageHome() {
 <div class="f-progresso" aria-hidden="true"><span data-progresso></span></div>
 
 <section class="f-prologo" data-prologo aria-labelledby="titulo-site">
+  ${fundoVideo('prologo')}
   <canvas class="f-poeira" data-poeira aria-hidden="true"></canvas>
   <div class="f-prologo__aura" aria-hidden="true"></div>
   <div class="miolo f-prologo__grade">
@@ -600,7 +684,7 @@ function pageHome() {
       </p>
     </div>
     <figure class="f-quadro f-quadro--heroi" data-prologo-quadro>
-      <div class="f-quadro__moldura" style="--ar:${MANIFEST[hero.id].ratio};${focusStyle(hero.id)}">${img(hero.id, { sizes: '(min-width: 62rem) min(36vw, 32rem), (min-width: 48rem) 44vw, min(78vw, 34svh)', eager: true, alt: hero.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div>
+      <div class="f-ouro"><div class="f-quadro__moldura" style="--ar:${MANIFEST[hero.id].ratio};${focusStyle(hero.id)}">${img(hero.id, { sizes: '(min-width: 62rem) min(36vw, 32rem), (min-width: 48rem) 44vw, min(78vw, 34svh)', eager: true, alt: hero.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div></div>
       <figcaption class="f-legenda" data-f>${esc(hero.caption)} <span class="legenda__credito">${esc(creditText(hero))} ${originLink(hero)}</span> <a class="link-obra" href="${href('galeria/')}#${hero.id}" data-lightbox="${hero.id}">${seeWork()}</a></figcaption>
     </figure>
   </div>
@@ -609,10 +693,13 @@ function pageHome() {
 
 <section class="f-cena" id="ato-1" data-cena aria-labelledby="cena-titulo">
   <div class="f-cena__palco" data-cena-palco>
+    ${fundoVideo('capela', 'f-video--capela')}
+    ${fundoVideo('poeira', 'f-video--poeira')}
     <div class="f-raios" data-raios aria-hidden="true"></div>
+    ${deco('pomba-espirito-santo', 'deco--pomba', DIM.pomba[0], DIM.pomba[1])}
     <div class="miolo f-cena__grade">
       <figure class="f-quadro f-quadro--cena" data-cena-quadro>
-        <div class="f-quadro__moldura" style="--ar:${MANIFEST[memling.id].ratio};${focusStyle(memling.id)}">${img(memling.id, { sizes: '(min-width: 62rem) 26rem, (min-width: 48rem) 40vw, 72vw', alt: memling.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div>
+        <div class="f-ouro"><div class="f-quadro__moldura" style="--ar:${MANIFEST[memling.id].ratio};${focusStyle(memling.id)}">${img(memling.id, { sizes: '(min-width: 62rem) 26rem, (min-width: 48rem) 40vw, 72vw', alt: memling.alt })}<span class="f-quadro__luz" aria-hidden="true"></span></div></div>
         <figcaption class="f-legenda">${esc(memling.caption)} <span class="legenda__credito">${esc(creditText(memling))} ${originLink(memling)}</span></figcaption>
       </figure>
       <div class="f-cena__texto">
@@ -628,6 +715,7 @@ function pageHome() {
 
 <section class="f-pelicula" id="ato-2" data-pelicula aria-labelledby="pelicula-titulo">
   <div class="miolo f-pelicula__cab">
+    ${deco('ramo-barroco-ouro', 'deco--ramo', DIM.ramo[0], DIM.ramo[1])}
     <p class="f-ato" data-revela><span>${esc(_('Ato II'))}</span> ${esc(_('Treze capítulos'))}</p>
     <h2 id="pelicula-titulo" data-revela>${esc(_('A vida de Maria'))}</h2>
     <p data-revela>${esc(_('Da Nazaré do século I à Igreja nascente. Em cada capítulo, o que diz a Escritura fica separado da doutrina e da tradição.'))}</p>
@@ -639,23 +727,26 @@ function pageHome() {
 </section>
 
 <section class="f-manto" id="ato-3" data-manto aria-labelledby="oracao">
-  <div class="f-manto__tecido" aria-hidden="true">${img('obra-bellini-madona:manto', { sizes: '100vw', alt: '' })}</div>
+  <div class="f-manto__tecido" aria-hidden="true">${img('obra-bellini-madona:manto', { sizes: '100vw', alt: '' })}${fundoVideo('manto', 'f-video--fade')}</div>
   <canvas class="f-estrelas" data-estrelas aria-hidden="true"></canvas>
   <div class="f-manto__veu" aria-hidden="true"></div>
   <div class="miolo f-manto__in">
     <p class="f-ato f-ato--claro" data-revela><span>${esc(_('Ato III'))}</span> ${esc(_('Uma oração'))}</p>
     <h2 id="oracao" class="sr-only">${esc(_('Uma oração'))}</h2>
     <figure class="f-oracao">
+      ${['nw', 'ne', 'sw', 'se'].map((c) => deco('canto-barroco-ouro', `deco--canto deco--${c}`, DIM.canto[0], DIM.canto[1])).join('')}
       ${ORNAMENTO}
       <blockquote aria-label="${esc(ave.title)}" data-ave lang="${L.lang}">${ave.text.slice(0, 2).map((l) => `<p>${palavras(l)}</p>`).join('')}</blockquote>
       <figcaption>${esc(_('{oracao}, na redação do Compêndio do Catecismo no sítio do Vaticano.', { oracao: ave.title }))}</figcaption>
       <p class="f-manto__acoes"><a class="botao botao--luz" href="${href('oracoes/rosario/')}">${esc(_('Rezar o Rosário'))}</a> <a class="botao botao--fio-claro" href="${href('pedidos-de-oracao/')}">${esc(_('Deixar um pedido de oração'))}</a> <button class="botao botao--fio-claro" type="button" data-manto-pause aria-pressed="false" hidden>${esc(_('Pausar o céu estrelado'))}</button></p>
     </figure>
+    ${deco('coracao-chama', 'deco--coracao', DIM.coracao[0], DIM.coracao[1])}
     ${fundoCredito('obra-bellini-madona')}
   </div>
 </section>
 
 <section class="f-mundo" id="ato-4" data-mundo aria-labelledby="mundo-titulo">
+  ${fundoVideo('mapa', 'f-video--mapa', true)}
   <div class="miolo f-mundo__grade">
     <div class="f-mundo__texto">
       <p class="f-ato f-ato--claro" data-revela><span>${esc(_('Ato IV'))}</span> ${esc(_('Títulos, santuários, festas'))}</p>
@@ -676,6 +767,7 @@ function pageHome() {
 </section>
 
 <section class="f-creditos" aria-labelledby="creditos-titulo" data-creditos>
+  ${fundoVideo('vitral', 'f-video--vitral')}
   <div class="miolo f-creditos__in">
     <p class="f-ato f-ato--claro"><span>${esc(_('Fim da apresentação'))}</span></p>
     <h2 id="creditos-titulo">${esc(_('Créditos'))}</h2>
@@ -746,12 +838,15 @@ function pageArticleIndex(category, intro) {
   const dir = ART_DIR[category];
   const ordered = category === 'vida' || category === 'dossie';
   const label = _(CAT_LABEL[category]);
-  const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${i + 1}</span>` : ''}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
+  const vida = category === 'vida';
+  const thumb = (a) => (vida && MANIFEST[a.banner] ? `<a class="cap__img" href="${urlOf[a.id]}" tabindex="-1" aria-hidden="true">${img(a.banner, { sizes: '(min-width: 48rem) 14rem, 0px', alt: '' })}</a>` : '');
+  const list = items.map((a, i) => `<li>${ordered ? `<span class="cap__n" aria-hidden="true">${vida ? ROMANOS[i] : i + 1}</span>` : ''}${thumb(a)}<div><h2 class="item-t"><a href="${urlOf[a.id]}">${esc(ordered ? a.title.replace(/^\d+\.\s*/, '') : a.title)}</a></h2><p>${esc(a.summary)}</p>${a.scriptureRefs?.length ? `<p class="refs">${esc(_('Escritura: {refs}', { refs: bibleRefs(a.scriptureRefs) }))}</p>` : ''}</div></li>`).join('');
   const body = `<div class="miolo pagina">
+${vida ? `${deco('anjo-vitoriano', 'deco--pag deco--anjo', DIM.anjo[0], DIM.anjo[1])}${deco('ramo-barroco-ouro', 'deco--pag deco--ramo-vida', DIM.ramo[0], DIM.ramo[1])}` : ''}
 ${crumbs([[HOME(), ''], [label, `${dir}/`]])}
 <h1>${esc(label)}</h1>
 ${intro}
-<${ordered ? 'ol' : 'ul'} class="capitulos" data-reveal="fade">${list}</${ordered ? 'ol' : 'ul'}>
+<${ordered ? 'ol' : 'ul'} class="capitulos${vida ? ' capitulos--vida' : ''}" data-reveal="fade">${list}</${ordered ? 'ol' : 'ul'}>
 </div>`;
   return { items, dir, html: layout({ title: label, path: `${dir}/`, section: `${dir}/`, body, art: { id: category === 'vida' ? 'obra-david-virgem-paisagem' : 'obra-raphael-entronizada' }, description: _n('{cat}: {n} páginas com fontes identificadas.', items.length, { cat: label }) }) };
 }
@@ -833,6 +928,7 @@ function pageApparitions() {
   }).join('');
   const usadas = CAT_ORDER.filter((k) => cat.apparitions.some((a) => a.ecclesialCategory === k));
   const body = `<div class="miolo pagina">
+  ${deco('virgem-medalha', 'deco--pag deco--medalha', DIM.medalha[0], DIM.medalha[1])}
 ${crumbs([[HOME(), ''], [_('Aparições'), 'aparicoes/']])}
 <h1>${esc(_('Aparições'))}</h1>
 <p class="lede">${esc(_('Relatos de aparições da Virgem Maria estudados pela Igreja. Para cada um, mostramos o lugar, o período, as pessoas envolvidas, a narrativa e, separadamente, a decisão eclesial: quem decidiu, quando, com qual alcance e em qual documento.'))}</p>
@@ -918,6 +1014,7 @@ function pageMiracles() {
   const guide = cat.articles.filter((a) => a.category === 'milagres');
   const items = [...cat.miracles].sort((x, y) => sortKey(x.ecclesialDecision.date) - sortKey(y.ecclesialDecision.date)).map((m) => `<li class="item"><article${m.banner ? ' class="com-mini"' : ''}>${miniatura(m.banner)}<div><h2 class="item-t"><a href="${urlOf[m.id]}">${esc(m.title)}</a></h2><p class="meta">${esc(_('Cura: {cura} · Reconhecimento: {data}, {autoridade}', { cura: fmtDate(m.event.date, m.event.datePrecision), data: fmtDate(m.ecclesialDecision.date, m.ecclesialDecision.datePrecision ?? 'dia'), autoridade: m.ecclesialDecision.authority }))}</p><p>${esc(m.summary)}</p></div></article></li>`).join('');
   const body = `<div class="miolo pagina">
+  ${deco('coracao-ex-voto', 'deco--pag deco--exvoto', DIM.exvoto[0], DIM.exvoto[1])}
 ${crumbs([[HOME(), ''], [_('Milagres'), 'milagres/']])}
 <h1>${esc(_('Milagres'))}</h1>
 <p class="lede">${esc(_('Segundo a compreensão católica, um milagre é obra de Deus, atribuída à intercessão de Maria. Cada registro individual separa três coisas: o acontecimento relatado, a investigação médica e a decisão eclesiástica.'))}</p>
@@ -1041,6 +1138,7 @@ function pageTitles() {
   const items = cat.titles.map((t) => filterItem({ text: normalize(`${t.title} ${nameVariants(t)} ${t.summary} ${placeLine(t.place)}`), regiao: macroKey(t.place?.macro ?? 'transversal'), tipo: t.titleKinds.join(' ') },
     `<article><h2 class="item-t"><a href="${urlOf[t.id]}">${esc(t.title)}</a></h2><p class="meta">${t.titleKinds.map((k) => esc(_(TITLE_KINDS[k]))).join(' · ')}${t.place ? ` · ${placeLine(t.place)}` : ''}${t.period ? ` · ${esc(fmtDate(t.period.start, t.period.precision))}` : ''}</p><p>${esc(t.summary)}</p></article>`)).join('');
   const body = `<div class="miolo pagina">
+  ${deco('virgem-medalha', 'deco--pag deco--medalha', DIM.medalha[0], DIM.medalha[1])}
 ${crumbs([[HOME(), ''], [_('Títulos marianos'), 'titulos/']])}
 <h1>${esc(_('Títulos marianos'))}</h1>
 <p class="lede">${_h('Nossa Senhora de Lourdes, de Aparecida, de Guadalupe, da China… Os títulos se referem à <strong>mesma Maria</strong>, mãe de Jesus. Cada um nomeia um lugar, uma história ou um aspecto da fé, e cada página diz o que é documentado, o que é tradição e o que a Igreja decidiu.')}</p>
@@ -1110,10 +1208,34 @@ function retratoFig(id) {
   return `<figure class="fig fig--leitura retrato-fig"><div class="quadro" style="--ar:${MANIFEST[id].ratio};${focusStyle(id)}">${img(id, { sizes: '(min-width: 62rem) 26rem, 80vw', alt: im.alt })}</div><figcaption class="legenda"><strong>${esc(_('A imagem venerada.'))}</strong> ${esc(im.caption)} ${creditoLinha(id)}</figcaption></figure>`;
 }
 
+/** Link direto para o lugar no Google Maps (só um link: nenhum conteúdo do Google é carregado na página). */
+const gmapsUrl = (sh) => {
+  const c = sh.place?.coordinates;
+  const q = c ? `${c.lat},${c.lon}` : encodeURIComponent(`${sh.title} ${joinPlace([sh.place?.locality, sh.place?.country])}`);
+  return `https://www.google.com/maps/search/?api=1&query=${q}`;
+};
+/** Mapinha local: recorte do mapa-múndi do próprio site, com o ponto do lugar. O contorno vem de um <symbol> definido uma vez por página. */
+const MAPA_DEFS = () => `<svg class="mapinha-defs" width="0" height="0" aria-hidden="true" focusable="false"><defs><path id="mt-terra" d="${MAPA.d}"/></defs></svg>`;
+function mapinha(sh, { grande = false } = {}) {
+  const c = sh.place?.coordinates;
+  if (!c) return '';
+  const [x, y] = project(c.lon, c.lat);
+  const vw = grande ? MAPA.w * 0.1 : MAPA.w * 0.14, vh = vw * 0.62;
+  const vx = Math.min(Math.max(x - vw / 2, 0), MAPA.w - vw), vy = Math.min(Math.max(y - vh / 2, 0), MAPA.h - vh);
+  const r = vw * 0.018;
+  return `<svg class="mapinha${grande ? ' mapinha--grande' : ''}" viewBox="${vx.toFixed(1)} ${vy.toFixed(1)} ${vw.toFixed(1)} ${vh.toFixed(1)}" role="img" aria-label="${esc(_('Mapa de localização: {lugar}', { lugar: sh.title }))}"><rect class="mapinha__mar" x="${vx.toFixed(1)}" y="${vy.toFixed(1)}" width="${vw.toFixed(1)}" height="${vh.toFixed(1)}"/><use href="#mt-terra" class="mapinha__terra"/><circle class="mapinha__halo" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r * 2.6).toFixed(2)}"/><circle class="mapinha__ponto" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(2)}"/></svg>`;
+}
+const botaoMapa = (sh) => `<a class="botao botao--fio mapa-link" href="${esc(gmapsUrl(sh))}" target="_blank" rel="noopener noreferrer">${esc(_('Abrir no Google Maps'))}<span class="sr-only"> ${esc(_('(abre em nova aba)'))}</span></a>`;
+
 function pageShrines() {
   const items = cat.shrines.map((sh) => filterItem({ text: normalize(`${sh.title} ${sh.summary} ${placeLine(sh.place)}`), regiao: macroKey(sh.place.macro) },
-    `<article${sh.photo || sh.portrait ? ' class="com-mini"' : ''}>${miniatura(sh.photo ?? sh.portrait)}<div><h2 class="item-t"><a href="${urlOf[sh.id]}">${esc(sh.title)}</a></h2><p class="meta">${placeLine(sh.place)}</p><p>${esc(sh.summary)}</p>${sh.photo ? `<p class="mini__cred">${esc(_('Foto: {autor} · {licenca}', { autor: _p(imageById[sh.photo].author), licenca: licShort(imageById[sh.photo].license) }))}</p>` : ''}</div></article>`)).join('');
+    `<article class="santuario">
+  <a class="santuario__foto" href="${urlOf[sh.id]}" tabindex="-1" aria-hidden="true">${sh.photo || sh.portrait ? miniatura(sh.photo ?? sh.portrait, '(min-width: 62rem) 13rem, 40vw') : '<span class="santuario__sem" aria-hidden="true">✦</span>'}</a>
+  <div class="santuario__corpo"><p class="santuario__lugar">${placeLine(sh.place)}</p><h2 class="item-t"><a href="${urlOf[sh.id]}">${esc(sh.title)}</a></h2><p>${esc(sh.summary)}</p>${sh.photo ? `<p class="mini__cred">${esc(_('Foto: {autor} · {licenca}', { autor: _p(imageById[sh.photo].author), licenca: licShort(imageById[sh.photo].license) }))}</p>` : ''}</div>
+  <div class="santuario__mapa">${mapinha(sh)}${botaoMapa(sh)}</div>
+</article>`)).join('');
   const body = `<div class="miolo pagina">
+  ${deco('cruz-ornada', 'deco--pag deco--cruz', DIM.cruz[0], DIM.cruz[1])}
 ${crumbs([[HOME(), ''], [_('Santuários'), 'santuarios/']])}
 <h1>${esc(_('Santuários marianos'))}</h1>
 <p class="lede">${esc(_('Lugares de peregrinação e oração. Cada página distingue o lugar, a imagem e o título, e registra o que a Igreja decidiu sobre o santuário.'))}</p>
@@ -1124,7 +1246,8 @@ ${crumbs([[HOME(), ''], [_('Santuários'), 'santuarios/']])}
   ${resetBtn()}
 </form>
 ${countLine(cat.shrines.length)}
-<ul class="catalogo" data-filter-list>${items}</ul>
+${MAPA_DEFS()}
+<ul class="catalogo catalogo--santuarios" data-filter-list>${items}</ul>
 ${emptyState(_('Nenhum santuário encontrado.'))}
 ${cat.shrines.length === 0 ? `<p class="vazio">${esc(_('Nenhum santuário publicado ainda.'))}</p>` : ''}
 </div>`;
@@ -1143,7 +1266,7 @@ ${sh.gaps?.length ? `<section aria-labelledby="lacunas" class="lacunas"><h2 id="
 ${reviewLine(sh.review)}
 ${relatedBlock(sh)}
 </article>
-<aside class="doc__lado" aria-label="${esc(_('Ficha do santuário'))}"><dl class="ficha">
+<aside class="doc__lado" aria-label="${esc(_('Ficha do santuário'))}">${MAPA_DEFS()}<div class="ficha-mapa">${mapinha(sh, { grande: true })}${botaoMapa(sh)}</div><dl class="ficha">
   <div><dt>${esc(_('Lugar'))}</dt><dd>${placeLine(sh.place)} (${esc(macroLabel(sh.place.macro))})</dd></div>
   ${sh.place.coordinates ? `<div><dt>${esc(_('Coordenadas'))}</dt><dd>${sh.place.coordinates.lat}, ${sh.place.coordinates.lon}<br><span class="nota-peq">${esc(sh.place.coordinates.precision)}</span></dd></div>` : ''}
   ${sh.officialUrl ? `<div><dt>${esc(_('Sítio oficial'))}</dt><dd><a href="${esc(sh.officialUrl)}" rel="noopener">${esc(sh.officialUrl.replace(/^https:\/\//, ''))}</a></dd></div>` : ''}
@@ -1423,16 +1546,32 @@ function pageHolyFamily() {
 
 // ---------- orações ----------
 function pagePrayers() {
-  const items = cat.prayers.map((p) => filterItem({ text: normalize(`${p.title} ${p.summary} ${p.text.join(' ')} ${(p.latin ?? []).join(' ')}`), grupo: p.marian ? 'mariana' : 'geral' },
-    `<article><h2 class="item-t"><a href="${urlOf[p.id]}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></article>`)).join('');
+  const GRUPOS = [
+    ['nossa-senhora', _('Nossa Senhora'), _('Orações que pedem a intercessão de Maria ou recordam o seu lugar na história da salvação.')],
+    ['santos', _('Santos e anjos'), _('Pedir a um santo ou a um anjo que reze por nós é prática antiga da Igreja; a adoração é devida só a Deus.')],
+    ['credo', _('Credo'), _('O Credo, ou Símbolo da fé, é a fórmula com que a Igreja exprime e transmite a sua fé. Os mais importantes são o dos Apóstolos e o niceno-constantinopolitano.')],
+    ['espirito-santo', _('Espírito Santo'), _('Orações que invocam o Espírito Santo, como o Veni Creator e a Sequência de Pentecostes.')],
+    ['cristo', _('Jesus Cristo'), _('Orações dirigidas a Cristo, como a Alma de Cristo.')],
+    ['atos', _('Atos de fé, esperança, caridade e contrição'), _('Fórmulas breves para renovar as virtudes teologais e pedir perdão.')],
+    ['criacao', _('Criação e paz'), _('Orações pela casa comum e pela fraternidade entre os povos.')],
+    ['defuntos', _('Pelos defuntos'), _('Orações pelos que já partiram.')],
+    ['comuns', _('Orações comuns'), _('As orações de todos os dias: o Sinal da Cruz, o Pai-Nosso, o Glória e outras da liturgia.')],
+  ];
+  const ordem = (p) => { const i = GRUPOS.findIndex(([c]) => c === p.category); return i < 0 ? GRUPOS.length : i; };
+  const rotulo = Object.fromEntries(GRUPOS.map(([c, r]) => [c, r]));
+  const items = [...cat.prayers].sort((a, b) => ordem(a) - ordem(b)).map((p) => filterItem({ text: normalize(`${p.title} ${p.summary} ${p.text.join(' ')} ${(p.latin ?? []).join(' ')} ${rotulo[p.category] ?? ''}`), grupo: p.category ?? 'comuns' },
+    `<article><p class="item-grupo">${esc(rotulo[p.category] ?? '')}</p><h2 class="item-t"><a href="${urlOf[p.id]}">${esc(p.title)}</a></h2><p>${esc(p.summary)}</p></article>`)).join('');
+  const guia = `<div class="oracoes-guia">${GRUPOS.map(([c, r, d]) => `<section aria-labelledby="g-${c}"><h2 id="g-${c}">${esc(r)}</h2><p>${esc(d)}</p></section>`).join('')}</div>`;
   const body = `<div class="miolo pagina">
+  ${deco('crucifixo', 'deco--pag deco--crucifixo', DIM.crucifixo[0], DIM.crucifixo[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/']])}
 <h1>${esc(_('Orações'))}</h1>
 <p class="lede">${esc(_('Textos conferidos na fonte, com a procedência e a situação de direitos de cada um. Há um modo de leitura sem distrações em cada oração.'))}</p>
 <p><a class="botao" href="${href('oracoes/rosario/')}">${esc(_('Guia do Rosário'))}</a></p>
+${guia}
 <form class="filtros" data-filter-form role="search" aria-label="${esc(_('Filtrar orações'))}">
   ${searchBox()}
-  <div><label for="grupo">${esc(_('Tipo'))}</label><select id="grupo" data-field="grupo"><option value="">${esc(_('Todas'))}</option><option value="mariana">${esc(_('Marianas'))}</option><option value="geral">${esc(_('Gerais'))}</option></select></div>
+  <div><label for="grupo">${esc(_('Tipo'))}</label><select id="grupo" data-field="grupo"><option value="">${esc(_('Todas'))}</option>${GRUPOS.map(([c, r]) => `<option value="${c}">${esc(r)}</option>`).join('')}</select></div>
   ${resetBtn()}
 </form>
 ${`<p class="contagem" data-contagem role="status" aria-live="polite">${esc(_n('{n} oração(ões)', cat.prayers.length))}</p>`}
@@ -1467,7 +1606,7 @@ function pageRosary() {
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/'], [_('Rosário'), '']])}
 <header><p class="sobretitulo">${esc(_('Oração'))}</p><h1>${esc(_('Como rezar o Rosário'))}</h1><p class="lede">${esc(_('Uma oração simples que percorre, com Maria, os mistérios da vida de Jesus. Pode ser rezada devagar, em pouco ou muito tempo.'))}</p>
 <p class="oracao__acoes"><button type="button" class="botao botao--sec" data-leitura-toggle aria-pressed="false">${esc(_('Modo de leitura sem distrações'))}</button></p></header>
-<section><h2>${esc(_('Passo a passo'))}</h2><ol class="passos">${rosary.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
+<section class="passo-terco">${deco('rosario-ouro', 'deco--terco', DIM.terco[0], DIM.terco[1])}<h2>${esc(_('Passo a passo'))}</h2><ol class="passos">${rosary.steps.map((s) => `<li>${esc(s)}</li>`).join('')}</ol>
 <p class="nota-peq">${esc(rosary.stepsNote)}</p></section>
 <section><h2>${esc(_('Orações usadas'))}</h2><ul>${['ora-sinal-da-cruz', 'ora-ave-maria', 'ora-gloria', 'ora-salve-rainha'].map((id) => `<li><a href="${urlOf[id]}">${esc(pubById[id].title)}</a></li>`).join('')}<li><a href="${urlOf['ora-pai-nosso']}">${esc(pubById['ora-pai-nosso'].title)}</a></li><li><a href="${urlOf['ora-ladainha']}">${esc(pubById['ora-ladainha'].title)}</a></li></ul></section>
 <section><h2>${esc(_('Os vinte mistérios'))}</h2><p>${esc(_('Segundo o sítio do Vaticano, distribuem-se assim: gozosos às segundas e sábados, luminosos às quintas, dolorosos às terças e sextas, gloriosos às quartas e domingos.'))}</p><div class="ciclos">${cycles}</div></section>
@@ -1769,6 +1908,7 @@ function pagePedidos() {
   const sob = cat.prayers.find((p) => p.slug === 'sob-a-tua-protecao');
   const textos = JSON.stringify(Object.fromEntries(Object.entries(TEXTOS_PEDIDOS).map(([k, v]) => [k, _(v)]))).replace(/</g, '\\u003c');
   const body = `<div class="miolo pagina pedidos">
+  ${deco('maos-rosario', 'deco--pag deco--maos deco--espelho', DIM.maos[0], DIM.maos[1])}
 ${crumbs([[HOME(), ''], [_('Orações'), 'oracoes/'], [_('Pedir oração'), 'pedidos-de-oracao/']])}
 <header>
 <h1>${esc(_('Pedir oração'))}</h1>
@@ -1929,9 +2069,9 @@ if (isDefault) {
   if (!APP) {
     const pre = [
       'assets/css/responsive.css', 'assets/css/style.css', 'assets/css/cinematic.css', 'assets/css/filme.css', 'assets/css/instalar.css',
-      'assets/js/app.js', 'assets/js/filme.js', 'assets/js/filtro.js', 'assets/js/pwa.js',
+      'assets/js/app.js', 'assets/js/filme.js', 'assets/js/video.js', 'assets/js/filtro.js', 'assets/js/pwa.js',
       'assets/vendor/gsap.min.js', 'assets/vendor/ScrollTrigger.min.js',
-      'assets/fonts/cormorant-garamond-latin-500-normal.woff2', 'assets/fonts/atkinson-hyperlegible-latin-400-normal.woff2',
+      'assets/fonts/cormorant-garamond-latin-500-normal.woff2', 'assets/fonts/plus-jakarta-sans-latin-400-normal.woff2',
       'assets/img/favicons/favicon.ico', 'assets/img/favicons/favicon-32x32.png', 'assets/img/favicons/favicon-192x192.png',
       ...LOCALES.map((x) => `${x.prefix}offline/`)
     ].map((p) => BASE + p);
